@@ -1,0 +1,30 @@
+# Java build output
+target/
+*.class
+
+# Python environment
+__pycache__/
+.venv/
+.pytest_cache/
+
+# Frontend
+node_modules/
+dist/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE files
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

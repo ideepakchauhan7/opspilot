@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: opspilot-api
+
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+server:
+  address: "${SERVER_ADDRESS:127.0.0.1}"
+  port: ${PORT:8082}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+  endpoint:
+    health:
+      show-details: never
+      show-components: never

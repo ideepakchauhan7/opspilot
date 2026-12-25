@@ -1,0 +1,199 @@
+services:
+
+  gateway:
+    build:
+      context: ./frontend
+
+    restart: unless-stopped
+
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN}
+      AUTH_DOMAIN: ${AUTH_DOMAIN}
+
+    ports:
+      - "80:80"
+      - "443:443"
+
+    volumes:
+      - ./infrastructure/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+    networks:
+      - edge
+
+    depends_on:
+      - backend
+      - keycloak
+
+
+  backend:
+    build: ./backend
+
+    restart: unless-stopped
+
+    environment:
+      SERVER_PORT: 8082
+
+      SERVER_ADDRESS: 0.0.0.0
+
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/opspilot
+
+      SPRING_DATASOURCE_USERNAME: opspilot
+
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+
+      OPSPILOT_JWT_ISSUER: https://${AUTH_DOMAIN}/realms/opspilot
+
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/opspilot/protocol/openid-connect/certs
+
+      OPSPILOT_ALLOWED_ORIGINS: https://${APP_DOMAIN}
+
+      OPSPILOT_AI_ENABLED: "true"
+
+      OPSPILOT_AI_BASE_URL: http://ai-service:8090
+
+      OPSPILOT_AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN}
+
+      SPRING_CONFIG_ADDITIONAL_LOCATION: optional:file:/etc/opspilot/monitoring.yml
+
+    volumes:
+      - ./infrastructure/monitoring.yml:/etc/opspilot/monitoring.yml:ro
+
+    networks:
+      - edge
+      - application
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+
+  ai-service:
+    build: ./ai-service
+
+    restart: unless-stopped
+
+    environment:
+      OPSPILOT_AI_MODE: rules
+      OPSPILOT_AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN}
+
+    networks:
+      - application
+
+
+  postgres:
+    image: postgres:17
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: opspilot
+      POSTGRES_USER: opspilot
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U opspilot -d opspilot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+    networks:
+      - application
+
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.3
+
+    command:
+      - start
+      - --import-realm
+
+    restart: unless-stopped
+
+    environment:
+      KC_HOSTNAME: https://${AUTH_DOMAIN}
+
+      KC_HTTP_ENABLED: "true"
+
+      KC_PROXY_HEADERS: xforwarded
+
+      KC_DB: postgres
+
+      KC_DB_URL: jdbc:postgresql://identity-db:5432/keycloak
+
+      KC_DB_USERNAME: keycloak
+
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+
+    volumes:
+      - ./infrastructure/keycloak-production:/opt/keycloak/data/import:ro
+
+    networks:
+      - edge
+      - identity
+
+    depends_on:
+      identity-db:
+        condition: service_healthy
+
+
+  identity-db:
+    image: postgres:17
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+
+    volumes:
+      - identity-data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+    networks:
+      - identity
+
+
+  demo-health:
+    image: python:3.12-slim
+
+    restart: unless-stopped
+
+    command: ["python", "/app/demo-health.py"]
+
+    volumes:
+      - ./infrastructure/demo-health.py:/app/demo-health.py:ro
+
+    networks:
+      - application
+
+
+networks:
+  edge:
+
+  application:
+    internal: true
+
+  identity:
+    internal: true
+
+
+volumes:
+  postgres-data:
+  identity-data:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,308 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #e2e8f0;
+  background: #0b1220;
+  color-scheme: dark;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  background: #111b2c;
+  border-right: 1px solid #26364b;
+}
+
+.brand {
+  font-size: 26px;
+  font-weight: 750;
+  padding: 8px 12px 28px;
+}
+
+.brand span {
+  color: #58d2ac;
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 8px;
+}
+
+.sidebar button {
+  text-align: left;
+  background: transparent;
+  border-color: transparent;
+}
+
+.sidebar button.active {
+  color: #6ee7b7;
+  background: #203a43;
+}
+
+.account {
+  margin-top: auto;
+  padding: 28px 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.main {
+  padding: 32px;
+  max-width: 1500px;
+  min-width: 0;
+  width: 100%;
+}
+
+h1 {
+  font-size: 29px;
+  margin: 0 0 22px;
+  letter-spacing: -.7px;
+}
+
+h2 {
+  font-size: 19px;
+  margin: 0 0 16px;
+}
+
+h3 {
+  font-size: 16px;
+  margin: 22px 0 12px;
+}
+
+p, small {
+  color: #a0b2c9;
+  line-height: 1.5;
+}
+
+.panel {
+  background: #142135;
+  border: 1px solid #283850;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.metric strong {
+  display: block;
+  font-size: 36px;
+  margin-top: 12px;
+}
+
+.section-heading,
+.list-row,
+.list-button,
+.pagination,
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.list-row {
+  padding: 12px 0;
+  border-bottom: 1px solid #293950;
+}
+
+.list-row p {
+  margin: 4px 0;
+}
+
+.filters {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.list-button {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  border: 1px solid #40536e;
+  border-radius: 7px;
+  padding: 10px 13px;
+  background: #1d2c42;
+  color: #e2e8f0;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: #6ee7b7;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #6ee7b7;
+}
+
+.primary {
+  background: #155e75;
+  margin-top: 16px;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+  max-width: 680px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 9px;
+  margin: 3px;
+  border-radius: 5px;
+  background: #34455b;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.status-up,
+.status-active,
+.status-resolved {
+  background: #174637;
+  color: #82e5b7;
+}
+
+.status-down,
+.status-sev1,
+.status-open {
+  background: #542a34;
+  color: #fba6a6;
+}
+
+.status-sev2,
+.status-acknowledged,
+.status-medium {
+  background: #4b3928;
+  color: #fbd28b;
+}
+
+.error, .warning {
+  padding: 12px;
+  border-radius: 7px;
+  background: #522d37;
+  color: #fda4af;
+}
+
+.graph {
+  width: 100%;
+  height: 340px;
+  margin-top: 18px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #293950;
+  white-space: nowrap;
+}
+
+.report-item, details {
+  background: #1c2a3e;
+  border-radius: 7px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+summary {
+  cursor: pointer;
+}
+
+li {
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.initializing {
+  padding: 30px;
+}
+
+.mono {
+  font-family: monospace;
+}
+
+@media (max-width: 760px) {
+  .workspace {
+    display: block;
+  }
+
+  .sidebar {
+    padding: 16px;
+  }
+
+  .sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .account {
+    padding: 12px;
+  }
+
+  .main {
+    padding: 16px;
+  }
+
+  .list-button {
+    flex-wrap: wrap;
+  }
+}

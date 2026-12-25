@@ -1,0 +1,10 @@
+# Optional outbound network for public pull checks in isolated installations.
+services:
+  backend:
+    environment:
+      OPSPILOT_MONITORING_ENABLED: "true"
+    networks:
+      - monitoring-egress
+
+networks:
+  monitoring-egress: {}

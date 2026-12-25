@@ -1,6 +1,13 @@
 spring:
   application:
     name: opspilot-api
+  boot:
+    admin:
+      client:
+        url: http://localhost:8090
+        instance:
+          management-url: http://localhost:8081/actuator
+          service-url: http://localhost:${server.port}
 
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5434/opspilot}
@@ -35,21 +42,77 @@ spring:
     init:
       mode: never
 
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${OPSPILOT_JWT_ISSUER:http://localhost:8080/realms/opspilot}
+          audiences:
+            - opspilot-api
+  mvc:
+    problemdetails:
+      enabled: true
+
   lifecycle:
-    timeout-per-shutdown-phase: 20s
+    timeout-per-shutdown-phase: 30s
 
 server:
-  address: "${SERVER_ADDRESS:127.0.0.1}"
-  port: ${PORT:8082}
   shutdown: graceful
 
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+    include-exception: false
+
 management:
+  server:
+    port: 8081
+    address: 127.0.0.1
   endpoints:
     web:
       exposure:
-        include: health
+        include:
+          - health
+          - info
+          - beans
+          - conditions
+          - metrics
+          - mappings
+          - threaddump
+          - loggers
+          - configprops
+          - env
+          - prometheus
 
   endpoint:
     health:
       show-details: never
       show-components: never
+      probes:
+        enabled: true
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+        opspilot.investigation.duration: true
+        opspilot.monitoring.probe.duration: true
+logging:
+  pattern:
+    level: "%5p [requestId:%X{requestId}]"
+opspilot:
+  monitoring:
+    enabled: false
+    poll-ms: 1000
+    interval-ms: 15000
+    failure-threshold: 3
+    recovery-threshold: 2
+    parallelism: 4
+    connect-timeout: 2s
+    request-timeout: 4s
+    targets: []
+  security:
+    allowed-origins: ${OPSPILOT_ALLOWED_ORIGINS:http://localhost:5173}
+    ai-burst-capacity: 5
+    ai-requests-per-minute: 5
+    ai-max-concurrent: 2

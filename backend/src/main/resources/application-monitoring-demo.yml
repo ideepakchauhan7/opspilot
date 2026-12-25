@@ -1,0 +1,9 @@
+opspilot:
+  monitoring:
+    enabled: true
+    interval-ms: 5000
+    failure-threshold: 3
+    recovery-threshold: 2
+    targets:
+      - service-id: ${MONITORED_AUTH_ID}
+        url: http://127.0.0.1:9091/health

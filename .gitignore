@@ -28,3 +28,15 @@ dist/
 # Operating system files
 .DS_Store
 Thumbs.db
+.env.production
+.infra-secrets/
+
+.env.install.*
+!.env.install.example
+
+infrastructure/generated/
+
+__pycache__/
+
+.serena/
+.vscode/

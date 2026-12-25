@@ -1,0 +1,197 @@
+services:
+
+  setup:
+    image: python:3.12-slim
+    profiles:
+      - setup
+    network_mode: none
+
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN:?Required}
+      AUTH_ORIGIN: ${AUTH_ORIGIN:?Required}
+
+    volumes:
+      - ./scripts/prepare_install.py:/app/prepare_install.py:ro
+      - ./infrastructure/keycloak/opspilot-realm.json:/input/realm.json:ro
+      - ${INSTALL_CONFIG_DIR:?Required}:/output
+
+    command:
+      - python
+      - /app/prepare_install.py
+
+  gateway:
+    build:
+      context: ./frontend
+
+    restart: unless-stopped
+
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN:?Required}
+      AUTH_ORIGIN: ${AUTH_ORIGIN:?Required}
+
+    volumes:
+      - ./infrastructure/Caddyfile.install:/etc/caddy/Caddyfile:ro
+      - ${INSTALL_CONFIG_DIR:?Required}/runtime-config.json:/srv/runtime-config.json:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+    depends_on:
+      - backend
+      - keycloak
+
+    networks:
+      - edge
+      - application
+      - authentication
+
+  backend:
+    build:
+      context: ./backend
+
+    restart: unless-stopped
+
+    environment:
+      SERVER_ADDRESS: "0.0.0.0"
+      SERVER_PORT: "8082"
+      MANAGEMENT_SERVER_ADDRESS: "0.0.0.0"
+
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/opspilot
+      SPRING_DATASOURCE_USERNAME: opspilot
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?Required}
+
+      OPSPILOT_JWT_ISSUER: ${AUTH_ORIGIN:?Required}/realms/opspilot
+
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: ${AUTH_ORIGIN:?Required}/realms/opspilot
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/opspilot/protocol/openid-connect/certs
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_AUDIENCES: opspilot-api
+
+      OPSPILOT_AI_ENABLED: "true"
+      OPSPILOT_AI_BASE_URL: http://ai-service:8090
+      OPSPILOT_AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN:?Required}
+
+      OPSPILOT_MONITORING_ENABLED: ${OPSPILOT_MONITORING_ENABLED:-false}
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+      ai-service:
+        condition: service_started
+
+    networks:
+      - application
+      - authentication
+
+  ai-service:
+    build:
+      context: ./ai-service
+
+    restart: unless-stopped
+
+    environment:
+      OPSPILOT_AI_MODE: rules
+      OPSPILOT_AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN:?Required}
+
+    networks:
+      - application
+
+  postgres:
+    image: postgres:17
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: opspilot
+      POSTGRES_USER: opspilot
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Required}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+    networks:
+      - application
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.3
+
+    restart: unless-stopped
+
+    command:
+      - start
+      - --import-realm
+
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://identity-db:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?Required}
+
+      KC_HOSTNAME: ${AUTH_ORIGIN:?Required}
+      KC_HOSTNAME_STRICT: "true"
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+
+      KC_BOOTSTRAP_ADMIN_USERNAME: install-admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Required}
+
+    volumes:
+      - ${INSTALL_CONFIG_DIR:?Required}/realm:/opt/keycloak/data/import:ro
+
+    depends_on:
+      identity-db:
+        condition: service_healthy
+
+    networks:
+      - authentication
+      - identity
+
+  identity-db:
+    image: postgres:17
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?Required}
+
+    volumes:
+      - identity_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+    networks:
+      - identity
+
+volumes:
+  postgres_data:
+  identity_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  edge:
+
+  application:
+    internal: true
+
+  authentication:
+    internal: true
+
+  identity:
+    internal: true

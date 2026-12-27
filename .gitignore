@@ -46,3 +46,4 @@ __pycache__/
 # Public website build output
 /website/dist/
 /website/.venv/
+/website/.build-deps/

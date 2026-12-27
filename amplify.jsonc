@@ -1,8 +1,8 @@
 {
   "name": "opspilot-product",
   "deploy": {
-    "install": "python3 -m pip install --user -r website/requirements.txt",
-    "build": "python3 scripts/build_website.py",
+    "install": "python3 scripts/prepare_website_dependencies.py",
+    "build": "PYTHONPATH=website/.build-deps python3 scripts/build_website.py",
     "output_directory": "website/dist"
   }
 }

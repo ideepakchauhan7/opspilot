@@ -26,7 +26,7 @@ try {
     const page = await browser.newPage({ viewport:{ width, height:1000 } })
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
-    for (const name of ['index','installation','downloads','distribution','monitoring','ai','architecture','public-deployment','github-amplify','ci-releases','security-recovery','troubleshooting']) {
+    for (const name of ['index','installation','downloads','distribution','monitoring','ai','architecture','public-deployment','github-amplify','ci-releases','security-recovery','troubleshooting','performance','release-notes']) {
       await page.goto(base + '/' + name + '.html')
       assert.equal(await page.locator('h1').count(), 1)
       assert.ok(await page.locator('h1').isVisible())

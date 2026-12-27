@@ -102,9 +102,9 @@ def build(root, output, release=None):
 <pre><code>python3 scripts/verify_release.py
 python3 scripts/install.py --start</code></pre>
 <p><a href="installation.html">Follow the installation guide →</a></p><h2>Build a release locally</h2>
-<pre><code>python3 scripts/build_release.py --version 0.1.0-preview.1</code></pre>
+<pre><code>python3 scripts/build_release.py --version 1.0.0</code></pre>
 <p><a href="distribution.html">Read the distribution and upgrade guide →</a></p>
-<h2>Preview status</h2><p>Local tests cover the application, roles, guided setup and archive extraction. Production server rollout, public TLS and performance benchmarks require separate verification. See the distribution guide for current validation boundaries.</p>'''
+<h2>Verification scope</h2><p>Local tests cover the application, roles, guided setup and archive extraction. Production server rollout, public TLS and performance benchmarks require separate verification. See the distribution guide for current validation boundaries.</p>'''
         (stage / 'downloads.html').write_text(page('Download', 'Download and install the OpsPilot Docker source distribution.', '<main id="main" class="prose standalone">' + body + '</main>', 'downloads'))
         # An exclusive destination prevents replacing a previous build or an arbitrary directory.
         output.mkdir()

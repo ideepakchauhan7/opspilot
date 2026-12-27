@@ -246,6 +246,42 @@ class MonitoringIntegrationTest {
                                 });
         }
 
+        @Autowired
+        private com.opspilot.monitoring.persistence.PolicyRepository policies;
+
+        @Test
+        void concurrentWorkersShouldLeaseEachDuePolicyOnceAndRejectStaleCompletion() throws Exception {
+                var expected = new java.util.HashSet<UUID>();
+                var settings = new java.util.HashMap<UUID, com.opspilot.monitoring.domain.MonitoringPolicy>();
+                for (int i = 0; i < 24; i++) {
+                        UUID id = registerService();
+                        var endpoint = policies.approve(PROJECT_ID, id, "https://example.org/health");
+                        var policy = new com.opspilot.monitoring.domain.MonitoringPolicy(
+                                com.opspilot.monitoring.domain.MonitoringPolicy.Mode.PULL,
+                                true, endpoint.id(), 10, 3, 2);
+                        policies.save(id, policy);
+                        expected.add(id);
+                        settings.put(id, policy);
+                }
+                var claims = new java.util.ArrayList<com.opspilot.monitoring.persistence.PolicyRepository.Claim>();
+                try (var executor = Executors.newFixedThreadPool(8)) {
+                        var futures = new java.util.ArrayList<java.util.concurrent.Future<
+                                java.util.Optional<com.opspilot.monitoring.persistence.PolicyRepository.Claim>>>();
+                        for (int i = 0; i < 24; i++) futures.add(executor.submit(() -> policies.claim()));
+                        for (var future : futures) claims.add(future.get(20, java.util.concurrent.TimeUnit.SECONDS).orElseThrow());
+                }
+                assertThat(claims).extracting(com.opspilot.monitoring.persistence.PolicyRepository.Claim::serviceId)
+                        .doesNotHaveDuplicates().containsExactlyInAnyOrderElementsOf(expected);
+                assertThat(policies.claim()).isEmpty();
+                var old = claims.getFirst();
+                policies.save(old.serviceId(), settings.get(old.serviceId()));
+                assertThat(policies.complete(old)).isFalse();
+                var replacement = policies.claim().orElseThrow();
+                assertThat(replacement.serviceId()).isEqualTo(old.serviceId());
+                assertThat(replacement.claimId()).isNotEqualTo(old.claimId());
+                assertThat(policies.complete(replacement)).isTrue();
+        }
+
         private UUID registerService() {
 
                 String key = "monitor-" + UUID.randomUUID();

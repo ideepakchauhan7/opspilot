@@ -1,17 +1,32 @@
 {
-  "project_id": "appgprj_6b308bff8c9c819198f79130dfd51069",
-  "hosting_provider": "cloudflare",
+  "hosting_provider": "aws-amplify",
   "audience": "public",
-  "status": "succeeded",
-  "url": "https://opspilot.ideepakchauhan7.chatgpt.site",
-  "version_number": 1,
-  "commit_sha": "a2655a85910fcc37ac489d99986f6ce33d745729",
-  "deployment_id": "appgdep_6b308d14375481919982dcae17d9b68d",
-  "download_version": "0.1.0-preview.2",
+  "url": "https://opspilot-578jpe.amplify.app/",
+  "status": "public HTTPS verified",
+  "deployment_id": null,
+  "commit_sha": null,
+  "verification": {
+    "url": "https://opspilot-578jpe.amplify.app/",
+    "public_https": "passed",
+    "pages": 12,
+    "local_links_and_anchors": "passed",
+    "missing_page_status": 404,
+    "github_repository_and_release": "passed",
+    "provider_deployment_status": "not inspected",
+    "billing_plan": "not inspected",
+    "checked_at": "2026-12-27T05:33:37.001679+00:00",
+    "live_visual_check": "unavailable; browser host unavailable"
+  },
   "runtime_demo_status": "deferred; outside revised Step 37 scope",
-  "migration": {
-    "target": "aws-amplify-basic",
-    "scope": "product website, documentation and source downloads",
-    "status": "pending AWS account access and deployment verification"
+  "previous_publication": {
+    "project_id": "appgprj_6b308bff8c9c819198f79130dfd51069",
+    "hosting_provider": "cloudflare",
+    "audience": "public",
+    "status": "succeeded",
+    "url": "https://opspilot.ideepakchauhan7.chatgpt.site",
+    "version_number": 1,
+    "commit_sha": "a2655a85910fcc37ac489d99986f6ce33d745729",
+    "deployment_id": "appgdep_6b308d14375481919982dcae17d9b68d",
+    "download_version": "0.1.0-preview.2"
   }
 }

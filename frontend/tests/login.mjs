@@ -42,6 +42,8 @@ try {
   const claims = JSON.parse(Buffer.from(access_token.split('.')[1], 'base64url'))
   assert.ok(claims.realm_access.roles.includes('opspilot-admin'))
   assert.ok([claims.aud].flat().includes('opspilot-api'))
+  // The disposable benchmark captures this pipe in memory. Never log its value.
+  if (process.env.LOGIN_TOKEN_STDOUT === '1') process.stdout.write(access_token)
 } finally {
   await browser.close()
 }

@@ -49,3 +49,7 @@ The GitHub-hosted run and publication must be checked after the workflow is push
 ## Workflow reference
 
 The shared validation job follows GitHub's reusable-workflow structure. See the [official reusable-workflow documentation](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows).
+
+## Stable release evidence
+
+Stable tags at major version 1 or above also require benchmarks/local-reference.json. The eligibility check validates a complete repeated workload matrix, local latency/error budgets, deduplication and threshold correctness, preview-upgrade preservation, scheduler evidence and matching backend/harness content hashes. New measurements are required when those measured sources change. The evidence is synthetic local data with documented exclusions; the gate makes no production capacity claim. The reusable quality workflow also runs the actual PostgreSQL concurrent claim and stale-completion test before publication.

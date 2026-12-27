@@ -73,7 +73,7 @@ files.set('downloads.html', page('Download', `<main id="main" class="prose stand
 <h2>Install on your infrastructure</h2><p>Python 3, Docker Engine and Compose are required. Verify the archive checksums and extract one archive, then run these commands from its version directory.</p>
 <pre><code>python3 scripts/verify_release.py
 python3 scripts/install.py --start</code></pre><a href="installation.html">Follow the installation guide →</a>
-<h2>Preview status</h2><p>See the <a href="distribution.html#verification-boundaries">verification boundaries</a> before installation.</p></main>`))
+<h2>Verification scope</h2><p>See the <a href="distribution.html#verification-boundaries">verification boundaries</a> before installation.</p></main>`))
 
 await mkdir(dirname(output), { recursive: true })
 const stage = await mkdtemp(join(dirname(output), '.website-node-'))

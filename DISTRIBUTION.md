@@ -7,10 +7,10 @@ The source distribution contains everything used by the installation Compose fil
 From the checkout root, run the following command with the intended release version.
 
 ```sh
-python3 scripts/build_release.py --version 0.1.0-preview.1
+python3 scripts/build_release.py --version 1.0.0
 ```
 
-The command creates `releases/opspilot-0.1.0-preview.1/` containing a tar.gz archive, a ZIP archive and SHA256SUMS. Existing release directories are protected against replacement. All filenames inside an archive share one versioned root directory.
+The command creates `releases/opspilot-1.0.0/` containing a tar.gz archive, a ZIP archive and SHA256SUMS. Existing release directories are protected against replacement. All filenames inside an archive share one versioned root directory.
 
 The packager reads a fixed list of installation files and selected application source trees. It excludes local environment files, generated realm imports, database volumes, Git history, dependency directories and compiled output. The release manifest records every payload file's SHA-256 digest, the source commit and whether the working tree contained modifications. Review and test the intended checkout before publishing. A bundle from a modified checkout is identified in release.json.
 

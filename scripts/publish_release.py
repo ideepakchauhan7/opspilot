@@ -8,8 +8,10 @@ import subprocess
 
 if __package__:
     from .build_release import ROOT, build
+    from .release_readiness import check_evidence
 else:
     from build_release import ROOT, build
+    from release_readiness import check_evidence
 
 
 def run(*args, **kwargs):
@@ -34,6 +36,9 @@ def check():
     run('git', 'merge-base', '--is-ancestor', 'HEAD', 'origin/main')
     if run('git', 'status', '--porcelain', capture_output=True, text=True).stdout.strip():
         raise ValueError('Release publication requires a clean checkout')
+    version = version_from_tag(tag)
+    if '-' not in version and int(version.split('.')[0]) >= 1:
+        check_evidence(ROOT)
     return tag
 
 

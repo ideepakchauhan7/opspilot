@@ -1,8 +1,8 @@
 {
   "name": "opspilot-product",
   "deploy": {
-    "install": "python3 scripts/prepare_website_dependencies.py",
-    "build": "PYTHONPATH=website/.build-deps python3 scripts/build_website.py",
+    "install": "npm ci --prefix website --no-audit --no-fund",
+    "build": "npm --prefix website run build",
     "output_directory": "website/dist"
   }
 }

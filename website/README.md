@@ -1,5 +1,9 @@
 # Product website
 
+The Git-connected Amplify deployment uses the Node-only builder. Run `npm ci --prefix website`, then `npm --prefix website run build` from a fresh checkout. Output is website/dist. Node.js 20 or newer is required. The root amplify.jsonc specifies this build, so Amplify does not depend on Python or pip. Run `npm --prefix website test` for local links, output exclusions and overwrite protection. GitHub CI also runs browser checks against this output.
+
+The Python build below remains available for local packaging with embedded release archives. Both build paths read website/guides.json and the same landing page, CSS and documentation sources.
+
 The site is generated from the product landing page and repository Markdown guides. It uses local CSS and no runtime JavaScript or external fonts. Python 3 and the pinned Markdown build dependency are required.
 
 ```sh

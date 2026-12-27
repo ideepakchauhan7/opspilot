@@ -33,6 +33,12 @@ jobs:
         run: |
           docker pull postgres:17
           docker pull quay.io/keycloak/keycloak:26.8.3
+      - name: Native Node website build and browser checks
+        run: |
+          npm ci --prefix website --no-audit --no-fund
+          npm --prefix website test
+          node website/build.mjs --output "$RUNNER_TEMP/node-site"
+          WEBSITE_ROOT="$RUNNER_TEMP/node-site" node website/test_website.mjs
       - name: Backend tests and executable JAR
         run: mvn -B -ntp -f backend/pom.xml clean verify
       - name: AI service tests

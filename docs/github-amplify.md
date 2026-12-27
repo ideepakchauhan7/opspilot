@@ -98,14 +98,14 @@ The repository-root amplify.jsonc supplies these settings:
 | Setting | Value |
 | --- | --- |
 | App name | opspilot-product |
-| Install | python3 scripts/prepare_website_dependencies.py |
-| Build | PYTHONPATH=website/.build-deps python3 scripts/build_website.py |
+| Install | npm ci --prefix website --no-audit --no-fund |
+| Build | npm --prefix website run build |
 | Output directory | website/dist |
 | Backend | None |
 
 Use a static site configuration. Do not select frontend/ as the root. That directory is the installed application's authenticated React dashboard. The product website is generated from website/ and the documentation by scripts/build_website.py. The configuration inside website/amplify.jsonc is for the separate manual upload package, not this Git-connected build. [Configuration reference](https://docs.aws.amazon.com/amplify/latest/userguide/yml-specification-syntax.html)
 
-Review the settings, confirm there is no backend, and deploy. Python 3.10 or newer is required. The dependency preparation script uses Python's standard library to download the pinned pure-Python Markdown wheel from PyPI, checks its SHA-256 digest and extracts its importable package into website/.build-deps. It requires no pip, virtualenv, root access or system installation. The build command loads that directory with PYTHONPATH. The directory is ignored by Git and excluded from the published website. When changing requirements, update the wheel URL and hash together. Inspect the hosted logs for dependency preparation, site generation and publication. If the AWS console overrides the checked-in install or build commands, update those overrides to match this table and redeploy.
+Review the settings, confirm there is no backend, and deploy. The Amplify build uses Node.js and the locked npm dependency in website/package-lock.json. It does not invoke Python or pip. Node.js 20 or newer is required; AWS documents Node.js 24 for this platform. The existing Python builder remains available for local release packaging. Both builders use website/guides.json for the documentation list. Inspect the hosted logs for npm installation, site generation and publication. If the AWS console overrides the checked-in install or build commands, update those overrides to match this table and redeploy.
 
 ## 5. Limit automatic builds
 

@@ -1,0 +1,12 @@
+{
+  "installation": ["Installation", "INSTALLATION.md"],
+  "distribution": ["Docker downloads and upgrades", "DISTRIBUTION.md"],
+  "monitoring": ["Monitoring and integrations", "docs/monitoring.md"],
+  "ai": ["AI providers", "docs/ai.md"],
+  "architecture": ["Architecture", "docs/architecture.md"],
+  "public-deployment": ["Public deployment", "docs/public-deployment.md"],
+  "github-amplify": ["GitHub and AWS deployment", "docs/github-amplify.md"],
+  "ci-releases": ["CI and releases", "docs/ci-releases.md"],
+  "security-recovery": ["Security and recovery", "docs/security-recovery.md"],
+  "troubleshooting": ["Troubleshooting", "docs/troubleshooting.md"]
+}

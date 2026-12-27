@@ -1,0 +1,8 @@
+{
+  "name": "opspilot-product-website",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "test": "node --test build.test.mjs" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "marked": "18.4.4" }
+}

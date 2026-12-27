@@ -1,6 +1,7 @@
 """Build the static public website using explicit documentation and release inputs."""
 import argparse
 import hashlib
+import json
 from html import escape
 from pathlib import Path
 import re
@@ -10,18 +11,7 @@ import tempfile
 import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDES = {
-    'installation': ('Installation', 'INSTALLATION.md'),
-    'distribution': ('Docker downloads and upgrades', 'DISTRIBUTION.md'),
-    'monitoring': ('Monitoring and integrations', 'docs/monitoring.md'),
-    'ai': ('AI providers', 'docs/ai.md'),
-    'architecture': ('Architecture', 'docs/architecture.md'),
-    'public-deployment': ('Public deployment', 'docs/public-deployment.md'),
-    'github-amplify': ('GitHub and AWS deployment', 'docs/github-amplify.md'),
-    'ci-releases': ('CI and releases', 'docs/ci-releases.md'),
-    'security-recovery': ('Security and recovery', 'docs/security-recovery.md'),
-    'troubleshooting': ('Troubleshooting', 'docs/troubleshooting.md'),
-}
+GUIDES = json.loads((ROOT / 'website/guides.json').read_text())
 
 
 def page(title, description, content, active=''):

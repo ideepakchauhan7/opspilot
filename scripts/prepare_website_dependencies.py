@@ -22,9 +22,9 @@ def prepare(root=ROOT):
         raise ValueError('Website dependency checksum mismatch')
     destination = root / 'website/.build-deps'
     with zipfile.ZipFile(io.BytesIO(wheel)) as archive:
-        # Only the importable package is needed. No entry points or system files.
+        # Metadata is required for Markdown's extension entry-point discovery.
         for name in archive.namelist():
-            if name.startswith('markdown/') and not name.endswith('/'):
+            if name.startswith(('markdown/', 'markdown-3.10.2.dist-info/')) and not name.endswith('/'):
                 relative = Path(name)
                 if '..' in relative.parts or relative.is_absolute():
                     raise ValueError('Invalid wheel member')

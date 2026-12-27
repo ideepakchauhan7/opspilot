@@ -19,6 +19,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Semaphore;
 
 import io.micrometer.core.instrument.MeterRegistry;
 
@@ -41,6 +42,7 @@ public class MonitoringScheduler {
     private final RegistryService registryService;
 
     private final ExecutorService workers;
+    private final Semaphore pollSlots;
 
     private final MeterRegistry metrics;
 
@@ -62,6 +64,7 @@ public class MonitoringScheduler {
         this.policyService = policyService;
         this.registryService = registryService;
         this.workers = workers;
+        this.pollSlots = new Semaphore(properties.parallelism());
         this.metrics = metrics;
     }
 
@@ -92,34 +95,44 @@ public class MonitoringScheduler {
 
     @Scheduled(fixedDelayString = "${opspilot.monitoring.poll-ms:1000}")
     public void pollDatabase() {
-        // One claim per free worker. Never build a queue of leased services.
-        Callable<Void> worker = () -> {
+        // Reserve capacity before submitting. Slow probes must not stall the scheduler
+        // or accumulate a backlog of jobs on subsequent ticks.
+        int available = pollSlots.availablePermits();
+        for (int i = 0; i < available && pollSlots.tryAcquire(); i++) {
             try {
-                for (int i = 0; i < 16 && !Thread.currentThread().isInterrupted(); i++) {
-                    var next = policies.claim();
-                    if (next.isEmpty()) {
-                        break;
-                    }
-                    var claim = next.get();
+                workers.execute(() -> {
                     try {
-                        var observation = probe.check(HealthEndpoint.validate(claim.url()));
-                        measure(observation);
-                        policyService.finish(claim, observation);
-                    } catch (RuntimeException failed) {
-                        metrics.counter("opspilot.monitoring.processing.errors").increment();
-                        log.warn("Health check failed for service {}", claim.serviceId(), failed);
+                        pollDueServices();
+                    } finally {
+                        pollSlots.release();
                     }
-                }
-            } catch (RuntimeException failed) {
-                log.error("Could not claim a health check", failed);
+                });
+            } catch (java.util.concurrent.RejectedExecutionException rejected) {
+                pollSlots.release();
+                throw rejected;
             }
-            return null;
-        };
+        }
+    }
 
+    private void pollDueServices() {
         try {
-            workers.invokeAll(java.util.Collections.nCopies(properties.parallelism(), worker));
-        } catch (InterruptedException interrupted) {
-            Thread.currentThread().interrupt();
+            for (int i = 0; i < 16 && !Thread.currentThread().isInterrupted(); i++) {
+                var next = policies.claim();
+                if (next.isEmpty()) {
+                    break;
+                }
+                var claim = next.get();
+                try {
+                    var observation = probe.check(HealthEndpoint.validate(claim.url()));
+                    measure(observation);
+                    policyService.finish(claim, observation);
+                } catch (RuntimeException failed) {
+                    metrics.counter("opspilot.monitoring.processing.errors").increment();
+                    log.warn("Health check failed for service {}", claim.serviceId(), failed);
+                }
+            }
+        } catch (RuntimeException failed) {
+            log.error("Could not claim a health check", failed);
         }
     }
 

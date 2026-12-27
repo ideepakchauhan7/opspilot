@@ -1,3 +1,4 @@
+import httpx
 from openai import OpenAI
 
 from app.config import Settings
@@ -221,11 +222,13 @@ def rule_based_analysis(
 
 class OpenAIAnalyzer:
 
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings, api_key: str | None = None):
 
         self.model = settings.model
 
         self.client = OpenAI(
+            api_key=api_key,
+            base_url="https://api.openai.com/v1" if api_key else None,
             timeout=settings.timeout_seconds,
             max_retries=0
         )
@@ -270,3 +273,37 @@ class OpenAIAnalyzer:
 
     def close(self):
         self.client.close()
+
+
+def project_analysis(settings: Settings, context: InvestigationContext,
+                     provider: str, model: str, key: str | None) -> Analysis:
+    if provider == "OPENAI" and settings.allow_openai and key:
+        # Keep credentials and model selection local to this one investigation.
+        analyzer = OpenAIAnalyzer(settings.model_copy(update={"model": model}), key)
+        try:
+            return analyzer(context)
+        finally:
+            analyzer.close()
+
+    allowed = {name.strip() for name in settings.ollama_models.split(",") if name.strip()}
+    if provider != "OLLAMA" or model not in allowed or not settings.ollama_url or key:
+        raise ValueError("Provider unavailable")
+
+    response = httpx.post(
+        settings.ollama_url.rstrip("/") + "/api/chat",
+        json={
+            "model": model,
+            "stream": False,
+            "format": Analysis.model_json_schema(),
+            "messages": [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": context.model_dump_json()}
+            ],
+            "options": {"num_predict": 1500}
+        },
+        timeout=settings.timeout_seconds,
+        follow_redirects=False,
+        trust_env=False
+    )
+    response.raise_for_status()
+    return Analysis.model_validate_json(response.json()["message"]["content"])

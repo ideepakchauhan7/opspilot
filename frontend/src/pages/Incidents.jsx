@@ -1,308 +1,116 @@
 import { useState } from 'react'
+import { useApi, useResource } from '../api'
+import { Badge, Choice, Field, Form, Notice, Pages, Rows } from '../components/Controls'
+import { dateTime } from '../dateTime'
 
-import {
-  useResource,
-  query,
-  post
-} from '../api'
+const levels = ['SEV1', 'SEV2', 'SEV3', 'SEV4']
 
-import { hasRole } from '../auth'
-
-import DependencyGraph from '../components/DependencyGraph'
-
-import { Feedback, Pagination, Status } from '../components/Common'
-import { ENVIRONMENTS } from '../constants'
-import { useAction } from '../useAction'
-
-function ServiceDetail({ id, onSelect, refreshList }) {
-
-  const details = useResource(
-    `/services/${id}/dependencies`
-  )
-
-  const impact = useResource(
-    `/services/${id}/impact`
-  )
-
-  const [providerId, setProviderId] = useState('')
-
-  const action = useAction()
-
-  async function connect(event) {
-
-    event.preventDefault()
-
-    await action.run(async () => {
-
-      await post(`/services/${id}/dependencies`, {
-        providerServiceId: providerId
-      })
-
-      setProviderId('')
-
-      details.refresh()
-      impact.refresh()
-      refreshList()
-    })
-  }
-
-  return (
-    <section className="panel">
-
-      <Feedback resource={details} />
-
-      {details.data && (
-
-        <>
-          <h2>{details.data.service.displayName}</h2>
-
-          <Status value={details.data.service.status} />
-
-          <p className="mono">{id}</p>
-
-          <p>
-            {details.data.consumers.length} direct consumers ·{' '}
-            {details.data.providers.length} direct providers
-          </p>
-
-          <DependencyGraph
-            graph={details.data}
-            onSelect={onSelect}
-          />
-
-          <h3>Potential downstream impact</h3>
-
-          <Feedback resource={impact} />
-
-          {impact.data && (
-
-            <>
-              <p>
-                {impact.data.impactedCount} potentially impacted services
-              </p>
-
-              {impact.data.impactedServices.map(service => (
-
-                <button
-                  className="list-button"
-                  key={service.id}
-                  onClick={() => onSelect(service.id)}
-                >
-                  {service.serviceKey}
-                </button>
-
-              ))}
-            </>
-          )}
-
-          {hasRole('opspilot-admin') && (
-
-            <form onSubmit={connect}>
-
-              <h3>Add upstream dependency</h3>
-
-              <label>
-                Provider service UUID
-
-                <input
-                  required
-                  value={providerId}
-                  onChange={event =>
-                    setProviderId(event.target.value)
-                  }
-                />
-              </label>
-
-              <button disabled={action.busy}>
-                Add dependency
-              </button>
-
-              {action.error && (
-                <p className="error">{action.error}</p>
-              )}
-
-            </form>
-
-          )}
-        </>
-      )}
-
-    </section>
-  )
+function Analysis({ result }) {
+  const { analysis, mode, evidence, warning } = result
+  return <section className="panel"><h2>Investigation</h2>
+    <Badge value={mode}/>{warning && <p>{warning}</p>}
+    {[['Summary', [analysis.summary]], ['Hypotheses', analysis.hypotheses], ['Next steps', analysis.nextSteps]]
+      .map(([name, items]) => <div key={name}>
+        <h3>{name}</h3>
+        {items.map((claim, index) => <p key={index}>{claim.text}
+          <small>{claim.confidence} · Evidence {claim.evidenceIds.join(', ')}</small></p>)}
+      </div>)}
+    <h3>Limitations</h3>
+    {analysis.limitations.map(item => <p key={item}>{item}</p>)}
+    <details><summary>Evidence</summary>
+      {evidence.map(item => <p key={item.id}>{item.id} · {item.text}</p>)}
+    </details>
+  </section>
 }
 
-export default function Services() {
-
-  const [environment, setEnvironment] = useState('PRODUCTION')
-
-  const [status, setStatus] = useState('ACTIVE')
-
-  const [prefix, setPrefix] = useState('')
-
-  const [page, setPage] = useState(0)
-
-  const [selected, setSelected] = useState(null)
-
-  const [key, setKey] = useState('')
-
-  const [name, setName] = useState('')
-
-  const action = useAction()
-
-  const services = useResource(query('/services', {
-    environment,
-    status,
-    prefix,
-    page,
-    size: 20
-  }))
-
-  async function register(event) {
-
-    event.preventDefault()
-
-    await action.run(async () => {
-
-      const created = await post('/services', {
-        serviceKey: key,
-        displayName: name,
-        environment
-      })
-
-      setKey('')
-      setName('')
-      setSelected(created.id)
-
-      services.refresh()
-    })
+function Detail({ id, engineer, refresh }) {
+  const path = '/incidents/' + id
+  const resource = useResource(path)
+  const api = useApi()
+  const [result, show] = useState(null)
+  const detail = resource.data
+  const item = detail?.incident
+  const service = useResource(item && '/services/' + item.rootServiceId)
+  async function update(action, values) {
+    await api(path + '/' + action, 'PATCH', values)
+    show(null)
+    refresh()
+    resource.refresh()
   }
+  return <div>
+    <Notice resource={resource}/>
+    {item && <section className="panel">
+      <Badge value={item.status}/><Badge value={item.severity}/>
+      <h2>{item.title}</h2><small>{id}</small>
+      <p>{detail.description}</p>
+      <p>Root service · {service.data?.displayName || item.rootServiceId}</p>
+      <p>Reported {dateTime(item.createdAt)}</p>
+      {item.acknowledgedAt && <p>Acknowledged {dateTime(item.acknowledgedAt)}</p>}
+      <details><summary>Impacted services ({detail.impactedCount})</summary>
+        {detail.impactedServiceIds.map(value => <p key={value}>{value}</p>)}
+      </details>
+      {item.resolvedAt && <p>Resolved {dateTime(item.resolvedAt)} · {detail.resolutionNote}</p>}
+      {engineer && <>
+        {item.status === 'OPEN' && <Form label="Acknowledge" submit={() => update('acknowledge')}/>}
+        {item.status === 'ACKNOWLEDGED' && <Form label="Resolve incident" submit={body => update('resolve',body)}>
+          <label>Resolution note<textarea name="resolutionNote" maxLength={2000} required/></label>
+        </Form>}
+        <Form label="Investigate" success="" submit={async () => {
+          show(null)
+          show(await api(path + '/investigate', 'POST'))
+        }}/>
+      </>}
+    </section>}
+    {result && <Analysis result={result}/>}
+  </div>
+}
 
-  return (
-    <>
-      <h1>Service registry</h1>
-
-      <section className="panel">
-
-        <div className="filters">
-
-          <select
-            value={environment}
-            onChange={event => {
-              setEnvironment(event.target.value)
-              setPage(0)
-            }}
-          >
-            {ENVIRONMENTS.map(value => (
-              <option key={value}>{value}</option>
-            ))}
-          </select>
-
-          <select
-            value={status}
-            onChange={event => {
-              setStatus(event.target.value)
-              setPage(0)
-            }}
-          >
-            <option>ACTIVE</option>
-            <option>INACTIVE</option>
-          </select>
-
-          <input
-            placeholder="Search service key"
-            value={prefix}
-            onChange={event => {
-              setPrefix(event.target.value)
-              setPage(0)
-            }}
-          />
-
-        </div>
-
-        <Feedback resource={services} />
-
-        {(services.data?.content || []).map(service => (
-
-          <button
-            className="list-button"
-            key={service.id}
-            onClick={() => setSelected(service.id)}
-          >
-
-            <span>
-              {service.displayName}
-              {' · '}
-              {service.serviceKey}
-            </span>
-
-            <Status value={service.status} />
-
-          </button>
-        ))}
-
-        <Pagination
-          data={services.data}
-          page={page}
-          setPage={setPage}
-        />
-
-      </section>
-
-      {hasRole('opspilot-admin') && (
-
+export default function Incidents({ engineer }) {
+  const [page, setPage] = useState(0)
+  const [status, filter] = useState('All')
+  const [severity, choose] = useState('All')
+  const [id, select] = useState('')
+  const api = useApi()
+  const query = new URLSearchParams({ page, size: 15 })
+  if (status !== 'All') query.set('status', status)
+  if (severity !== 'All') query.set('severity', severity)
+  const list = useResource('/incidents?' + query, 15000)
+  function change(set) {
+    return event => { set(event.target.value); setPage(0); select('') }
+  }
+  return <>
+    <h1>Incidents</h1>
+    <div className="columns">
+      <div>
         <section className="panel">
-
-          <h2>Register service</h2>
-
-          <form onSubmit={register}>
-
-            <label>
-              Service key
-
-              <input
-                required
-                value={key}
-                pattern="[a-z][a-z0-9-]{0,62}"
-                onChange={event => setKey(event.target.value)}
-              />
-            </label>
-
-            <label>
-              Display name
-
-              <input
-                required
-                maxLength={150}
-                value={name}
-                onChange={event => setName(event.target.value)}
-              />
-            </label>
-
-            <p>Environment: {environment}</p>
-
-            <button disabled={action.busy}>
-              Register
-            </button>
-
-            {action.error && (
-              <p className="error">{action.error}</p>
-            )}
-
-          </form>
-
+          <div className="filters">
+            <Choice label="Status" value={status} onChange={change(filter)}
+              options={['All','OPEN','ACKNOWLEDGED','RESOLVED']}/>
+            <Choice label="Severity" value={severity} onChange={change(choose)} options={['All', ...levels]}/>
+          </div>
+          <Notice resource={list}/>
+          <Rows data={list.data?.content} empty="No matching incidents.">{item =>
+            <button className="row" key={item.id} onClick={() => select(item.id)} aria-pressed={item.id === id}>
+              <span><Badge value={item.severity}/> {item.title}<small>{dateTime(item.createdAt)}</small></span>
+              <Badge value={item.status}/>
+            </button>}
+          </Rows>
+          <Pages data={list.data} page={page} setPage={setPage}/>
         </section>
-      )}
-
-      {selected && (
-
-        <ServiceDetail
-          key={selected}
-          id={selected}
-          onSelect={setSelected}
-          refreshList={services.refresh}
-        />
-
-      )}
-    </>
-  )
+        {engineer && <section className="panel"><h2>Report incident</h2>
+          <Form label="Create incident" clear success="Incident recorded" submit={async values => {
+            const created = await api('/incidents', 'POST', values)
+            filter('All'); choose('All'); setPage(0); select(created.incident.id); list.refresh()
+          }}>
+            <Field label="Root service ID" name="rootServiceId" placeholder="Copy the UUID from Services"/>
+            <Field name="title" label="Title" maxLength={200}/>
+            <Choice name="severity" label="Severity" options={levels} defaultValue="SEV3"/>
+            <label>Description<textarea name="description" required maxLength={2000}/></label>
+          </Form>
+        </section>}
+      </div>
+      {id ? <Detail id={id} key={id} engineer={engineer} refresh={list.refresh}/> :
+        <section className="panel"><h2>Incident details</h2><p>Select an incident to review the timeline and affected services.</p></section>}
+    </div>
+  </>
 }

@@ -1,8 +1,23 @@
-import { useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 
 import { getAccessToken } from './auth'
 
-export async function api(path, options = {}) {
+export const ProjectContext = createContext(null)
+
+export function useApi() {
+  const project = useContext(ProjectContext)
+  return useCallback((path, method = 'GET', body, signal) => {
+    const scoped = /^\/(incidents|monitoring|services)(\/|\?|$)/.test(path)
+    if (scoped && !project?.id) throw new Error('Select a project first')
+    return api(path, {
+      method, signal,
+      headers: scoped ? { 'X-OpsPilot-Project': project.id } : {},
+      ...(body === undefined ? {} : { body: JSON.stringify(body) })
+    })
+  }, [project])
+}
+
+async function api(path, options = {}) {
 
   const token = await getAccessToken()
 
@@ -40,119 +55,45 @@ export async function api(path, options = {}) {
     const requestId =
       response.headers.get('X-Request-Id')
 
-    throw new Error(
+    const error = new Error(
       (data?.detail || `Request failed (${response.status})`)
       + (requestId ? ` — Request: ${requestId}` : '')
     )
+    error.status = response.status
+    throw error
   }
 
   return data
 }
 
+
 export function useResource(path, interval = 0) {
-
-  const [state, setState] = useState({
-    data: null,
-    error: '',
-    loading: true
-  })
-
+  const request = useApi()
+  const [state, setState] = useState({})
   const [revision, setRevision] = useState(0)
-
   useEffect(() => {
-
     if (!path) return
-
-    let disposed = false
-    let timer
-
     const controller = new AbortController()
-
-    setState({
-      data: null,
-      error: '',
-      loading: true
-    })
-
+    const { signal } = controller
+    let timer
     async function load() {
-
       try {
-
-        const data = await api(path, {
-          signal: controller.signal
-        })
-
-        if (!disposed) {
-
-          setState({
-            data,
-            error: '',
-            loading: false
-          })
-        }
-
+        const data = await request(path, 'GET', undefined, signal)
+        if (!signal.aborted) setState({ path, data })
       } catch (error) {
-
-        if (!disposed) {
-
-          setState(previous => ({
-            ...previous,
-            loading: false,
-            error: error.message
-          }))
-        }
-
+        if (!signal.aborted) setState({ path, error: error.message, status: error.status })
       } finally {
-
-        if (!disposed && interval > 0) {
-          timer = setTimeout(load, interval)
-        }
+        if (!signal.aborted && interval) timer = setTimeout(load, interval)
       }
     }
-
     load()
-
     return () => {
-
-      disposed = true
-
       controller.abort()
-
       clearTimeout(timer)
     }
-
-  }, [path, interval, revision])
-
+  }, [path, interval, request, revision])
   return {
-    ...state,
-
+    ...(state.path === path ? state : { loading: Boolean(path) }),
     refresh: () => setRevision(value => value + 1)
   }
-}
-
-export function query(path, parameters) {
-
-  return `${path}?${new URLSearchParams(parameters)}`
-}
-
-export function post(path, body) {
-
-  return api(path, {
-    method: 'POST',
-
-    ...(body !== undefined
-      ? { body: JSON.stringify(body) }
-      : {})
-  })
-}
-
-export function patch(path, body) {
-
-  return api(path, {
-    method: 'PATCH',
-
-    ...(body !== undefined
-      ? { body: JSON.stringify(body) }
-      : {})
-  })
 }

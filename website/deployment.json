@@ -1,0 +1,17 @@
+{
+  "project_id": "appgprj_6b308bff8c9c819198f79130dfd51069",
+  "hosting_provider": "cloudflare",
+  "audience": "public",
+  "status": "succeeded",
+  "url": "https://opspilot.ideepakchauhan7.chatgpt.site",
+  "version_number": 1,
+  "commit_sha": "a2655a85910fcc37ac489d99986f6ce33d745729",
+  "deployment_id": "appgdep_6b308d14375481919982dcae17d9b68d",
+  "download_version": "0.1.0-preview.2",
+  "runtime_demo_status": "deferred; outside revised Step 37 scope",
+  "migration": {
+    "target": "aws-amplify-basic",
+    "scope": "product website, documentation and source downloads",
+    "status": "pending AWS account access and deployment verification"
+  }
+}

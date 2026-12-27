@@ -1,5 +1,6 @@
 package com.opspilot.investigation.infrastructure;
 
+import com.opspilot.investigation.application.ProviderSettings.Selection;
 import jakarta.annotation.PreDestroy;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -67,6 +68,10 @@ public class InvestigationClient implements AutoCloseable {
     }
 
     public Response investigate(Context context) {
+        return investigate(context, null);
+    }
+
+    public Response investigate(Context context, Selection selection) {
 
         if (!enabled) {
 
@@ -82,6 +87,17 @@ public class InvestigationClient implements AutoCloseable {
 
             response = client.post()
                     .uri("/internal/v1/investigate")
+                    .headers(headers -> {
+                        if (selection != null) {
+                            headers.set("X-AI-Provider", selection.provider().name());
+                            if (selection.model() != null) {
+                                headers.set("X-AI-Model", selection.model());
+                            }
+                            if (selection.apiKey() != null) {
+                                headers.setBearerAuth(selection.apiKey());
+                            }
+                        }
+                    })
                     .body(context)
                     .retrieve()
                     .body(Response.class);

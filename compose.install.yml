@@ -7,6 +7,7 @@ services:
     network_mode: none
 
     environment:
+      FIRST_ADMIN_EMAIL: ${FIRST_ADMIN_EMAIL:-}
       APP_ORIGIN: ${APP_ORIGIN:?Required}
       AUTH_ORIGIN: ${AUTH_ORIGIN:?Required}
 
@@ -22,6 +23,9 @@ services:
   gateway:
     build:
       context: ./frontend
+
+    security_opt:
+      - no-new-privileges:true
 
     restart: unless-stopped
 
@@ -48,6 +52,15 @@ services:
     build:
       context: ./backend
 
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+
     restart: unless-stopped
 
     environment:
@@ -65,8 +78,11 @@ services:
       SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/opspilot/protocol/openid-connect/certs
       SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_AUDIENCES: opspilot-api
 
-      OPSPILOT_AI_ENABLED: "true"
-      OPSPILOT_AI_BASE_URL: http://ai-service:8090
+      OPSPILOT_DEMO_ENABLED: ${OPSPILOT_DEMO_ENABLED:-false}
+      OPSPILOT_AI_ENABLED: ${OPSPILOT_AI_ENABLED:-true}
+      OPSPILOT_AI_BASE_URL: ${AI_SERVICE_URL:-http://ai-service:8090}
+      OPSPILOT_AI_ALLOW_OPENAI: ${AI_ALLOW_OPENAI:-false}
+      OPSPILOT_AI_ENCRYPTION_KEY: ${AI_ENCRYPTION_KEY:-}
       OPSPILOT_AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN:?Required}
 
       OPSPILOT_MONITORING_ENABLED: ${OPSPILOT_MONITORING_ENABLED:-false}
@@ -87,10 +103,22 @@ services:
     build:
       context: ./ai-service
 
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+
     restart: unless-stopped
 
     environment:
       OPSPILOT_AI_MODE: rules
+      OPSPILOT_AI_ALLOW_OPENAI: ${AI_ALLOW_OPENAI:-false}
+      OPSPILOT_AI_OLLAMA_MODELS: ${AI_OLLAMA_MODELS:-}
+      OPSPILOT_AI_OLLAMA_URL: ${AI_OLLAMA_URL:-}
       OPSPILOT_AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN:?Required}
 
     networks:
@@ -98,6 +126,9 @@ services:
 
   postgres:
     image: postgres:17
+
+    security_opt:
+      - no-new-privileges:true
 
     restart: unless-stopped
 
@@ -123,6 +154,9 @@ services:
   keycloak:
     image: quay.io/keycloak/keycloak:26.8.3
 
+    security_opt:
+      - no-new-privileges:true
+
     restart: unless-stopped
 
     command:
@@ -141,6 +175,7 @@ services:
       KC_PROXY_HEADERS: xforwarded
 
       KC_BOOTSTRAP_ADMIN_USERNAME: install-admin
+      OPSPILOT_FIRST_PASSWORD: ${FIRST_ADMIN_PASSWORD:-}
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Required}
 
     volumes:
@@ -156,6 +191,9 @@ services:
 
   identity-db:
     image: postgres:17
+
+    security_opt:
+      - no-new-privileges:true
 
     restart: unless-stopped
 

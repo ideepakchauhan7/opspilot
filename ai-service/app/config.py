@@ -15,6 +15,10 @@ class Settings(BaseSettings):
 
     mode: Literal["rules", "openai"] = "rules"
 
+    allow_openai: bool = False
+    ollama_url: str = ""
+    ollama_models: str = ""
+
     model: str = "gpt-5.4-mini"
 
     timeout_seconds: float = Field(

@@ -13,6 +13,13 @@ import io.micrometer.core.instrument.Timer;
 
 import org.springframework.web.bind.annotation.*;
 
+import com.opspilot.investigation.application.ProviderSettings;
+import com.opspilot.workspace.domain.ProjectRole;
+import com.opspilot.workspace.service.ProjectAccess;
+import com.opspilot.workspace.service.ScopedResources;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+
 import java.util.UUID;
 
 import static com.opspilot.investigation.application
@@ -27,6 +34,9 @@ public class InvestigationController {
     private final InvestigationClient client;
 
     private final InvestigationGuard guard;
+    private final ProjectAccess access;
+    private final ScopedResources resources;
+    private final ProviderSettings settings;
 
     private final MeterRegistry metrics;
 
@@ -34,6 +44,9 @@ public class InvestigationController {
             InvestigationContextService contextService,
             InvestigationClient client,
             InvestigationGuard guard,
+            ProjectAccess access,
+            ScopedResources resources,
+            ProviderSettings settings,
             MeterRegistry metrics
     ) {
 
@@ -41,12 +54,20 @@ public class InvestigationController {
         this.client = client;
         this.guard = guard;
         this.metrics = metrics;
+        this.access = access;
+        this.resources = resources;
+        this.settings = settings;
     }
 
     @PostMapping("/{incidentId}/investigate")
     public Result investigate(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestHeader("X-OpsPilot-Project") UUID projectId,
             @PathVariable UUID incidentId
     ) {
+
+        access.require(jwt, projectId, ProjectRole.ENGINEER);
+        resources.requireIncident(projectId, incidentId);
 
         return guard.execute(() -> {
 
@@ -60,7 +81,7 @@ public class InvestigationController {
                         contextService.build(incidentId);
 
                 var response =
-                        client.investigate(context);
+                        client.investigate(context, settings.resolve(projectId));
 
                 mode = response.mode().name();
 

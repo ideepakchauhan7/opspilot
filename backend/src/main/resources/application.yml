@@ -75,14 +75,7 @@ management:
         include:
           - health
           - info
-          - beans
-          - conditions
           - metrics
-          - mappings
-          - threaddump
-          - loggers
-          - configprops
-          - env
           - prometheus
 
   endpoint:

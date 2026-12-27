@@ -1,306 +1,91 @@
 import { useState } from 'react'
+import { useApi, useResource } from '../api'
+import { Badge, Choice, Field, Form, Notice, Pages, Rows } from '../components/Controls'
+import Policy from './Policy'
 
-import {
-  useResource,
-  query,
-  post
-} from '../api'
+const environments = ['PRODUCTION', 'STAGING', 'DEVELOPMENT']
 
-import { hasRole } from '../auth'
-
-import DependencyGraph from '../components/DependencyGraph'
-import { Feedback, Pagination, Status } from '../components/Common'
-import { ENVIRONMENTS } from '../constants'
-import { useAction } from '../useAction'
-function ServiceDetail({ id, onSelect, refreshList }) {
-
-  const details = useResource(
-    `/services/${id}/dependencies`
-  )
-
-  const impact = useResource(
-    `/services/${id}/impact`
-  )
-
-  const [providerId, setProviderId] = useState('')
-
-  const action = useAction()
-
-  async function connect(event) {
-
-    event.preventDefault()
-
-    await action.run(async () => {
-
-      await post(`/services/${id}/dependencies`, {
-        providerServiceId: providerId
-      })
-
-      setProviderId('')
-
-      details.refresh()
-      impact.refresh()
-      refreshList()
-    })
-  }
-
-  return (
-    <section className="panel">
-
-      <Feedback resource={details} />
-
-      {details.data && (
-
-        <>
-          <h2>{details.data.service.displayName}</h2>
-
-          <Status value={details.data.service.status} />
-
-          <p className="mono">{id}</p>
-
-          <p>
-            {details.data.consumers.length} direct consumers ·{' '}
-            {details.data.providers.length} direct providers
-          </p>
-
-          <DependencyGraph
-            graph={details.data}
-            onSelect={onSelect}
-          />
-
-          <h3>Potential downstream impact</h3>
-
-          <Feedback resource={impact} />
-
-          {impact.data && (
-
-            <>
-              <p>
-                {impact.data.impactedCount} potentially impacted services
-              </p>
-
-              {impact.data.impactedServices.map(service => (
-
-                <button
-                  className="list-button"
-                  key={service.id}
-                  onClick={() => onSelect(service.id)}
-                >
-                  {service.serviceKey}
-                </button>
-
-              ))}
-            </>
-          )}
-
-          {hasRole('opspilot-admin') && (
-
-            <form onSubmit={connect}>
-
-              <h3>Add upstream dependency</h3>
-
-              <label>
-                Provider service UUID
-
-                <input
-                  required
-                  value={providerId}
-                  onChange={event =>
-                    setProviderId(event.target.value)
-                  }
-                />
-              </label>
-
-              <button disabled={action.busy}>
-                Add dependency
-              </button>
-
-              {action.error && (
-                <p className="error">{action.error}</p>
-              )}
-
-            </form>
-
-          )}
-        </>
-      )}
-
-    </section>
-  )
+function Links({ label, items, select }) {
+  return <><h3>{label}</h3>
+    <Rows data={items} empty="None recorded.">{item =>
+      <button key={item.id} className="row" onClick={() => select(item.id)}>{item.displayName}</button>}
+    </Rows></>
 }
 
-export default function Services() {
+function Service({ id, select, register, admin }) {
+  const path = '/services/' + id
+  const service = useResource(path)
+  const graph = useResource(path + '/dependencies')
+  const impact = useResource(path + '/impact')
+  const api = useApi()
+  return <div>
+    <section className="panel">
+      <Notice resource={service}/>
+      <h2>{service.data?.displayName}</h2><code>{id}</code>
+      <p>{service.data?.environment} · {service.data?.serviceKey}</p>
+      <Notice resource={graph}/>
+      <Links label="Depends on" items={graph.data?.providers} select={select}/>
+      <Links label="Direct consumers" items={graph.data?.consumers} select={select}/>
+      <Notice resource={impact}/>
+      <Links label="Potential impact" items={impact.data?.impactedServices} select={select}/>
+      {register && <details><summary>Add dependency</summary>
+        <Form label="Connect" clear submit={async values => {
+          await api(path + '/dependencies', 'POST', values)
+          graph.refresh()
+          impact.refresh()
+        }}>
+          <Field label="Provider service ID" name="providerServiceId"/>
+        </Form>
+      </details>}
+    </section>
+    {admin && <Policy id={id}/>}
+  </div>
+}
 
+export default function Services({ register, admin }) {
+  const api = useApi()
   const [environment, setEnvironment] = useState('PRODUCTION')
-
   const [status, setStatus] = useState('ACTIVE')
-
-  const [prefix, setPrefix] = useState('')
-
+  const [prefix, search] = useState('')
   const [page, setPage] = useState(0)
-
-  const [selected, setSelected] = useState(null)
-
-  const [key, setKey] = useState('')
-
-  const [name, setName] = useState('')
-
-  const action = useAction()
-
-  const services = useResource(query('/services', {
-    environment,
-    status,
-    prefix,
-    page,
-    size: 20
-  }))
-
-  async function register(event) {
-
-    event.preventDefault()
-
-    await action.run(async () => {
-
-      const created = await post('/services', {
-        serviceKey: key,
-        displayName: name,
-        environment
-      })
-
-      setKey('')
-      setName('')
-      setSelected(created.id)
-
-      services.refresh()
-    })
+  const [id, select] = useState('')
+  const services = useResource('/services?' + new URLSearchParams({ environment, status, prefix, page, size: 20 }))
+  function filter(set) {
+    return event => { set(event.target.value); setPage(0); select('') }
   }
-
-  return (
-    <>
-      <h1>Service registry</h1>
-
-      <section className="panel">
-
-        <div className="filters">
-
-          <select
-            value={environment}
-            onChange={event => {
-              setEnvironment(event.target.value)
-              setPage(0)
-            }}
-          >
-            {ENVIRONMENTS.map(value => (
-              <option key={value}>{value}</option>
-            ))}
-          </select>
-
-          <select
-            value={status}
-            onChange={event => {
-              setStatus(event.target.value)
-              setPage(0)
-            }}
-          >
-            <option>ACTIVE</option>
-            <option>INACTIVE</option>
-          </select>
-
-          <input
-            placeholder="Search service key"
-            value={prefix}
-            onChange={event => {
-              setPrefix(event.target.value)
-              setPage(0)
-            }}
-          />
-
-        </div>
-
-        <Feedback resource={services} />
-
-        {(services.data?.content || []).map(service => (
-
-          <button
-            className="list-button"
-            key={service.id}
-            onClick={() => setSelected(service.id)}
-          >
-
-            <span>
-              {service.displayName}
-              {' · '}
-              {service.serviceKey}
-            </span>
-
-            <Status value={service.status} />
-
-          </button>
-        ))}
-
-        <Pagination
-          data={services.data}
-          page={page}
-          setPage={setPage}
-        />
-
-      </section>
-
-      {hasRole('opspilot-admin') && (
-
+  return <>
+    <h1>Services</h1>
+    <div className="columns">
+      <div>
         <section className="panel">
-
-          <h2>Register service</h2>
-
-          <form onSubmit={register}>
-
-            <label>
-              Service key
-
-              <input
-                required
-                value={key}
-                pattern="[a-z][a-z0-9-]{0,62}"
-                onChange={event => setKey(event.target.value)}
-              />
-            </label>
-
-            <label>
-              Display name
-
-              <input
-                required
-                maxLength={150}
-                value={name}
-                onChange={event => setName(event.target.value)}
-              />
-            </label>
-
-            <p>Environment: {environment}</p>
-
-            <button disabled={action.busy}>
-              Register
-            </button>
-
-            {action.error && (
-              <p className="error">{action.error}</p>
-            )}
-
-          </form>
-
+          <div className="filters">
+            <Choice label="Environment" options={environments} value={environment} onChange={filter(setEnvironment)}/>
+            <Choice label="Status" options={['ACTIVE', 'INACTIVE']} value={status} onChange={filter(setStatus)}/>
+            <Field required={false} label="Service key prefix" value={prefix} onChange={filter(search)}/>
+          </div>
+          <Notice resource={services}/>
+          <Rows data={services.data?.content} empty="No services match these filters.">{item =>
+            <button key={item.id} className="row" aria-pressed={item.id === id} onClick={() => select(item.id)}>
+              <span>{item.displayName}<small>{item.serviceKey}</small></span><Badge value={item.status}/>
+            </button>}
+          </Rows>
+          <Pages data={services.data} page={page} setPage={setPage}/>
         </section>
-      )}
-
-      {selected && (
-
-        <ServiceDetail
-          key={selected}
-          id={selected}
-          onSelect={setSelected}
-          refreshList={services.refresh}
-        />
-
-      )}
-    </>
-  )
+        {register && <section className="panel">
+          <h2>Register service</h2>
+          <Form clear label="Register service" success="Registered. Open monitoring settings to configure checks."
+            submit={async body => {
+              const item = await api('/services', 'POST', { ...body, environment })
+              setStatus('ACTIVE'); search(''); setPage(0); select(item.id); services.refresh()
+            }}>
+            <Field label="Display name" name="displayName" maxLength={150}/>
+            <Field label="Service key" name="serviceKey" pattern={"[a-z][a-z0-9\\-]{0,62}"} placeholder="checkout-api"/>
+            <p>Environment · {environment}</p>
+          </Form>
+        </section>}
+      </div>
+      {id ? <Service key={id} id={id} select={select} register={register} admin={admin}/> :
+        <section className="panel"><h2>Service details</h2><p>Select a service to see its ID, dependencies and potential impact.</p></section>}
+    </div>
+  </>
 }

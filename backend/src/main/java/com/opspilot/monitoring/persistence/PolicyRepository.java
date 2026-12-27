@@ -84,6 +84,7 @@ public class PolicyRepository {
                 UPDATE monitoring_policies SET claim_id = NULL,
                     next_due_at = now() + interval_seconds * interval '1 second'
                 WHERE service_id = ? AND claim_id = ? AND enabled AND mode = 'PULL'
+                  AND next_due_at > clock_timestamp()
                 """).params(claim.serviceId(), claim.claimId()).update() == 1;
     }
 

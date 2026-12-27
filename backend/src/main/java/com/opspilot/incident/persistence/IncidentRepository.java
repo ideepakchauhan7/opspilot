@@ -41,4 +41,13 @@ public interface IncidentRepository
         Page<Incident> findAllByProjectId(
                         UUID projectId,
                         Pageable pageable);
+
+        @org.springframework.data.jpa.repository.Query("""
+                SELECT i FROM Incident i
+                WHERE i.projectId = :projectId
+                  AND (:status IS NULL OR i.status = :status)
+                  AND (:severity IS NULL OR i.severity = :severity)
+                """)
+        Page<Incident> searchProject(UUID projectId, IncidentStatus status, IncidentSeverity severity,
+                                     Pageable pageable);
 }

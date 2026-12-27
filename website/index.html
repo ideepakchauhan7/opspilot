@@ -1,0 +1,28 @@
+<main id="main">
+<section class="hero wrap">
+  <div class="intro"><p class="eyebrow">Open source · Self-hosted</p>
+    <h1>Your services.<br>Your incidents.<br><em>Your infrastructure.</em></h1>
+    <p class="lead">Know what is failing, understand the impact, and give your team a place to investigate. OpsPilot brings service monitoring and incident response together.</p>
+    <div class="actions"><a class="button" href="installation.html">Start self-hosting <span aria-hidden="true">↗</span></a><a class="text-link" href="downloads.html">Get the Docker bundle →</a></div>
+    <p class="fine">Apache 2.0. Rules-based analysis included. Local AI supported.</p>
+  </div>
+  <div class="illustration" aria-label="Illustrative incident workflow">
+    <div class="window-bar"><span>INCIDENT WORKFLOW</span><span>Illustrative example</span></div>
+    <div class="signal"><span class="dot"></span><span>checkout-api</span><span class="state">DOWN</span></div>
+    <div class="timeline"><div><span class="step">Health check</span><h3>Failure threshold reached</h3><p>A service reports consecutive failures.</p></div>
+    <div><span class="step">Incident opened</span><h3>See potential downstream impact</h3><p>Use your registry’s dependency relationships.</p></div>
+    <div><span class="step">Investigation</span><h3>Follow the evidence</h3><p>Review hypotheses, cited observations and limitations.</p></div></div>
+    <div class="example-note">Your team acknowledges and resolves the incident.</div>
+  </div>
+</section>
+<div class="stack wrap"><span>Built for your own stack</span><p>Java / Spring Boot <b>·</b> PostgreSQL <b>·</b> Python / FastAPI <b>·</b> React <b>·</b> Keycloak <b>·</b> Docker</p></div>
+<section class="wrap capabilities"><div class="section-intro"><p class="eyebrow">From a failed check to a clearer picture</p><h2>Keep the operational<br>context together.</h2></div>
+<div class="cards">
+  <article><span class="symbol" aria-hidden="true">↗</span><h3>Monitor on your terms</h3><p>Set service-level check intervals and failure thresholds. Poll approved public endpoints or receive authenticated events from private services.</p><a href="monitoring.html">Configure monitoring →</a></article>
+  <article><span class="symbol" aria-hidden="true">⇄</span><h3>Understand the dependencies</h3><p>Connect services in a project registry and review potential downstream impact when an incident opens.</p><a href="architecture.html">Explore the architecture →</a></article>
+  <article><span class="symbol" aria-hidden="true">◎</span><h3>Investigate with evidence</h3><p>Start with built-in rules or choose an approved local model. Analysis cites supplied evidence and keeps hypotheses visible.</p><a href="ai.html">Choose your AI provider →</a></article>
+</div></section>
+<section class="ownership"><div class="wrap ownership-grid"><div><p class="eyebrow">A place for every team</p><h2>Share the work.<br>Scope the access.</h2><p class="lead">Workspaces and projects keep services, incidents and permissions organized. Keycloak handles sign-in. Your team controls who can view, investigate and administer.</p><a class="text-link" href="installation.html#roles-and-team-access">Understand roles →</a></div><dl><div><dt>Viewers</dt><dd>Follow service health and incident status.</dd></div><div><dt>Engineers</dt><dd>Report, acknowledge, investigate and resolve.</dd></div><div><dt>Administrators</dt><dd>Configure policies, integrations and project access.</dd></div></dl></div></section>
+<section class="wrap getting-started"><div><p class="eyebrow">Run it yourself</p><h2>A guided path<br>to your first service.</h2><p>The installer generates credentials and prepares Compose. Sign in, create a project and register a service.</p><a class="button" href="installation.html">Read the installation guide →</a></div><div class="terminal"><p>From a fresh checkout or extracted bundle</p><pre><code>python3 scripts/install.py --start</code></pre><hr><p>Bring Python 3, Docker Engine and Compose.<br>Image builds and pulls require internet access.</p></div></section>
+<section class="wrap preview"><h2>Built in the open. Currently in preview.</h2><p>Download the source bundle and run OpsPilot on your own infrastructure. This website provides product information and documentation. A hosted application demo is deferred. Production recovery drills and performance benchmarks remain future work.</p><a href="distribution.html#verification-boundaries">Read the verification boundaries →</a></section>
+</main>

@@ -24,7 +24,38 @@ import static org.mockito.Mockito.*;
 class MonitoringSchedulerTest {
 
     @Test
-    void workersOverlapAndOneBadEndpointDoesNotBlockPersistence() {
+    void pollingOnlySubmitsWorkForAvailableSlots() {
+        var properties = new MonitoringProperties(true, 3, 2, 2,
+                Duration.ofSeconds(1), Duration.ofSeconds(2), List.of());
+        var workers = mock(java.util.concurrent.ExecutorService.class);
+        var jobs = new ConcurrentLinkedQueue<Runnable>();
+        doAnswer(call -> {
+            jobs.add(call.getArgument(0, Runnable.class));
+            return null;
+        }).when(workers).execute(any(Runnable.class));
+
+        var metrics = new SimpleMeterRegistry();
+        try {
+            var policies = mock(PolicyRepository.class);
+            var scheduler = new MonitoringScheduler(properties, mock(HttpHealthProbe.class),
+                    mock(HttpHealthProbe.class), policies, mock(PolicyService.class),
+                    mock(RegistryService.class), metrics, workers);
+            scheduler.pollDatabase();
+            scheduler.pollDatabase();
+            org.junit.jupiter.api.Assertions.assertEquals(2, jobs.size());
+            verifyNoInteractions(policies);
+
+            jobs.remove().run();
+            verify(policies).claim();
+            scheduler.pollDatabase();
+            org.junit.jupiter.api.Assertions.assertEquals(2, jobs.size());
+        } finally {
+            metrics.close();
+        }
+    }
+
+    @Test
+    void workersOverlapAndOneBadEndpointDoesNotBlockPersistence() throws InterruptedException {
         var properties = new MonitoringProperties(true, 3, 2, 2,
                 Duration.ofSeconds(1), Duration.ofSeconds(2), List.of());
         var policies = mock(PolicyRepository.class);
@@ -54,6 +85,8 @@ class MonitoringSchedulerTest {
             var scheduler = new MonitoringScheduler(properties, probe, mock(HttpHealthProbe.class),
                     policies, service, mock(RegistryService.class), metrics, workers);
             scheduler.pollDatabase();
+            workers.shutdown();
+            org.junit.jupiter.api.Assertions.assertTrue(workers.awaitTermination(10, TimeUnit.SECONDS));
             verify(service).finish(second, success);
             verify(service).finish(third, success);
             verifyNoMoreInteractions(service);

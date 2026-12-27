@@ -1,5 +1,7 @@
 package com.opspilot.investigation.infrastructure;
 
+import com.opspilot.investigation.application.ProviderSettings.Provider;
+import com.opspilot.investigation.application.ProviderSettings.Selection;
 import com.sun.net.httpserver.HttpServer;
 
 import org.junit.jupiter.api.AfterEach;
@@ -30,6 +32,41 @@ class InvestigationClientTest {
         if (server != null) {
             server.stop(0);
         }
+    }
+
+    @Test
+    void credentialEncryptionBindsProjectAndModelAndDetectsTampering() {
+        var project = UUID.randomUUID();
+        var key = java.util.Base64.getEncoder().encodeToString(new java.security.SecureRandom().generateSeed(32));
+        var cipher = new ProviderCredentials(key);
+        String secret = UUID.randomUUID().toString();
+        byte[] encrypted = cipher.seal(project, "model", secret);
+        assertThat(cipher.seal(project, "model", secret)).isNotEqualTo(encrypted);
+        assertThat(new ProviderCredentials(key).open(project, "model", encrypted)).isEqualTo(secret);
+        assertThatThrownBy(() -> cipher.open(UUID.randomUUID(), "model", encrypted))
+                .isInstanceOf(ResponseStatusException.class);
+        assertThatThrownBy(() -> cipher.open(project, "different", encrypted))
+                .isInstanceOf(ResponseStatusException.class);
+        encrypted[encrypted.length - 1] ^= 1;
+        assertThatThrownBy(() -> cipher.open(project, "model", encrypted))
+                .isInstanceOf(ResponseStatusException.class);
+        assertThatThrownBy(() -> new ProviderCredentials("").seal(project, "model", secret))
+                .isInstanceOf(ResponseStatusException.class);
+    }
+
+    private final java.util.List<String> received = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    @Test
+    void forwardsCredentialsOnlyOnTheSelectedRequest() throws Exception {
+        UUID id = UUID.randomUUID();
+        startServer(validResponse(id), 200);
+        String secret = UUID.randomUUID().toString();
+        try (var client = new InvestigationClient(true, baseUrl(), TOKEN)) {
+            client.investigate(context(id), new Selection(Provider.OPENAI, "sample", secret));
+            client.investigate(context(id), new Selection(Provider.RULES, null, null));
+            client.investigate(context(id));
+        }
+        assertThat(received).containsExactly("OPENAI:sample:Bearer " + secret, "RULES:null:null", "null:null:null");
     }
 
     @Test
@@ -169,6 +206,9 @@ class InvestigationClientTest {
                 "/internal/v1/investigate",
                 exchange -> {
 
+                    var headers = exchange.getRequestHeaders();
+                    received.add(headers.getFirst("X-AI-Provider") + ":" + headers.getFirst("X-AI-Model")
+                            + ":" + headers.getFirst("Authorization"));
                     exchange.getRequestBody().readAllBytes();
 
                     if (!TOKEN.equals(

@@ -114,6 +114,7 @@ public class IncidentService {
         }
 
         public IncidentPage listIncidents(
+                        UUID projectId,
                         IncidentStatus status,
                         IncidentSeverity severity,
                         int page,
@@ -132,31 +133,7 @@ public class IncidentService {
                                                 .descending()
                                                 .and(Sort.by("id").descending()));
 
-                Page<Incident> result;
-
-                if (status != null && severity != null) {
-
-                        result = repository.findByStatusAndSeverity(
-                                        status,
-                                        severity,
-                                        pageable);
-
-                } else if (status != null) {
-
-                        result = repository.findByStatus(
-                                        status,
-                                        pageable);
-
-                } else if (severity != null) {
-
-                        result = repository.findBySeverity(
-                                        severity,
-                                        pageable);
-
-                } else {
-
-                        result = repository.findAll(pageable);
-                }
+                Page<Incident> result = repository.searchProject(projectId, status, severity, pageable);
 
                 return new IncidentPage(
                                 result.getContent()

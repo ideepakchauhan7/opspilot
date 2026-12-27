@@ -1,0 +1,6 @@
+{
+  "name": "opspilot-product",
+  "deploy": {
+    "output_directory": "public"
+  }
+}

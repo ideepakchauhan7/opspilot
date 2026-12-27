@@ -34,7 +34,8 @@ public final class WorkspaceModels {
 
     public record MemberView(
             UUID identityId,
-            String role
+            String role,
+            java.util.Map<UUID, ProjectRole> projectRoles
     ) {}
 
     public record CreateInvitation(

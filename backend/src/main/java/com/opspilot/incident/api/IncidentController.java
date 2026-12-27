@@ -11,6 +11,11 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.web.bind.annotation.*;
 
+import com.opspilot.workspace.domain.ProjectRole;
+import com.opspilot.workspace.service.ProjectAccess;
+import com.opspilot.workspace.service.ScopedResources;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import java.util.UUID;
 
 import static com.opspilot.incident.application.IncidentModels.*;
@@ -21,29 +26,44 @@ public class IncidentController {
 
     private final IncidentService service;
 
-    public IncidentController(IncidentService service) {
+    private final ProjectAccess access;
+    private final ScopedResources resources;
+
+    public IncidentController(IncidentService service, ProjectAccess access, ScopedResources resources) {
+        this.access = access;
+        this.resources = resources;
         this.service = service;
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public IncidentDetail create(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestHeader("X-OpsPilot-Project") UUID projectId,
             @Valid @RequestBody CreateIncident request
     ) {
+        access.require(jwt, projectId, ProjectRole.ENGINEER);
+        resources.requireService(projectId, request.rootServiceId());
 
         return service.create(request);
     }
 
     @GetMapping("/{incidentId}")
     public IncidentDetail getIncident(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestHeader("X-OpsPilot-Project") UUID projectId,
             @PathVariable UUID incidentId
     ) {
+        access.require(jwt, projectId, ProjectRole.VIEWER);
+        resources.requireIncident(projectId, incidentId);
 
         return service.getIncident(incidentId);
     }
 
     @GetMapping
     public IncidentPage listIncidents(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestHeader("X-OpsPilot-Project") UUID projectId,
 
             @RequestParam(required = false)
             IncidentStatus status,
@@ -57,8 +77,10 @@ public class IncidentController {
             @RequestParam(defaultValue = "20")
             int size
     ) {
+        access.require(jwt, projectId, ProjectRole.VIEWER);
 
         return service.listIncidents(
+                projectId,
                 status,
                 severity,
                 page,
@@ -68,19 +90,27 @@ public class IncidentController {
 
     @PatchMapping("/{incidentId}/acknowledge")
     public IncidentDetail acknowledge(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestHeader("X-OpsPilot-Project") UUID projectId,
             @PathVariable UUID incidentId
     ) {
+        access.require(jwt, projectId, ProjectRole.ENGINEER);
+        resources.requireIncident(projectId, incidentId);
 
         return service.acknowledge(incidentId);
     }
 
     @PatchMapping("/{incidentId}/resolve")
     public IncidentDetail resolve(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestHeader("X-OpsPilot-Project") UUID projectId,
 
             @PathVariable UUID incidentId,
 
             @Valid @RequestBody ResolveIncident request
     ) {
+        access.require(jwt, projectId, ProjectRole.ENGINEER);
+        resources.requireIncident(projectId, incidentId);
 
         return service.resolve(incidentId, request);
     }

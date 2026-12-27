@@ -136,6 +136,29 @@ def build_realm(source, app_origin, mode):
     return realm
 
 
+def add_first_admin(realm, email):
+    """Only new installations opt in. Keycloak expands the placeholder at import."""
+    if not email:
+        return
+    if not re.fullmatch(r"[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,63}", email):
+        raise ValueError("Enter a valid administrator email")
+    realm["users"] = [{
+        "username": "opspilot-admin",
+        "firstName": "OpsPilot",
+        "lastName": "Administrator",
+        "enabled": True,
+        "email": email,
+        "emailVerified": False,
+        "realmRoles": ["opspilot-admin"],
+        "credentials": [{
+            "type": "password",
+            "value": "${OPSPILOT_FIRST_PASSWORD}",
+            "temporary": True,
+        }],
+        "requiredActions": ["UPDATE_PASSWORD"],
+    }]
+
+
 def main():
     app_origin = os.environ["APP_ORIGIN"]
     auth_origin = os.environ["AUTH_ORIGIN"]
@@ -163,6 +186,8 @@ def main():
     realm = build_realm(
         source, app_origin, mode
     )
+
+    add_first_admin(realm, os.environ.get("FIRST_ADMIN_EMAIL"))
 
     (output / "runtime-config.json").write_text(
         json.dumps(runtime_config, indent=2),

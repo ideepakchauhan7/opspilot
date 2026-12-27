@@ -92,6 +92,7 @@ public class TestJwtConfiguration {
         var claims = JwtClaimsSet.builder()
                 .issuer(ISSUER)
                 .subject("test-user")
+                .claim("azp", "opspilot-ui")
                 .issuedAt(now)
                 .expiresAt(now.plusSeconds(300))
                 .audience(List.of(audience))

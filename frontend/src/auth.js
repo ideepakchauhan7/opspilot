@@ -34,3 +34,10 @@ export async function getAccessToken() {
 export function logout() {
     return keycloak.logout({ redirectUri: `${window.location.origin}/` });
 }
+export function realmRole() {
+    const roles = keycloak?.realmAccess?.roles || [];
+    if (roles.includes("opspilot-integration")) return null;
+    return ["ADMIN", "ENGINEER", "VIEWER"].find(
+        role => roles.includes("opspilot-" + role.toLowerCase())
+    );
+}

@@ -143,18 +143,30 @@ public class MembershipRepository {
     }
 
     public List<MemberView> listMembers(UUID workspaceId) {
-        return jdbc.sql("""
-            SELECT identity_id, role
-            FROM workspace_memberships
-            WHERE workspace_id = :workspace
-            ORDER BY created_at
+        var members = new java.util.LinkedHashMap<UUID, MemberView>();
+        jdbc.sql("""
+            SELECT wm.identity_id, wm.role, pm.project_id, pm.role AS project_role
+            FROM workspace_memberships wm
+            LEFT JOIN project_memberships pm
+              ON pm.workspace_id = wm.workspace_id AND pm.identity_id = wm.identity_id
+            WHERE wm.workspace_id = :workspace
+            ORDER BY wm.created_at, wm.identity_id
             """)
             .param("workspace", workspaceId)
-            .query((rs, row) -> new MemberView(
-                rs.getObject("identity_id", UUID.class),
-                rs.getString("role")
-            ))
-            .list();
+            .query(rs -> {
+                while (rs.next()) {
+                    var id = rs.getObject("identity_id", UUID.class);
+                    String role = rs.getString("role");
+                    var member = members.computeIfAbsent(id,
+                            key -> new MemberView(key, role, new java.util.HashMap<>()));
+                    var project = rs.getObject("project_id", UUID.class);
+                    if (project != null) {
+                        member.projectRoles().put(project, ProjectRole.valueOf(rs.getString("project_role")));
+                    }
+                }
+                return members;
+            });
+        return List.copyOf(members.values());
     }
 
     public int removeWorkspaceMember(

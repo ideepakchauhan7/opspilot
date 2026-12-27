@@ -5,10 +5,11 @@ from contextlib import asynccontextmanager
 from threading import BoundedSemaphore
 from typing import Callable
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
 
 from app.analyzer import (
     OpenAIAnalyzer,
+    project_analysis,
     rule_based_analysis,
     validate_analysis
 )
@@ -62,6 +63,9 @@ def create_app(
     app = FastAPI(
         title="OpsPilot Investigation Service",
         version="1.0.0",
+        docs_url=None,
+        redoc_url=None,
+        openapi_url=None,
         lifespan=lifespan
     )
 
@@ -79,6 +83,7 @@ def create_app(
     )
     def investigate(
         context: InvestigationContext,
+        request: Request,
 
         x_internal_token: str | None = Header(
             default=None
@@ -98,7 +103,8 @@ def create_app(
         mode = "RULE_BASED"
         warning = None
 
-        if settings.mode == "rules":
+        selected = request.headers.get("X-AI-Provider")
+        if selected == "RULES" or (selected is None and settings.mode == "rules"):
 
             analysis = rule_based_analysis(context)
 
@@ -114,7 +120,19 @@ def create_app(
 
             try:
 
-                analysis = provider(context)
+                if selected is None:
+                    analysis = provider(context)
+                else:
+                    authorization = request.headers.get("Authorization", "")
+                    if authorization and not authorization.startswith("Bearer "):
+                        raise ValueError("Invalid credential format")
+                    key = authorization.removeprefix("Bearer ") if authorization else None
+                    analysis = project_analysis(
+                        settings, context, selected,
+                        request.headers.get("X-AI-Model", ""), key
+                    )
+                    if key and key in analysis.model_dump_json():
+                        raise ValueError("Invalid provider output")
 
                 validate_analysis(context, analysis)
 

@@ -41,10 +41,16 @@ public class SecurityConfiguration {
         @Bean
         public SecurityFilterChain securityFilterChain(
                         HttpSecurity http,
+                        @Value("${opspilot.demo.enabled:false}") boolean demo,
 
                         @Qualifier("apiCorsConfiguration") CorsConfigurationSource corsSource
 
         ) throws Exception {
+
+                if (demo) {
+                        http.addFilterBefore(new DemoReadOnlyFilter(),
+                                org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter.class);
+                }
 
                 http
 
@@ -115,7 +121,7 @@ public class SecurityConfiguration {
                                                                 "/api/v1/integrations/services/*/events")
                                                 .hasRole("INTEGRATION")
 
-                                                .requestMatchers("/api/v1/services/*/monitoring/**")
+                                                .requestMatchers("/api/v1/services/*/monitoring/**", "/api/v1/projects/*/ai")
                                                 .hasRole("ADMIN")
 
                                                 .requestMatchers("/api/v1/integrations/**")

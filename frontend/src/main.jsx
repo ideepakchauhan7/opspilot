@@ -3,7 +3,8 @@ import ReactDOM from "react-dom/client";
 
 import { initializeAuth } from "./auth";
 
-import Step29Verification from "./Step29Verification";
+import App from "./App";
+import "./styles.css";
 
 const root = ReactDOM.createRoot(
     document.getElementById("root")
@@ -15,7 +16,7 @@ async function bootstrap() {
 
         root.render(
             <React.StrictMode>
-                <Step29Verification />
+                <App />
             </React.StrictMode>
         );
     } catch (error) {

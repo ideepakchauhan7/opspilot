@@ -51,8 +51,10 @@ services:
 
       OPSPILOT_AI_ENABLED: "true"
 
-      OPSPILOT_AI_BASE_URL: http://ai-service:8090
+      OPSPILOT_AI_BASE_URL: ${AI_SERVICE_URL:-http://ai-service:8090}
 
+      OPSPILOT_AI_ALLOW_OPENAI: ${AI_ALLOW_OPENAI:-false}
+      OPSPILOT_AI_ENCRYPTION_KEY: ${AI_ENCRYPTION_KEY:-}
       OPSPILOT_AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN}
 
       SPRING_CONFIG_ADDITIONAL_LOCATION: optional:file:/etc/opspilot/monitoring.yml
@@ -76,6 +78,9 @@ services:
 
     environment:
       OPSPILOT_AI_MODE: rules
+      OPSPILOT_AI_ALLOW_OPENAI: ${AI_ALLOW_OPENAI:-false}
+      OPSPILOT_AI_OLLAMA_MODELS: ${AI_OLLAMA_MODELS:-}
+      OPSPILOT_AI_OLLAMA_URL: ${AI_OLLAMA_URL:-}
       OPSPILOT_AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN}
 
     networks:

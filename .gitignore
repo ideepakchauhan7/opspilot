@@ -40,3 +40,9 @@ __pycache__/
 
 .serena/
 .vscode/
+# Generated release archives
+/releases/
+
+# Public website build output
+/website/dist/
+/website/.venv/

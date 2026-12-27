@@ -29,7 +29,8 @@ import java.util.UUID;
 
 @SpringBootTest(properties = {
         "opspilot.monitoring.enabled=false",
-        "opspilot.ai.enabled=false"
+        "opspilot.ai.enabled=false",
+        "opspilot.ai.allow-openai=true"
 })
 @AutoConfigureMockMvc
 @Testcontainers
@@ -40,6 +41,8 @@ class WorkspaceIntegrationTest {
 
     @DynamicPropertySource
     static void databaseProperties(DynamicPropertyRegistry registry) {
+        String key = java.util.Base64.getEncoder().encodeToString(new java.security.SecureRandom().generateSeed(32));
+        registry.add("opspilot.ai.encryption-key", () -> key);
         registry.add("spring.datasource.url", postgres::getJdbcUrl);
         registry.add("spring.datasource.username", postgres::getUsername);
         registry.add("spring.datasource.password", postgres::getPassword);
@@ -52,6 +55,87 @@ class WorkspaceIntegrationTest {
     JdbcClient jdbc;
 
     private static final String ISSUER = "http://localhost:8080/realms/opspilot";
+
+    @Autowired
+    com.opspilot.investigation.application.ProviderSettings providers;
+
+    @Test
+    void projectAiSettingsArePrivateAndCredentialsCanBeReplacedAndRemoved() throws Exception {
+        String admin = randomUser();
+        String project = createProject(admin, createWorkspace(admin));
+        String other = createProject(admin, createWorkspace(admin));
+        UUID id = UUID.fromString(project);
+        String path = API + "/projects/" + project + "/ai";
+        String secret = UUID.randomUUID().toString();
+        String body = """
+                {"provider":"OPENAI","model":"test-model","apiKey":"%s"}
+                """;
+
+        mvc.perform(get(path).with(user(admin, "ENGINEER"))).andExpect(status().isForbidden());
+        mvc.perform(put(path).with(user(randomUser(), "ADMIN")).contentType(JSON).content(body.formatted(secret)))
+                .andExpect(status().isNotFound());
+        mvc.perform(put(path).with(user(admin, "ADMIN")).contentType(JSON).content(body.formatted("")))
+                .andExpect(status().isBadRequest());
+        mvc.perform(put(path).with(user(admin, "ADMIN")).contentType(JSON).content(body.formatted(secret)))
+                .andExpect(status().isNoContent());
+        var response = mvc.perform(get(path).with(user(admin, "ADMIN")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.provider").value("OPENAI"))
+                .andExpect(jsonPath("$.credentialConfigured").value(true))
+                .andExpect(jsonPath("$.apiKey").doesNotExist()).andReturn().getResponse();
+        assertFalse(response.getContentAsString().contains(secret));
+        assertNull(providers.resolve(UUID.fromString(other)));
+        assertEquals(secret, providers.resolve(id).apiKey());
+        assertFalse(providers.resolve(id).toString().contains(secret));
+        byte[] stored = jdbc.sql("SELECT encrypted_key FROM project_ai_settings WHERE project_id = ?")
+                .param(id).query(byte[].class).single();
+        assertFalse(new String(stored, java.nio.charset.StandardCharsets.UTF_8).contains(secret));
+
+        String rotated = UUID.randomUUID().toString();
+        mvc.perform(put(path).with(user(admin, "ADMIN")).contentType(JSON).content(body.formatted(rotated)))
+                .andExpect(status().isNoContent());
+        assertEquals(rotated, providers.resolve(id).apiKey());
+        mvc.perform(put(path).with(user(admin, "ADMIN")).contentType(JSON).content("""
+                {"provider":"OLLAMA","model":"local:small"}
+                """)).andExpect(status().isNoContent());
+        assertNull(providers.resolve(id).apiKey());
+        mvc.perform(put(path).with(user(admin, "ADMIN")).contentType(JSON).content("""
+                {"provider":"RULES"}
+                """)).andExpect(status().isNoContent());
+        assertNull(providers.resolve(id).model());
+        mvc.perform(delete(path).with(user(admin, "ADMIN"))).andExpect(status().isNoContent());
+        assertNull(providers.resolve(id));
+    }
+
+    @Test
+    void investigationsRequireAccessToTheIncidentProject() throws Exception {
+        String admin = randomUser();
+        String project = createProject(admin, createWorkspace(admin));
+        String service = registerService(admin, project);
+        String other = createProject(admin, createWorkspace(admin));
+        String response = mvc.perform(post(API + "/incidents").with(user(admin, "ADMIN"))
+                .header(PROJECT, project).contentType(JSON).content("""
+                        {"rootServiceId":"%s","title":"Checkout unavailable",
+                         "description":"Service returned errors during checkout","severity":"SEV2"}
+                        """.formatted(service)))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        String incident = JsonPath.read(response, "$.incident.id");
+        String incidents = API + "/incidents";
+        mvc.perform(get(incidents).with(user(admin, "ADMIN")).header(PROJECT, other))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(0));
+        mvc.perform(get(incidents).with(user(admin, "ADMIN")).header(PROJECT, project))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.content[0].id").value(incident));
+        mvc.perform(get(incidents + "/" + incident).with(user(admin, "ADMIN")).header(PROJECT, other))
+                .andExpect(status().isNotFound());
+        mvc.perform(patch(incidents + "/" + incident + "/acknowledge")
+                .with(user(admin, "ADMIN")).header(PROJECT, other)).andExpect(status().isNotFound());
+        String path = API + "/incidents/" + incident + "/investigate";
+        mvc.perform(post(path).with(user(admin, "ADMIN")).header(PROJECT, other))
+                .andExpect(status().isNotFound());
+        mvc.perform(post(path).with(user(randomUser(), "ADMIN")).header(PROJECT, project))
+                .andExpect(status().isNotFound());
+        mvc.perform(post(path).with(user(admin, "ADMIN")).header(PROJECT, project))
+                .andExpect(status().isServiceUnavailable());
+    }
 
     private static final String PROJECT = "X-OpsPilot-Project";
 
@@ -348,6 +432,11 @@ void invitationGrantsOnlySpecifiedAccess()
 
     String identityId = JsonPath.read(identityResponse, "$.id");
 
+    mvc.perform(get(API + "/workspaces/" + workspace + "/members").with(user(admin, "ADMIN")))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$[?(@.identityId == '" + identityId + "')].projectRoles['" + project + "']")
+                    .value(org.hamcrest.Matchers.contains("VIEWER")));
+
     mvc.perform(
             delete(API + "/workspaces/" + workspace
                     + "/members/" + identityId)
@@ -446,6 +535,50 @@ void invitationGrantsOnlySpecifiedAccess()
                 .andExpect(status().isForbidden());
     }
 
+    @Test
+    void simultaneousRetriesCountOnceAndDisabledPushRollsBackReceipt() throws Exception {
+        String admin = randomUser();
+        String project = createProject(admin, createWorkspace(admin));
+        String id = registerService(admin, project);
+        String settings = API + "/services/" + id + "/monitoring";
+        String events = API + "/integrations/services/" + id + "/events";
+        String payload = event(UUID.randomUUID(), java.time.Instant.now().minusSeconds(1), 503);
+        mvc.perform(put(settings + "/grants").with(user(admin, "ADMIN")).header(PROJECT, project)
+                .contentType(JSON).content("""
+                        {"clientId":"agent","subjectId":"agent-subject","granted":true}
+                        """)).andExpect(status().isNoContent());
+        mvc.perform(post(events).with(machine("agent")).contentType(JSON).content(payload))
+                .andExpect(status().isConflict());
+
+        mvc.perform(put(settings).with(user(admin, "ADMIN")).header(PROJECT, project)
+                .contentType(JSON).content("""
+                        {"mode":"PUSH","enabled":true,"intervalSeconds":30,
+                         "failureThreshold":1,"recoveryThreshold":2}
+                        """)).andExpect(status().isNoContent());
+
+        var start = new java.util.concurrent.CyclicBarrier(4);
+        java.util.concurrent.Callable<Boolean> deliver = () -> {
+            start.await(5, java.util.concurrent.TimeUnit.SECONDS);
+            var response = mvc.perform(post(events).with(machine("agent")).contentType(JSON).content(payload))
+                    .andExpect(status().isOk()).andReturn().getResponse();
+            return JsonPath.read(response.getContentAsString(), "$.duplicate");
+        };
+        try (var workers = java.util.concurrent.Executors.newFixedThreadPool(4)) {
+            int accepted = 0;
+            for (var result : workers.invokeAll(java.util.Collections.nCopies(4, deliver))) {
+                if (!result.get()) {
+                    accepted++;
+                }
+            }
+            assertEquals(1, accepted);
+        }
+        mvc.perform(get(API + "/monitoring/" + id).with(user(admin, "ADMIN")).header(PROJECT, project))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalChecks").value(1))
+                .andExpect(jsonPath("$.status").value("DOWN"));
+        assertEquals(1, jdbc.sql("SELECT count(*) FROM incidents WHERE root_service_id = ?")
+                .param(UUID.fromString(id)).query(Integer.class).single());
+    }
+
     private String event(UUID id, java.time.Instant time, int status) {
         return """
                 {"eventId":"%s","checkedAt":"%s","outcome":"%s","httpStatus":%d,"latencyMs":12}
@@ -481,6 +614,16 @@ void invitationGrantsOnlySpecifiedAccess()
         mvc.perform(get(settings).with(user(admin, "ADMIN")).header(PROJECT, project))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.policy.mode").value("PULL"));
         var claim = claimOnceAcrossWorkers();
+        jdbc.sql("UPDATE monitoring_policies SET next_due_at = now() - interval '1 second' WHERE service_id = ?")
+                .param(UUID.fromString(service)).update();
+        policyService.finish(claim, new com.opspilot.monitoring.domain.HealthObservation(
+                java.time.Instant.now(), com.opspilot.monitoring.domain.HealthObservation.Outcome.SUCCESS, 200, 1));
+        mvc.perform(get(API + "/monitoring/" + service).with(user(admin, "ADMIN")).header(PROJECT, project))
+                .andExpect(status().isNotFound());
+        var replacement = policies.claim().orElseThrow();
+        assertEquals(claim.serviceId(), replacement.serviceId());
+        assertNotEquals(claim.claimId(), replacement.claimId());
+        claim = replacement;
         policyService.finish(claim, new com.opspilot.monitoring.domain.HealthObservation(
                 java.time.Instant.now().minusSeconds(5),
                 com.opspilot.monitoring.domain.HealthObservation.Outcome.TIMEOUT, null, 10));

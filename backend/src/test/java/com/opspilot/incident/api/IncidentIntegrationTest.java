@@ -70,12 +70,27 @@ class IncidentIntegrationTest {
         @Autowired
         private RegistryService registryService;
 
+        @Autowired
+        private org.springframework.jdbc.core.simple.JdbcClient jdbc;
+
         private RestClient client;
 
         @BeforeEach
         void setUp() {
+                jdbc.sql("""
+                        INSERT INTO app_identities(id, issuer, subject)
+                        VALUES ('00000000-0000-0000-0000-000000000003', 'https://opspilot-test.invalid', 'test-user')
+                        ON CONFLICT DO NOTHING
+                        """).update();
+                jdbc.sql("""
+                        INSERT INTO workspace_memberships(workspace_id, identity_id, role)
+                        VALUES ('00000000-0000-0000-0000-000000000001',
+                                '00000000-0000-0000-0000-000000000003', 'ADMIN')
+                        ON CONFLICT DO NOTHING
+                        """).update();
 
                 client = RestClient.builder()
+                                .defaultHeader("X-OpsPilot-Project", PROJECT_ID.toString())
                                 .baseUrl(
                                                 "http://localhost:" + port
                                                                 + "/api/v1/incidents")
@@ -230,6 +245,7 @@ class IncidentIntegrationTest {
         void shouldAllowViewerToReadIncidents() {
 
                 var viewer = RestClient.builder()
+                                .defaultHeader("X-OpsPilot-Project", PROJECT_ID.toString())
                                 .baseUrl(
                                                 "http://localhost:" + port
                                                                 + "/api/v1/incidents")
@@ -251,6 +267,7 @@ class IncidentIntegrationTest {
         void shouldPreventViewerFromCreatingIncident() {
 
                 var viewer = RestClient.builder()
+                                .defaultHeader("X-OpsPilot-Project", PROJECT_ID.toString())
                                 .baseUrl(
                                                 "http://localhost:" + port
                                                                 + "/api/v1/incidents")
@@ -278,6 +295,7 @@ class IncidentIntegrationTest {
                 UUID serviceId = registerService("security-test");
 
                 var engineer = RestClient.builder()
+                                .defaultHeader("X-OpsPilot-Project", PROJECT_ID.toString())
                                 .baseUrl(
                                                 "http://localhost:" + port
                                                                 + "/api/v1/incidents")
@@ -304,6 +322,7 @@ class IncidentIntegrationTest {
         void shouldRejectTokenIssuedForDifferentAudience() {
 
                 var invalidClient = RestClient.builder()
+                                .defaultHeader("X-OpsPilot-Project", PROJECT_ID.toString())
                                 .baseUrl(
                                                 "http://localhost:" + port
                                                                 + "/api/v1/incidents")

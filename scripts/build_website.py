@@ -18,9 +18,9 @@ def page(title, description, content, active='', home=False):
     if home:
         return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)} · OpsPilot</title>
+<title>OpsPilot</title>
 <meta name="description" content="Monitor service health, track incidents, and investigate problems on your own infrastructure.">
-<link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#228360"></head>
+<link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#118d4f"></head>
 <body class="home"><a class="skip" href="#main">Skip to content</a>{content}</body></html>'''
     def link(name, label):
         current = ' aria-current="page"' if name == active else ''
@@ -28,13 +28,13 @@ def page(title, description, content, active='', home=False):
     nav = link('installation', 'Docs') + link('downloads', 'Download')
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)} · OpsPilot</title><meta name="description" content="{escape(description, quote=True)}">
-<link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#080b09"></head>
+<title>OpsPilot</title><meta name="description" content="{escape(description, quote=True)}">
+<link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#ffffff"></head>
 <body{' class="home"' if home else ''}><a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="brand" href="index.html"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span> OpsPilot</a>
+<header class="top"><a class="brand" href="index.html"><img class="brand-logo" src="logo.png" alt="" width="29" height="29"> OpsPilot</a>
 <nav aria-label="Main">{nav}<a href="https://github.com/ideepakchauhan7/opspilot">GitHub ↗</a></nav></header>
 {content}
-<footer><a class="brand" href="index.html">OpsPilot</a><p>Self-hosted operations. Apache 2.0.</p>
+<footer><a class="brand" href="index.html"><img class="brand-logo" src="logo.png" alt="" width="29" height="29">OpsPilot</a><p>Self-hosted operations. Apache 2.0.</p>
 <a href="license.txt">License</a><a href="installation.html#architecture">Architecture</a><a href="installation.html#upgrades-and-recovery">Get help</a></footer>
 </body></html>'''
 
@@ -81,6 +81,8 @@ def build(root, output, release=None):
     guides = {key: (title, (root / source).read_text()) for key, (title, source) in GUIDES.items()}
     landing = (root / 'website/index.html').read_text()
     css = (root / 'website/styles.css').read_text()
+    logo = (root / 'website/logo.svg').read_text()
+    logo_png = (root / 'website/logo.png').read_bytes()
     license_text = (root / 'LICENSE').read_text()
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.website-', dir=output.parent) as staging:
@@ -89,6 +91,8 @@ def build(root, output, release=None):
         (stage / 'index.html').write_text(page('Incident response, on your infrastructure',
             'Self-hosted service monitoring, incident management and evidence-based AI investigation.', landing, home=True))
         (stage / 'styles.css').write_text(css)
+        (stage / 'logo.svg').write_text(logo)
+        (stage / 'logo.png').write_bytes(logo_png)
         (stage / 'license.txt').write_text(license_text)
         for key, (title, source) in guides.items():
             (stage / f'{key}.html').write_text(documentation(key, title, source))

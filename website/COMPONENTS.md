@@ -8,6 +8,6 @@ The original Design B feature panels and FAQ remain in place. The later service-
 
 Previously consulted 21st.dev references: [Feature Card](https://21st.dev/@lavikatiyar/components/feature-card) and [FAQ Accordion Card](https://21st.dev/@cnippet-dev/components/faq-accordion-card). These references do not override the selected Design B composition.
 
-## Magic UI Animated Shiny Text
+## Supplied logo and brand green
 
-[Animated Shiny Text](https://magicui.design/docs/components/animated-shiny-text) was retrieved with `npx shadcn@latest add @magicui/animated-shiny-text` in a temporary registry workspace. Its span, 100px shimmer width, gradient clipped to text, and eight-second keyframes are adapted directly to the static site's HTML/CSS. The existing badge dimensions and text are preserved. The base text stays dark for contrast and the animation is disabled for reduced-motion preferences.
+The header and footer use the original, unmodified transparent `logo.png`. No background tile is added to the website logo. The browser icon uses `logo.svg`, embedding the same supplied PNG over a flat `#118d4f` rectangle without lighting, gradients, or filters. All browser tab titles are `OpsPilot`. Only the opening hero uses the `#118d4f` green palette; all lower homepage sections, documentation, and downloads have white backgrounds; the established hero gradient and grain remain in place, with the brand green used in the gradient.

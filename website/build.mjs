@@ -19,20 +19,20 @@ const repository = 'https://github.com/ideepakchauhan7/opspilot'
 function page(title, content, home = false) {
   if (home) return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escape(title)} · OpsPilot</title>
+<title>OpsPilot</title>
 <meta name="description" content="Open-source, self-hosted service monitoring and incident management with dependency impact and optional local AI investigation.">
-<link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#228360"></head>
+<link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#118d4f"></head>
 <body class="home"><a class="skip" href="#main">Skip to content</a>${content}</body></html>`
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escape(title)} · OpsPilot</title>
+<title>OpsPilot</title>
 <meta name="description" content="Open-source, self-hosted service monitoring and incident management with dependency impact and optional local AI investigation.">
-<link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#080b09"></head>
+<link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#ffffff"></head>
 <body${home ? ' class="home"' : ''}><a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="brand" href="index.html"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span> OpsPilot</a>
+<header class="top"><a class="brand" href="index.html"><img class="brand-logo" src="logo.png" alt="" width="29" height="29"> OpsPilot</a>
 <nav aria-label="Main"><a href="installation.html">Docs</a><a href="downloads.html">Download</a><a href="${repository}">GitHub ↗</a></nav></header>
 ${content}
-<footer><a class="brand" href="index.html">OpsPilot</a><p>Self-hosted operations. Apache 2.0.</p>
+<footer><a class="brand" href="index.html"><img class="brand-logo" src="logo.png" alt="" width="29" height="29">OpsPilot</a><p>Self-hosted operations. Apache 2.0.</p>
 <a href="license.txt">License</a><a href="installation.html#architecture">Architecture</a><a href="installation.html#upgrades-and-recovery">Get help</a></footer></body></html>`
 }
 
@@ -64,6 +64,8 @@ function documentation(key, title, source) {
 const files = new Map([
   ['index.html', page('Incident response, on your infrastructure', await read('website/index.html'), true)],
   ['styles.css', await read('website/styles.css')],
+  ['logo.svg', await read('website/logo.svg')],
+  ['logo.png', await readFile(join(root, 'website/logo.png'))],
   ['license.txt', await read('LICENSE')]
 ])
 for (const [key, [title, path]] of Object.entries(guides)) {
@@ -91,7 +93,7 @@ try {
   }
   // Refuse to replace an existing output or an arbitrary directory.
   await mkdir(output)
-  for (const name of ['index.html', 'styles.css', 'license.txt', 'downloads.html', 'sources',
+  for (const name of ['index.html', 'styles.css', 'logo.svg', 'logo.png', 'license.txt', 'downloads.html', 'sources',
     ...Object.keys(guides).map(key => `${key}.html`)]) {
     await rename(join(stage, name), join(output, name))
   }

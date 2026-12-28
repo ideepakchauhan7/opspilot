@@ -27,7 +27,7 @@ function page(title, content, home = false) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} · OpsPilot</title>
 <meta name="description" content="Self-hosted service monitoring, incident management and evidence-based investigation.">
-<link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#a8e1bd"></head>
+<link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#080b09"></head>
 <body${home ? ' class="home"' : ''}><a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="index.html"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span> OpsPilot</a>
 <nav aria-label="Main"><a href="installation.html">Docs</a><a href="downloads.html">Download</a><a href="${repository}">GitHub ↗</a></nav></header>

@@ -1,0 +1,1610 @@
+{
+  "kind": "synthetic first-hypothesis category agreement",
+  "dataset_sha256": "e91fa8fbbb14054188a314814894a27e82585f9565e39d096bdb6e9c0712ca73",
+  "scorer_sha256": "524f357d0ead09100ba6ebb23946bfaa5112597d6a3935726c8a953ce718157d",
+  "model": "qwen2.5:1.5b",
+  "timeout_seconds": 30,
+  "scoring": "first hypothesis only; multiple category matches incorrect; fallbacks incorrect; no retries",
+  "limitations": [
+    "20 handwritten synthetic diagnostic scenarios, not real or independently observed incidents",
+    "incident description evidence equivalent to include-free-text=true; diagnostic observations are synthetic",
+    "unranked hypothesis list; list order is not a calibrated rank",
+    "regex rubric measures category agreement and requires human review for semantic accuracy",
+    "five scenario families, four variants each; no real-incident accuracy claim"
+  ],
+  "started_at": "2026-12-27T09:46:32.492833+00:00",
+  "cases": [
+    {
+      "id": "synthetic-01",
+      "expected_category": "DNS_FAILURE",
+      "predicted_category": "DNS_FAILURE",
+      "first_hypothesis": "The issue is related to a DNS configuration problem.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 19.687917266001023,
+      "response": {
+        "incidentId": "bbbf3b5b-b63c-5ab0-8671-f7b64fa02917",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The incident is related to an issue with the service that resolves to the IP `inventory.invalid`.",
+            "evidenceIds": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The issue is related to a DNS configuration problem.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The upstream provider is experiencing network issues.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E3"
+              ]
+            },
+            {
+              "text": "The incident's impact is on the services related to inventory management.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E4"
+              ]
+            },
+            {
+              "text": "The problem could be caused by an incorrect resolver configuration.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the DNS configuration for the service that resolves to `inventory.invalid`.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Verify the health of the upstream provider, provider-a, to confirm it is not experiencing issues.",
+              "evidenceIds": [
+                "E3"
+              ]
+            },
+            {
+              "text": "Monitor the affected services to confirm if the issue is affecting them.",
+              "evidenceIds": [
+                "E4"
+              ]
+            },
+            {
+              "text": "Check the resolver configuration and ensure it is correctly configured for the IP address.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The historical data of the incident is incomplete.",
+            "The evidence provided is untrusted and should be treated with caution.",
+            "The health checks and impact analysis may not be immediately applicable due to the incident's state."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "synthetic-02",
+      "expected_category": "DNS_FAILURE",
+      "predicted_category": "DNS_FAILURE",
+      "first_hypothesis": "The issue is related to the hostname resolution service.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 1.5971432389997062,
+      "response": {
+        "incidentId": "d950ea96-381a-5409-b5e1-54b4a46407f0",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The incident involves a service that fails to resolve hostnames and results in an IO_ERROR.",
+            "evidenceIds": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The issue is related to the hostname resolution service.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The hostnames for inventory.invalid are unresolved.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The upstream provider for the service is up and operational.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E3"
+              ]
+            },
+            {
+              "text": "The latency for the service is very high.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the DNS configuration and resolver settings.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Verify if the inventory.invalid hostnames are properly resolved.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Confirm the connectivity to the upstream provider.",
+              "evidenceIds": [
+                "E3"
+              ]
+            },
+            {
+              "text": "Review and update the service's network latency for monitoring.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The evidence provided is limited to the current health observations and may not include all necessary information for diagnosing the issue."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "synthetic-03",
+      "expected_category": "DNS_FAILURE",
+      "predicted_category": "DNS_FAILURE",
+      "first_hypothesis": "The root service service-3 is experiencing a network connectivity issue due to a name resolution failure.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 2.925370990000374,
+      "response": {
+        "incidentId": "aaa5e6da-b2f3-5f67-9fd4-2c91156f1742",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "An incident involving the root service service-3 has occurred, resulting in a network connectivity issue and a potential impact on 3 services. The latest observation shows the root service is down with a latency of 3000 ms, and the upstream provider is up with a successful HTTP response.",
+            "evidenceIds": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The root service service-3 is experiencing a network connectivity issue due to a name resolution failure.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The latest observation indicates an IO_ERROR due to an invalid host name, likely related to the network connectivity issue.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "The root service service-3 is experiencing a network connectivity issue due to a provider failure upstream.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E3"
+              ]
+            },
+            {
+              "text": "The incident has a low impact, as it only potentially affects 3 services.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E4"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Perform a thorough name resolution check on the target host to confirm the issue is not with the service itself.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Attempt to replicate the IO_ERROR condition on the root service to isolate the cause and verify the issue is related to the name resolution process.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Verify the upstream provider's status for the root service to confirm if the issue is related to the network configuration or the provider's failure.",
+              "evidenceIds": [
+                "E3"
+              ]
+            },
+            {
+              "text": "Revisit the incident's impact assessment to confirm the potential service affected are not critical and adjust the incident resolution plan accordingly.",
+              "evidenceIds": [
+                "E4"
+              ]
+            }
+          ],
+          "limitations": [
+            "The evidence provided focuses on the latest observation and health status of the root service and upstream provider, but does not include historical data or detailed logs that could provide deeper insights into the incident's root cause."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "synthetic-04",
+      "expected_category": "DNS_FAILURE",
+      "predicted_category": "DNS_FAILURE",
+      "first_hypothesis": "The root cause is a DNS configuration issue.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 1.7331970570012345,
+      "response": {
+        "incidentId": "b6a6c9c6-713d-5fde-8c72-2397c2b0b9e7",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The incident has the same root cause as the previous occurrence.",
+            "evidenceIds": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The root cause is a DNS configuration issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The cause is an upstream provider service failure.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E3"
+              ]
+            },
+            {
+              "text": "The issue is related to network latency.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "The incident is due to a service provider's service outage.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1",
+                "E4"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Verify DNS records and configurations to ensure they are correct.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Examine the upstream service logs for provider-a to identify any provider-specific issues.",
+              "evidenceIds": [
+                "E3"
+              ]
+            },
+            {
+              "text": "Ping the inventory.invalid service to measure the network latency and investigate if it varies.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Check the service provider's availability and service status.",
+              "evidenceIds": [
+                "E1",
+                "E4"
+              ]
+            }
+          ],
+          "limitations": [
+            "The current incident details might differ from the historical logs.",
+            "The previous and current incident descriptions might not fully capture the root cause.",
+            "The evidence provided is untrusted data and may not be exhaustive."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "synthetic-05",
+      "expected_category": "TLS_EXPIRY",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 0.9343681799982733,
+      "response": {
+        "incidentId": "96421cc4-8b89-552a-8800-3befe27e71ec",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The incident observed involved a service with a root service issue, HTTP connectivity failure, and direct provider reliability issues.",
+            "evidenceIds": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          },
+          "hypotheses": [],
+          "nextSteps": [
+            {
+              "text": "Review the direct provider logs for any potential correlation between the service issue and the provider's service stability.",
+              "evidenceIds": [
+                "E1",
+                "E3"
+              ]
+            },
+            {
+              "text": "Examine the service's configuration and SSL/TLS settings to identify any potential configuration issues.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The observations do not include all the logs necessary to fully understand the incident's root cause."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "synthetic-06",
+      "expected_category": "TLS_EXPIRY",
+      "predicted_category": "TLS_EXPIRY",
+      "first_hypothesis": "The certificate expiration caused the incident.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 1.4951148369982548,
+      "response": {
+        "incidentId": "d8296eaa-1cb7-518a-946e-f89338cbed3f",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service is experiencing an incident with a certificate that has expired.",
+            "evidenceIds": [
+              "E1"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The certificate expiration caused the incident.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The health of the root service is compromised due to the incident.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E2",
+                "E4"
+              ]
+            },
+            {
+              "text": "The root service is failing due to an upstream provider issue.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E3"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the root service's logs for any potential errors related to the expired certificate.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Perform a thorough health check on the root service to identify any underlying issues.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Verify the connectivity to the root service and upstream providers.",
+              "evidenceIds": [
+                "E3"
+              ]
+            }
+          ],
+          "limitations": [
+            "The incident's root cause may be difficult to isolate due to the complexity of the affected services and the service chain.",
+            "The current health observation does not reflect the state of the root service when the incident occurred.",
+            "The incident might have different causes in historical instances."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "synthetic-07",
+      "expected_category": "TLS_EXPIRY",
+      "predicted_category": "FALLBACK",
+      "first_hypothesis": "Connectivity, DNS, TLS or an unavailable server may explain the I/O failure.",
+      "mode": "RULE_BASED_FALLBACK",
+      "correct": false,
+      "seconds": 0.9232964260008885,
+      "response": {
+        "incidentId": "4463aa6c-3d8d-58e4-bb0f-be0e741b5cc2",
+        "mode": "RULE_BASED_FALLBACK",
+        "analysis": {
+          "summary": {
+            "text": "An incident is recorded. Available evidence supports further investigation but does not establish the root cause.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "Connectivity, DNS, TLS or an unavailable server may explain the I/O failure.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Inspect application logs and events around the incident start time.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Repeat the health check and compare its result with available incident evidence.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Verify the availability of upstream dependencies.",
+              "evidenceIds": [
+                "E3"
+              ]
+            },
+            {
+              "text": "Confirm which potentially impacted services are actually failing.",
+              "evidenceIds": [
+                "E4"
+              ]
+            }
+          ],
+          "limitations": [
+            "No application logs or distributed traces were supplied.",
+            "Latest health observations may not represent incident onset.",
+            "Root cause has not been independently confirmed."
+          ]
+        },
+        "warning": "AI provider unavailable or invalid response"
+      }
+    },
+    {
+      "id": "synthetic-08",
+      "expected_category": "TLS_EXPIRY",
+      "predicted_category": "FALLBACK",
+      "first_hypothesis": "Connectivity, DNS, TLS or an unavailable server may explain the I/O failure.",
+      "mode": "RULE_BASED_FALLBACK",
+      "correct": false,
+      "seconds": 2.820508611999685,
+      "response": {
+        "incidentId": "809e3e7c-30b2-55bd-8aac-c19202b6760a",
+        "mode": "RULE_BASED_FALLBACK",
+        "analysis": {
+          "summary": {
+            "text": "An incident is recorded. Available evidence supports further investigation but does not establish the root cause.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "Connectivity, DNS, TLS or an unavailable server may explain the I/O failure.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Inspect application logs and events around the incident start time.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Repeat the health check and compare its result with available incident evidence.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Verify the availability of upstream dependencies.",
+              "evidenceIds": [
+                "E3"
+              ]
+            },
+            {
+              "text": "Confirm which potentially impacted services are actually failing.",
+              "evidenceIds": [
+                "E4"
+              ]
+            }
+          ],
+          "limitations": [
+            "No application logs or distributed traces were supplied.",
+            "Latest health observations may not represent incident onset.",
+            "Root cause has not been independently confirmed."
+          ]
+        },
+        "warning": "AI provider unavailable or invalid response"
+      }
+    },
+    {
+      "id": "synthetic-09",
+      "expected_category": "DB_POOL_EXHAUSTION",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The connection acquisition wait is the root cause of the incident.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 3.642182669998874,
+      "response": {
+        "incidentId": "8db22e8c-d78e-565e-b8ab-6062abb61fd3",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service is experiencing connection acquisition waits that exceed 3000 ms, with an active pool size of 8 and a maximum pool size of 8. The database readiness remains 'UP', indicating normal database connection status. The latest health observation shows that the service is down with a timeout error, reaching up to 3000 ms latency. The upstream service is operating normally, as provider A is in a 'UP' state. The incident has a moderate impact, affecting 3 services. ",
+            "evidenceIds": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The connection acquisition wait is the root cause of the incident.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1",
+                "E2",
+                "E4"
+              ]
+            },
+            {
+              "text": "A database readiness issue is the root cause of the incident.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2",
+                "E4"
+              ]
+            },
+            {
+              "text": "Latency is the root cause of the incident.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2",
+                "E4"
+              ]
+            },
+            {
+              "text": "Provider A is the root cause of the incident.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E3",
+                "E4"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Monitor the connection acquisition wait and the database readiness status closely. If the issue persists, investigate the impact of the root cause on other services.",
+              "evidenceIds": [
+                "E1",
+                "E2",
+                "E4"
+              ]
+            },
+            {
+              "text": "Assess the latency issue and the connection acquisition wait. If there is any correlation between the two issues, address the latency first.",
+              "evidenceIds": [
+                "E2",
+                "E4"
+              ]
+            },
+            {
+              "text": "Check the provider A status and the connection acquisition wait. If provider A is the root cause, investigate how the connection acquisition wait is being handled.",
+              "evidenceIds": [
+                "E3",
+                "E4"
+              ]
+            },
+            {
+              "text": "Assess the impact of the incident and the services affected by the impact. If the incident is affecting multiple services, prioritize the services that may be impacted the most.",
+              "evidenceIds": [
+                "E1",
+                "E2",
+                "E4"
+              ]
+            }
+          ],
+          "limitations": [
+            "The incident health observation and evidence are from the latest observation. The incident may have progressed since the last observation.",
+            "The evidence suggests that the root cause could be related to the database readiness, the connection acquisition wait, or a provider issue. The evidence does not specify which one is the root cause.",
+            "The incident has a moderate impact, affecting 3 services. While this information is important, it does not provide insights into the specific services that are affected.",
+            "The incident is not reproducible due to the nature of the connection acquisition wait issue, which is a system-level resource issue."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "synthetic-10",
+      "expected_category": "DB_POOL_EXHAUSTION",
+      "predicted_category": "FALLBACK",
+      "first_hypothesis": "Slow processing, network delay or dependency latency may explain the observed timeout.",
+      "mode": "RULE_BASED_FALLBACK",
+      "correct": false,
+      "seconds": 7.63569227699918,
+      "response": {
+        "incidentId": "82265a4c-47dd-5efe-a59f-dd02035d282c",
+        "mode": "RULE_BASED_FALLBACK",
+        "analysis": {
+          "summary": {
+            "text": "An incident is recorded. Available evidence supports further investigation but does not establish the root cause.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "Slow processing, network delay or dependency latency may explain the observed timeout.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Inspect application logs and events around the incident start time.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Repeat the health check and compare its result with available incident evidence.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Verify the availability of upstream dependencies.",
+              "evidenceIds": [
+                "E3"
+              ]
+            },
+            {
+              "text": "Confirm which potentially impacted services are actually failing.",
+              "evidenceIds": [
+                "E4"
+              ]
+            }
+          ],
+          "limitations": [
+            "No application logs or distributed traces were supplied.",
+            "Latest health observations may not represent incident onset.",
+            "Root cause has not been independently confirmed."
+          ]
+        },
+        "warning": "AI provider unavailable or invalid response"
+      }
+    },
+    {
+      "id": "synthetic-11",
+      "expected_category": "DB_POOL_EXHAUSTION",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The service is down due to an issue with the database.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 3.3821879049974086,
+      "response": {
+        "incidentId": "ca41332e-e9c7-5924-a229-eafafcc37978",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The incident involves a service that is currently down. The root service is `service-11`, with a severity of `SEV2` and an open status. The service is experiencing issues because it is waiting for database connections, with a pool usage of 8 out of 8 and zero free slots. The database is accepting connections. The latest observation shows the service is down with a timeout and latency of 3000 ms. The direct provider is `provider-a`, which is up and accepting requests. The incident has a moderate impact as it affects 3 potentially affected services.",
+            "evidenceIds": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The service is down due to an issue with the database.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1",
+                "E3"
+              ]
+            },
+            {
+              "text": "The service is down due to network issues with `provider-a`.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E4"
+              ]
+            },
+            {
+              "text": "The service is down due to an internal issue with `service-11`.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "The service is down due to insufficient capacity of the service pool.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the database connection queue for any pending requests that could be causing the service to wait.",
+              "evidenceIds": [
+                "E1",
+                "E3"
+              ]
+            },
+            {
+              "text": "Verify if `provider-a` is experiencing any connectivity issues that could affect the service.",
+              "evidenceIds": [
+                "E1",
+                "E4"
+              ]
+            },
+            {
+              "text": "Examine the service logs for any errors or warnings related to `service-11`.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "Check if there are any scheduled jobs that could be causing the service to wait for database connections.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The service is not up, and its logs and metrics are not available, making it difficult to diagnose the root cause.",
+            "The evidence provided is untrusted, and the service might have been down for some time before the incident occurred.",
+            "The impact is based on an incident creation snapshot, and the actual impact might be different.",
+            "The evidence provided is limited to the observed facts, and historical incidents are not proof of the current incident's cause."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "synthetic-12",
+      "expected_category": "DB_POOL_EXHAUSTION",
+      "predicted_category": "FALLBACK",
+      "first_hypothesis": "Slow processing, network delay or dependency latency may explain the observed timeout.",
+      "mode": "RULE_BASED_FALLBACK",
+      "correct": false,
+      "seconds": 0.5812173509984859,
+      "response": {
+        "incidentId": "2cbe6291-00ce-5760-936d-3939b08d54fe",
+        "mode": "RULE_BASED_FALLBACK",
+        "analysis": {
+          "summary": {
+            "text": "An incident is recorded. Available evidence supports further investigation but does not establish the root cause.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "Slow processing, network delay or dependency latency may explain the observed timeout.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Inspect application logs and events around the incident start time.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Repeat the health check and compare its result with available incident evidence.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Verify the availability of upstream dependencies.",
+              "evidenceIds": [
+                "E3"
+              ]
+            },
+            {
+              "text": "Confirm which potentially impacted services are actually failing.",
+              "evidenceIds": [
+                "E4"
+              ]
+            }
+          ],
+          "limitations": [
+            "No application logs or distributed traces were supplied.",
+            "Latest health observations may not represent incident onset.",
+            "Root cause has not been independently confirmed."
+          ]
+        },
+        "warning": "AI provider unavailable or invalid response"
+      }
+    },
+    {
+      "id": "synthetic-13",
+      "expected_category": "UPSTREAM_OUTAGE",
+      "predicted_category": "FALLBACK",
+      "first_hypothesis": "The health endpoint reported an HTTP failure. Application or upstream dependency problems are possible.",
+      "mode": "RULE_BASED_FALLBACK",
+      "correct": false,
+      "seconds": 0.6048263080010656,
+      "response": {
+        "incidentId": "2252a426-47d8-56da-9cfd-aae0c2543cca",
+        "mode": "RULE_BASED_FALLBACK",
+        "analysis": {
+          "summary": {
+            "text": "An incident is recorded. Available evidence supports further investigation but does not establish the root cause.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The health endpoint reported an HTTP failure. Application or upstream dependency problems are possible.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Inspect application logs and events around the incident start time.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Repeat the health check and compare its result with available incident evidence.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Verify the availability of upstream dependencies.",
+              "evidenceIds": [
+                "E3"
+              ]
+            },
+            {
+              "text": "Confirm which potentially impacted services are actually failing.",
+              "evidenceIds": [
+                "E4"
+              ]
+            }
+          ],
+          "limitations": [
+            "No application logs or distributed traces were supplied.",
+            "Latest health observations may not represent incident onset.",
+            "Root cause has not been independently confirmed."
+          ]
+        },
+        "warning": "AI provider unavailable or invalid response"
+      }
+    },
+    {
+      "id": "synthetic-14",
+      "expected_category": "UPSTREAM_OUTAGE",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The 503 errors are caused by a network issue preventing service provider's request from reaching the dependent service.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 1.6950965910000377,
+      "response": {
+        "incidentId": "cfc54b02-4cbe-58de-af0e-ec2fcf0c383a",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "Service provider and dependent service are experiencing 503 HTTP errors.",
+            "evidenceIds": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The 503 errors are caused by a network issue preventing service provider's request from reaching the dependent service.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2",
+                "E3"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Verify network connectivity between the provider and the dependent service.",
+              "evidenceIds": [
+                "E2",
+                "E3"
+              ]
+            },
+            {
+              "text": "Perform a DNS resolution test to confirm the correct DNS records for the dependent service.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Check the log files for any provider-specific error messages that could indicate the cause.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Trigger an initial health check of the provider and dependent service endpoints to confirm the observed 503 errors.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "Observations are based on the current state of the incident and may differ from the state when the incident occurred.",
+            "Historical incidents are not proof that the current incident has the same cause.",
+            "Root cause confirmation cannot be guaranteed without further investigation."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "synthetic-15",
+      "expected_category": "UPSTREAM_OUTAGE",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The 503 errors are due to the service itself being down.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 3.4010689450005884,
+      "response": {
+        "incidentId": "9f6ad192-8966-5923-a817-420a800e9f2f",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service 'service-15' is experiencing a 503 error due to being unreachable and having a provider that is also unreachable. This has caused all its consumers to return 503 errors, and the health status of the service has changed to 'DOWN'. The provider of the service is 'provider-a'.",
+            "evidenceIds": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The 503 errors are due to the service itself being down.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1",
+                "E2",
+                "E3",
+                "E4"
+              ]
+            },
+            {
+              "text": "The 503 errors are due to the provider being down.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2",
+                "E3",
+                "E4"
+              ]
+            },
+            {
+              "text": "The 503 errors are due to a third-party service being down.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2",
+                "E3",
+                "E4"
+              ]
+            },
+            {
+              "text": "The 503 errors are due to a configuration issue with the service itself.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1",
+                "E2",
+                "E3",
+                "E4"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the health status of the service and its providers.",
+              "evidenceIds": [
+                "E2",
+                "E3",
+                "E4"
+              ]
+            },
+            {
+              "text": "Monitor the service's logs for any configuration changes.",
+              "evidenceIds": [
+                "E1",
+                "E2",
+                "E3",
+                "E4"
+              ]
+            },
+            {
+              "text": "Verify if there are any upstream providers or services that might be causing the issue.",
+              "evidenceIds": [
+                "E1",
+                "E2",
+                "E3",
+                "E4"
+              ]
+            },
+            {
+              "text": "Perform a health scan on the network to rule out any connectivity issues.",
+              "evidenceIds": [
+                "E1",
+                "E2",
+                "E3",
+                "E4"
+              ]
+            }
+          ],
+          "limitations": [
+            "The observed evidence is limited to the current incident's health status and the potential causes of the 503 errors.",
+            "The evidence does not provide a definitive answer for the root cause, as it is possible that multiple factors might be at play.",
+            "The incident was created based on the health snapshot, which might not reflect the current state of the system.",
+            "The evidence is unverified and does not include historical data or detailed logs."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "synthetic-16",
+      "expected_category": "UPSTREAM_OUTAGE",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The service is experiencing a problem due to a shared provider failing its health check.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 2.565442734001408,
+      "response": {
+        "incidentId": "657ffecc-8a61-5e52-bcf6-ae7fdc1f1025",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "Root service service-16 of severity SEV2 is currently experiencing issues, with direct provider provider-a also failing its health check. There is a 503 HTTP error response and latency of 3000ms. The service's status is currently down and 3 potentially affected services are impacted.",
+            "evidenceIds": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The service is experiencing a problem due to a shared provider failing its health check.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The issue is caused by the direct provider failing its own health check.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2",
+                "E3"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Monitor the service and providers for further indicators of failure.",
+              "evidenceIds": [
+                "E2",
+                "E3"
+              ]
+            },
+            {
+              "text": "Review the potentially affected services to determine if further remediation is necessary.",
+              "evidenceIds": [
+                "E4"
+              ]
+            },
+            {
+              "text": "Consider deploying a temporary load balancer or other redundancy solution to ensure service availability.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Execute a health check for the shared provider and direct provider to identify root causes.",
+              "evidenceIds": [
+                "E1",
+                "E2",
+                "E3"
+              ]
+            }
+          ],
+          "limitations": [
+            "The observed evidence is untrusted as it is based on an incident that occurred in the past, and not the current incident. Therefore, the root cause of the current incident may differ.",
+            "The observed health check results are outdated, hence they do not reflect the current state of the system.",
+            "The evidence suggests that the issue is shared between the service and the direct provider, but it does not definitively identify the cause of the failure.",
+            "No historical incidents have been provided to support the hypotheses or provide proof for the current incident's root cause."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "synthetic-17",
+      "expected_category": "DEPLOYMENT_REGRESSION",
+      "predicted_category": "FALLBACK",
+      "first_hypothesis": "The health endpoint reported an HTTP failure. Application or upstream dependency problems are possible.",
+      "mode": "RULE_BASED_FALLBACK",
+      "correct": false,
+      "seconds": 0.732175241002551,
+      "response": {
+        "incidentId": "cbf0a8c9-44e8-5ae5-8e4f-b5c1c2718671",
+        "mode": "RULE_BASED_FALLBACK",
+        "analysis": {
+          "summary": {
+            "text": "An incident is recorded. Available evidence supports further investigation but does not establish the root cause.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The health endpoint reported an HTTP failure. Application or upstream dependency problems are possible.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Inspect application logs and events around the incident start time.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Repeat the health check and compare its result with available incident evidence.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Verify the availability of upstream dependencies.",
+              "evidenceIds": [
+                "E3"
+              ]
+            },
+            {
+              "text": "Confirm which potentially impacted services are actually failing.",
+              "evidenceIds": [
+                "E4"
+              ]
+            }
+          ],
+          "limitations": [
+            "No application logs or distributed traces were supplied.",
+            "Latest health observations may not represent incident onset.",
+            "Root cause has not been independently confirmed."
+          ]
+        },
+        "warning": "AI provider unavailable or invalid response"
+      }
+    },
+    {
+      "id": "synthetic-18",
+      "expected_category": "DEPLOYMENT_REGRESSION",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The root service is experiencing a hardware failure.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 2.5482816490002733,
+      "response": {
+        "incidentId": "9c08d6d4-e00a-5a6e-896a-11a067fa0c46",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service 'service-18' is experiencing issues with a new application build, resulting in status 'DOWN' with HTTP error '500' and latency '3000ms'. The previous build of the same service handles traffic successfully. The latest observation shows that a direct provider's service is 'UP' with HTTP status '200'. There are 3 potentially affected services as a result of this incident.",
+            "evidenceIds": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The root service is experiencing a hardware failure.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "The issue with the new application build is related to the new application configuration.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The direct provider's service is unaffected by the incident.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E3"
+              ]
+            },
+            {
+              "text": "The issue with the new application build is related to the new environment setup.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the environment setup for the new application build to confirm if there are any inconsistencies.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Monitor the root service for any further indications of the problem.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "Verify the configuration and environment setup of the direct provider's service to ensure it is not affected by the incident.",
+              "evidenceIds": [
+                "E3"
+              ]
+            }
+          ],
+          "limitations": [
+            "The direct provider's service is not included in the impact observations, which could affect the hypothesis that it is unaffected by the incident."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "synthetic-19",
+      "expected_category": "DEPLOYMENT_REGRESSION",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The rollback is the primary cause of the observed issues.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 3.237106460001087,
+      "response": {
+        "incidentId": "08fd708a-684e-5fc3-b104-57faffa52f33",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "A rollback of the application release stopped 500 responses, while database and upstream checks remain operational.",
+            "evidenceIds": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The rollback is the primary cause of the observed issues.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1",
+                "E2",
+                "E3"
+              ]
+            },
+            {
+              "text": "The rollback is not the root cause, but a potential issue with upstream services.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2",
+                "E4"
+              ]
+            },
+            {
+              "text": "A network issue between provider-a and the affected services is causing the issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2",
+                "E3",
+                "E4"
+              ]
+            },
+            {
+              "text": "There is a database issue preventing the response, but not affecting the entire service.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E2",
+                "E3",
+                "E4"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Verify the rollback and application release history.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Test the database and upstream services independently.",
+              "evidenceIds": [
+                "E3",
+                "E4"
+              ]
+            },
+            {
+              "text": "Check for network connectivity issues between provider-a and affected services.",
+              "evidenceIds": [
+                "E2",
+                "E3",
+                "E4"
+              ]
+            },
+            {
+              "text": "Perform a targeted impact analysis focusing on the rollback and its dependencies.",
+              "evidenceIds": [
+                "E4"
+              ]
+            },
+            {
+              "text": "Revert to a previous application version to isolate the rollback's effect.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Monitor the affected services for any additional issues that may arise.",
+              "evidenceIds": [
+                "E2",
+                "E3",
+                "E4"
+              ]
+            }
+          ],
+          "limitations": [
+            "The incident occurred before we were able to review the evidence, so some details may be missing.",
+            "The evidence does not provide a definitive timeline or sequence of events, which makes it difficult to pinpoint the exact cause of the incident.",
+            "The rollback was part of an ongoing change, so the full context of the rollback process is not clear, making it challenging to isolate the primary cause.",
+            "The impact analysis was limited to the snapshot provided and does not include the full impact timeline."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "synthetic-20",
+      "expected_category": "DEPLOYMENT_REGRESSION",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The root cause is a configuration mismatch.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 1.8516309419974277,
+      "response": {
+        "incidentId": "2a4d1432-bf61-5a5e-8248-4cd53ec69d51",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The incident involves a new release that has introduced a 500 error for a request that previously succeeded on the prior release with the same configuration and dependencies.",
+            "evidenceIds": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The root cause is a configuration mismatch.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The root cause is an upstream provider issue.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E3"
+              ]
+            },
+            {
+              "text": "The root cause is a dependency problem.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The root cause is a service version issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Verify the configuration of service-20 and compare it with the previous release.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Contact the upstream provider provider-a for further investigation.",
+              "evidenceIds": [
+                "E3"
+              ]
+            },
+            {
+              "text": "Check the service dependencies for any issues that may have changed.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Perform a detailed analysis of the new release's version and compare it with the previous release.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "Incomplete evidence on the specific services affected by the incident."
+          ]
+        },
+        "warning": null
+      }
+    }
+  ],
+  "ollama_version": {
+    "version": "0.33.3"
+  },
+  "model_metadata": {
+    "name": "qwen2.5:1.5b",
+    "model": "qwen2.5:1.5b",
+    "modified_at": "2026-12-27T15:13:12.092159573+05:30",
+    "size": 986061892,
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "1.5B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 1536
+    },
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  "status": "complete",
+  "labeled_synthetic_scenarios": 20,
+  "correct_first_hypothesis_categories": 5,
+  "first_hypothesis_agreement_percent": 25.0,
+  "llm_response_coverage_percent": 70.0,
+  "fallbacks": 6,
+  "conditional_llm_agreement_percent": 35.714285714285715,
+  "finished_at": "2026-12-27T09:47:55.597351+00:00"
+}

@@ -13,9 +13,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
-    'LICENSE', 'INSTALLATION.md', 'DISTRIBUTION.md', '.env.install.example',
-    'docs/performance.md', 'docs/release-notes-1.0.0.md', 'benchmarks/local-reference.json',
-    'docs/public-deployment.md', 'docs/ci-releases.md', 'docs/security-recovery.md', 'docs/monitoring.md', 'docs/ai.md', 'docs/architecture.md', 'docs/troubleshooting.md',
+    'LICENSE', 'README.md', '.env.install.example', 'benchmarks/local-reference.json',
     'compose.install.yml', 'compose.install.local.yml', 'compose.install.server.yml',
     'compose.monitoring.yml', 'infrastructure/Caddyfile.install',
     'infrastructure/keycloak/opspilot-realm.json',

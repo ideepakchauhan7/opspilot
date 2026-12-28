@@ -27,7 +27,7 @@ function page(title, content) {
 <nav aria-label="Main"><a href="installation.html">Docs</a><a href="downloads.html">Download</a><a href="${repository}">GitHub ↗</a></nav></header>
 ${content}
 <footer><a class="brand" href="index.html">OpsPilot</a><p>Self-hosted operations. Apache 2.0.</p>
-<a href="license.txt">License</a><a href="architecture.html">Architecture</a><a href="troubleshooting.html">Get help</a></footer></body></html>`
+<a href="license.txt">License</a><a href="installation.html#architecture">Architecture</a><a href="installation.html#upgrades-and-recovery">Get help</a></footer></body></html>`
 }
 
 function documentation(key, title, source) {
@@ -51,7 +51,7 @@ function documentation(key, title, source) {
     `<a href="${slug}.html"${slug === key ? ' aria-current="page"' : ''}>${escape(label)}</a>`).join('')
   const toc = headings.map(({ id, label }) => `<li><a href="#${id}">${escape(label)}</a></li>`).join('')
   return page(title, `<div class="docs"><aside><p class="eyebrow">Documentation</p>
-<nav aria-label="Guides">${links}</nav><a class="text-link" href="sources/${key}.md" download>Download this guide ↓</a></aside>
+<nav aria-label="Guides">${links}</nav><a class="text-link" href="sources/README.md" download>Download this guide ↓</a></aside>
 <main id="main" class="prose">${rendered}</main><aside class="toc"><p class="eyebrow">On this page</p><ul>${toc}</ul></aside></div>`)
 }
 
@@ -63,7 +63,7 @@ const files = new Map([
 for (const [key, [title, path]] of Object.entries(guides)) {
   const source = await read(path)
   files.set(`${key}.html`, documentation(key, title, source))
-  files.set(`sources/${key}.md`, source)
+  files.set(`sources/README.md`, source)
 }
 files.set('downloads.html', page('Download', `<main id="main" class="prose standalone">
 <h1>Download OpsPilot</h1><p class="lead">Get a versioned Docker source bundle from GitHub Releases.</p>
@@ -73,7 +73,7 @@ files.set('downloads.html', page('Download', `<main id="main" class="prose stand
 <h2>Install on your infrastructure</h2><p>Python 3, Docker Engine and Compose are required. Verify the archive checksums and extract one archive, then run these commands from its version directory.</p>
 <pre><code>python3 scripts/verify_release.py
 python3 scripts/install.py --start</code></pre><a href="installation.html">Follow the installation guide →</a>
-<h2>Verification scope</h2><p>See the <a href="distribution.html#verification-boundaries">verification boundaries</a> before installation.</p></main>`))
+<h2>Verification scope</h2><p>See the <a href="installation.html#verification-boundaries">verification boundaries</a> before installation.</p></main>`))
 
 await mkdir(dirname(output), { recursive: true })
 const stage = await mkdtemp(join(dirname(output), '.website-node-'))

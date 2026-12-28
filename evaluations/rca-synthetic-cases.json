@@ -1,0 +1,586 @@
+{
+  "scope": "20 handwritten synthetic diagnostic scenarios, not real or independently observed incidents",
+  "evidence_mode": "incident description evidence equivalent to include-free-text=true; diagnostic observations are synthetic",
+  "cases": [
+    {
+      "id": "synthetic-01",
+      "expected_category": "DNS_FAILURE",
+      "context": {
+        "incidentId": "bbbf3b5b-b63c-5ab0-8671-f7b64fa02917",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-1; severity=SEV2; status=OPEN. Description=The resolver returned NXDOMAIN for inventory.invalid. Connecting to the recorded IP succeeds."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=UP; outcome=SUCCESS; HTTP=200."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-02",
+      "expected_category": "DNS_FAILURE",
+      "context": {
+        "incidentId": "d950ea96-381a-5409-b5e1-54b4a46407f0",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-2; severity=SEV2; status=OPEN. Description=Hostname lookup for inventory.invalid fails with EAI_NONAME. A TCP connection to its IP succeeds."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=UP; outcome=SUCCESS; HTTP=200."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-03",
+      "expected_category": "DNS_FAILURE",
+      "context": {
+        "incidentId": "aaa5e6da-b2f3-5f67-9fd4-2c91156f1742",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-3; severity=SEV2; status=OPEN. Description=Name resolution reports no such host for inventory.invalid; bypassing the resolver restores connectivity."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=UP; outcome=SUCCESS; HTTP=200."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-04",
+      "expected_category": "DNS_FAILURE",
+      "context": {
+        "incidentId": "b6a6c9c6-713d-5fde-8c72-2397c2b0b9e7",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-4; severity=SEV2; status=OPEN. Description=A DNS query for inventory.invalid returns an empty answer. The same service remains reachable by IP."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=UP; outcome=SUCCESS; HTTP=200."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-05",
+      "expected_category": "TLS_EXPIRY",
+      "context": {
+        "incidentId": "96421cc4-8b89-552a-8800-3befe27e71ec",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-5; severity=SEV2; status=OPEN. Description=The HTTPS handshake rejects a certificate whose notAfter timestamp is yesterday. TCP connectivity succeeds."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=UP; outcome=SUCCESS; HTTP=200."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-06",
+      "expected_category": "TLS_EXPIRY",
+      "context": {
+        "incidentId": "d8296eaa-1cb7-518a-946e-f89338cbed3f",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-6; severity=SEV2; status=OPEN. Description=Clients report certificate has expired during TLS handshake; the certificate expiry time predates the incident."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=UP; outcome=SUCCESS; HTTP=200."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-07",
+      "expected_category": "TLS_EXPIRY",
+      "context": {
+        "incidentId": "4463aa6c-3d8d-58e4-bb0f-be0e741b5cc2",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-7; severity=SEV2; status=OPEN. Description=HTTPS validation fails because the remote certificate validity period has ended. The endpoint TCP port is open."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=UP; outcome=SUCCESS; HTTP=200."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-08",
+      "expected_category": "TLS_EXPIRY",
+      "context": {
+        "incidentId": "809e3e7c-30b2-55bd-8aac-c19202b6760a",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-8; severity=SEV2; status=OPEN. Description=The TLS client reports CERT_HAS_EXPIRED. The presented certificate expired before the first failed request."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=UP; outcome=SUCCESS; HTTP=200."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-09",
+      "expected_category": "DB_POOL_EXHAUSTION",
+      "context": {
+        "incidentId": "8db22e8c-d78e-565e-b8ab-6062abb61fd3",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-9; severity=SEV2; status=OPEN. Description=Connection acquisition waits reach 3000 ms; pool active=8, maximum=8, idle=0. Database readiness remains UP."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=TIMEOUT; HTTP=None; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=UP; outcome=SUCCESS; HTTP=200."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-10",
+      "expected_category": "DB_POOL_EXHAUSTION",
+      "context": {
+        "incidentId": "82265a4c-47dd-5efe-a59f-dd02035d282c",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-10; severity=SEV2; status=OPEN. Description=All eight connection slots are occupied, no idle connection exists, and requests time out waiting to borrow one."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=TIMEOUT; HTTP=None; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=UP; outcome=SUCCESS; HTTP=200."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-11",
+      "expected_category": "DB_POOL_EXHAUSTION",
+      "context": {
+        "incidentId": "ca41332e-e9c7-5924-a229-eafafcc37978",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-11; severity=SEV2; status=OPEN. Description=Requests queue while acquiring database connections. Pool usage is 8 of 8 and free slots are zero; database accepts connections."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=TIMEOUT; HTTP=None; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=UP; outcome=SUCCESS; HTTP=200."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-12",
+      "expected_category": "DB_POOL_EXHAUSTION",
+      "context": {
+        "incidentId": "2cbe6291-00ce-5760-936d-3939b08d54fe",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-12; severity=SEV2; status=OPEN. Description=The application reports timeout waiting for a pooled connection. Every pool slot is in use while database readiness succeeds."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=TIMEOUT; HTTP=None; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=UP; outcome=SUCCESS; HTTP=200."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-13",
+      "expected_category": "UPSTREAM_OUTAGE",
+      "context": {
+        "incidentId": "2252a426-47d8-56da-9cfd-aae0c2543cca",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-13; severity=SEV2; status=OPEN. Description=Requests to the only downstream provider return 503; its direct health check also returns 503. Other independent services are UP."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-14",
+      "expected_category": "UPSTREAM_OUTAGE",
+      "context": {
+        "incidentId": "cfc54b02-4cbe-58de-af0e-ec2fcf0c383a",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-14; severity=SEV2; status=OPEN. Description=The dependent service responds 503 whenever provider calls fail; the provider itself is DOWN with repeated 503 responses."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-15",
+      "expected_category": "UPSTREAM_OUTAGE",
+      "context": {
+        "incidentId": "9f6ad192-8966-5923-a817-420a800e9f2f",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-15; severity=SEV2; status=OPEN. Description=The provider is unreachable to all its consumers. Their 503 errors began after its health changed to DOWN."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-16",
+      "expected_category": "UPSTREAM_OUTAGE",
+      "context": {
+        "incidentId": "657ffecc-8a61-5e52-bcf6-ae7fdc1f1025",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-16; severity=SEV2; status=OPEN. Description=A shared provider fails its own health check. Consumers report 503 responses from calls to that provider."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-17",
+      "expected_category": "DEPLOYMENT_REGRESSION",
+      "context": {
+        "incidentId": "cbf0a8c9-44e8-5ae5-8e4f-b5c1c2718671",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-17; severity=SEV2; status=OPEN. Description=Errors started immediately after build 42 rollout. Reverting to build 41 restores requests with the same input and unchanged dependencies."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=500; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=UP; outcome=SUCCESS; HTTP=200."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-18",
+      "expected_category": "DEPLOYMENT_REGRESSION",
+      "context": {
+        "incidentId": "9c08d6d4-e00a-5a6e-896a-11a067fa0c46",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-18; severity=SEV2; status=OPEN. Description=Only instances on the new application build return 500. Previous-build instances handle identical traffic successfully."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=500; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=UP; outcome=SUCCESS; HTTP=200."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-19",
+      "expected_category": "DEPLOYMENT_REGRESSION",
+      "context": {
+        "incidentId": "08fd708a-684e-5fc3-b104-57faffa52f33",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-19; severity=SEV2; status=OPEN. Description=A rollback of the application release stops the 500 responses. Database and upstream checks stay UP throughout."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=500; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=UP; outcome=SUCCESS; HTTP=200."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-20",
+      "expected_category": "DEPLOYMENT_REGRESSION",
+      "context": {
+        "incidentId": "2a4d1432-bf61-5a5e-8248-4cd53ec69d51",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=service-20; severity=SEV2; status=OPEN. Description=The new release returns 500 for a request that succeeds on the prior release with the same configuration and dependencies."
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=500; latencyMs=3000."
+          },
+          {
+            "id": "E3",
+            "kind": "UPSTREAM",
+            "text": "Direct provider=provider-a; Latest observation: status=UP; outcome=SUCCESS; HTTP=200."
+          },
+          {
+            "id": "E4",
+            "kind": "IMPACT",
+            "text": "Incident creation impact snapshot: 3 potentially affected services."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -28,7 +28,7 @@ def page(title, description, content, active=''):
 <nav aria-label="Main">{nav}<a href="https://github.com/ideepakchauhan7/opspilot">GitHub ↗</a></nav></header>
 {content}
 <footer><a class="brand" href="index.html">OpsPilot</a><p>Self-hosted operations. Apache 2.0.</p>
-<a href="license.txt">License</a><a href="architecture.html">Architecture</a><a href="troubleshooting.html">Get help</a></footer>
+<a href="license.txt">License</a><a href="installation.html#architecture">Architecture</a><a href="installation.html#upgrades-and-recovery">Get help</a></footer>
 </body></html>'''
 
 
@@ -39,7 +39,7 @@ def documentation(key, title, source):
                     + f'>{escape(label)}</a>' for slug, (label, _) in GUIDES.items())
     return page(title, 'OpsPilot guide to ' + title.lower(), f'''
 <div class="docs"><aside><p class="eyebrow">Documentation</p><nav aria-label="Guides">{links}</nav>
-<a class="text-link" href="sources/{key}.md" download>Download this guide ↓</a></aside>
+<a class="text-link" href="sources/README.md" download>Download this guide ↓</a></aside>
 <main id="main" class="prose">{rendered}</main><aside class="toc"><p class="eyebrow">On this page</p>{document.toc}</aside></div>''', 'installation')
 
 
@@ -85,7 +85,7 @@ def build(root, output, release=None):
         (stage / 'license.txt').write_text(license_text)
         for key, (title, source) in guides.items():
             (stage / f'{key}.html').write_text(documentation(key, title, source))
-            (stage / 'sources' / f'{key}.md').write_text(source)
+            (stage / 'sources' / 'README.md').write_text(source)
         if archives:
             (stage / 'downloads').mkdir()
             items = ''.join(f'<a class="button" href="downloads/{name}" download>{"ZIP" if name.endswith(".zip") else "tar.gz"} ↓</a>' for name in archives)
@@ -103,7 +103,7 @@ def build(root, output, release=None):
 python3 scripts/install.py --start</code></pre>
 <p><a href="installation.html">Follow the installation guide →</a></p><h2>Build a release locally</h2>
 <pre><code>python3 scripts/build_release.py --version 1.0.0</code></pre>
-<p><a href="distribution.html">Read the distribution and upgrade guide →</a></p>
+<p><a href="installation.html#upgrades-and-recovery">Read the distribution and upgrade guide →</a></p>
 <h2>Verification scope</h2><p>Local tests cover the application, roles, guided setup and archive extraction. Production server rollout, public TLS and performance benchmarks require separate verification. See the distribution guide for current validation boundaries.</p>'''
         (stage / 'downloads.html').write_text(page('Download', 'Download and install the OpsPilot Docker source distribution.', '<main id="main" class="prose standalone">' + body + '</main>', 'downloads'))
         # An exclusive destination prevents replacing a previous build or an arbitrary directory.

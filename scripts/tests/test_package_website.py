@@ -26,7 +26,7 @@ class PublicWebsitePackageTest(unittest.TestCase):
                     for path in (output / 'public').rglob('*') if path.is_file()}
                 self.assertEqual(set(zipped.namelist()), expected)
                 self.assertIn('public/index.html', expected)
-                self.assertIn('public/public-deployment.html', expected)
+                self.assertIn('public/installation.html', expected)
                 self.assertFalse(any(part.startswith('.') for name in expected
                                      for part in Path(name).parts))
                 for name in expected:

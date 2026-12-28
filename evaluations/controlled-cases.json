@@ -1,0 +1,2009 @@
+{
+  "scope": "50 controlled local fault episodes, five fixture families repeated 10 times; not independent real production incidents",
+  "evidence_mode": "captured diagnostic errors in incident-description evidence; equivalent to include-free-text=true, not default context",
+  "collector_sha256": "61bb1ccebee6b1f4618f7cec6092a56e727b284d624b50943060cabfa072d610",
+  "collected_at": "2026-12-28T08:35:09.693487+00:00",
+  "causal_checks": "each case succeeds before injection, fails during the owned intervention, succeeds after restoration; labels withheld from model",
+  "cases": [
+    {
+      "id": "controlled-01",
+      "expected_category": "DNS_CONFIGURATION",
+      "fault_family_repetition": 1,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 4.934361999858083
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "gaierror: [Errno -2] Name or service not known",
+          "latency_ms": 96.27623899996252
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 1.716984999802662
+        }
+      },
+      "context": {
+        "incidentId": "14a82179-612a-4348-a299-0bcda71d39eb",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-1; severity=SEV2; status=OPEN. Description=gaierror: [Errno -2] Name or service not known"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=96.3."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-02",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "fault_family_repetition": 1,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 14.111251000031189
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>",
+          "latency_ms": 10.56897300009041
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 1.8812389998856816
+        }
+      },
+      "context": {
+        "incidentId": "467df078-0a14-40ce-a23a-caa28dffef84",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-2; severity=SEV2; status=OPEN. Description=URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=10.6."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-03",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "fault_family_repetition": 1,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.4633859998648404
+        },
+        "fault": {
+          "status": 503,
+          "outcome": "HTTP_ERROR",
+          "error": "Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable",
+          "latency_ms": 0.5877930000224296
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.5019819998324238
+        }
+      },
+      "context": {
+        "incidentId": "dfd0d863-d17b-468e-9b47-1ab303c718cc",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-3; severity=SEV2; status=OPEN. Description=Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503; latencyMs=0.6."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-04",
+      "expected_category": "BAD_DEPLOYMENT",
+      "fault_family_repetition": 1,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0013320000107341912
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "Observed application revision=2: ZeroDivisionError: division by zero",
+          "latency_ms": 0.006035000069459784
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0006790000952605624
+        }
+      },
+      "context": {
+        "incidentId": "a7bdf8c9-e519-4d19-afe5-88052b4da31b",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-4; severity=SEV2; status=OPEN. Description=Observed application revision=2: ZeroDivisionError: division by zero"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=0.0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-05",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "fault_family_repetition": 1,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.19687600001816463
+        },
+        "fault": {
+          "status": null,
+          "outcome": "TIMEOUT",
+          "error": "TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms",
+          "latency_ms": 200.21655499999724
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.17014800005199504
+        }
+      },
+      "context": {
+        "incidentId": "13ec5f85-66df-427d-b790-83319a188bfa",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-5; severity=SEV2; status=OPEN. Description=TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=TIMEOUT; HTTP=None; latencyMs=200.2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-06",
+      "expected_category": "DNS_CONFIGURATION",
+      "fault_family_repetition": 2,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 1.581170999997994
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "gaierror: [Errno -2] Name or service not known",
+          "latency_ms": 74.15194600002906
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 1.1038339998776792
+        }
+      },
+      "context": {
+        "incidentId": "ad2a538f-39f7-4fcc-b5d0-e4185749f10b",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-6; severity=SEV2; status=OPEN. Description=gaierror: [Errno -2] Name or service not known"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=74.2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-07",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "fault_family_repetition": 2,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 5.324531000042043
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>",
+          "latency_ms": 9.277029000031689
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 3.632597999967402
+        }
+      },
+      "context": {
+        "incidentId": "97cb4198-5a02-473b-bc67-2d1ad3f146e2",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-7; severity=SEV2; status=OPEN. Description=URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=9.3."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-08",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "fault_family_repetition": 2,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.8883790001164016
+        },
+        "fault": {
+          "status": 503,
+          "outcome": "HTTP_ERROR",
+          "error": "Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable",
+          "latency_ms": 1.0451410000769101
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 1.0661769999842363
+        }
+      },
+      "context": {
+        "incidentId": "15ee54b5-8bdb-46b9-8238-aad63645717a",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-8; severity=SEV2; status=OPEN. Description=Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503; latencyMs=1.0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-09",
+      "expected_category": "BAD_DEPLOYMENT",
+      "fault_family_repetition": 2,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0020449999738048064
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "Observed application revision=2: ZeroDivisionError: division by zero",
+          "latency_ms": 0.008060000027398928
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0008289998731925152
+        }
+      },
+      "context": {
+        "incidentId": "84f78c78-095c-4e78-9b97-05951e617f6c",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-9; severity=SEV2; status=OPEN. Description=Observed application revision=2: ZeroDivisionError: division by zero"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=0.0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-10",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "fault_family_repetition": 2,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.1777980000952084
+        },
+        "fault": {
+          "status": null,
+          "outcome": "TIMEOUT",
+          "error": "TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms",
+          "latency_ms": 200.12765599994964
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.03767399994103471
+        }
+      },
+      "context": {
+        "incidentId": "c47e750b-f6ac-4681-87cd-60cce05a0cdd",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-10; severity=SEV2; status=OPEN. Description=TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=TIMEOUT; HTTP=None; latencyMs=200.1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-11",
+      "expected_category": "DNS_CONFIGURATION",
+      "fault_family_repetition": 3,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.7917620000625902
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "gaierror: [Errno -2] Name or service not known",
+          "latency_ms": 83.43265500002417
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.8970700000645593
+        }
+      },
+      "context": {
+        "incidentId": "0eda57fa-8ae2-4e11-8fd1-993d1be8180e",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-11; severity=SEV2; status=OPEN. Description=gaierror: [Errno -2] Name or service not known"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=83.4."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-12",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "fault_family_repetition": 3,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 3.138535000061893
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>",
+          "latency_ms": 9.240598000133105
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 2.0668960000875813
+        }
+      },
+      "context": {
+        "incidentId": "d51c5dfb-808a-4757-84cb-b6a2ef66bcbc",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-12; severity=SEV2; status=OPEN. Description=URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=9.2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-13",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "fault_family_repetition": 3,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.47115899997152155
+        },
+        "fault": {
+          "status": 503,
+          "outcome": "HTTP_ERROR",
+          "error": "Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable",
+          "latency_ms": 0.4748160001781798
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.517244000093342
+        }
+      },
+      "context": {
+        "incidentId": "3e682b74-8417-4ddd-a6ee-41a4a6f9a261",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-13; severity=SEV2; status=OPEN. Description=Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503; latencyMs=0.5."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-14",
+      "expected_category": "BAD_DEPLOYMENT",
+      "fault_family_repetition": 3,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0012329999208304798
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "Observed application revision=2: ZeroDivisionError: division by zero",
+          "latency_ms": 0.004311999873607419
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0005630001851386623
+        }
+      },
+      "context": {
+        "incidentId": "5bfef50f-0a33-4368-90d3-60b25d5da454",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-14; severity=SEV2; status=OPEN. Description=Observed application revision=2: ZeroDivisionError: division by zero"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=0.0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-15",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "fault_family_repetition": 3,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.11312799983898003
+        },
+        "fault": {
+          "status": null,
+          "outcome": "TIMEOUT",
+          "error": "TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms",
+          "latency_ms": 200.12104099987482
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.030509999987771153
+        }
+      },
+      "context": {
+        "incidentId": "512174c2-fa8a-4626-8890-be749eded381",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-15; severity=SEV2; status=OPEN. Description=TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=TIMEOUT; HTTP=None; latencyMs=200.1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-16",
+      "expected_category": "DNS_CONFIGURATION",
+      "fault_family_repetition": 4,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.8209390000502026
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "gaierror: [Errno -2] Name or service not known",
+          "latency_ms": 43.67118000004666
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 1.0035880000032193
+        }
+      },
+      "context": {
+        "incidentId": "666ce45b-a124-4619-a520-b3b5e64b0d87",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-16; severity=SEV2; status=OPEN. Description=gaierror: [Errno -2] Name or service not known"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=43.7."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-17",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "fault_family_repetition": 4,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 5.1531219999105815
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>",
+          "latency_ms": 8.627033000038864
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 2.285450000044875
+        }
+      },
+      "context": {
+        "incidentId": "d211fe52-533c-4708-99eb-501c191394cc",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-17; severity=SEV2; status=OPEN. Description=URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=8.6."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-18",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "fault_family_repetition": 4,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.5672810000305617
+        },
+        "fault": {
+          "status": 503,
+          "outcome": "HTTP_ERROR",
+          "error": "Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable",
+          "latency_ms": 0.7406990000617952
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.75467400006346
+        }
+      },
+      "context": {
+        "incidentId": "8e8825b5-a04a-4ae5-b6d2-31527c6127f4",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-18; severity=SEV2; status=OPEN. Description=Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503; latencyMs=0.7."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-19",
+      "expected_category": "BAD_DEPLOYMENT",
+      "fault_family_repetition": 4,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.001497000084782485
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "Observed application revision=2: ZeroDivisionError: division by zero",
+          "latency_ms": 0.005582000085269101
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0011750000794563675
+        }
+      },
+      "context": {
+        "incidentId": "4824b51c-0911-420f-a0ce-7ac45ff1d473",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-19; severity=SEV2; status=OPEN. Description=Observed application revision=2: ZeroDivisionError: division by zero"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=0.0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-20",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "fault_family_repetition": 4,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.09671599991634139
+        },
+        "fault": {
+          "status": null,
+          "outcome": "TIMEOUT",
+          "error": "TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms",
+          "latency_ms": 200.12571799998113
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.043114999925819575
+        }
+      },
+      "context": {
+        "incidentId": "5d401fb8-2f68-45b9-b388-bf6895e2b001",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-20; severity=SEV2; status=OPEN. Description=TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=TIMEOUT; HTTP=None; latencyMs=200.1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-21",
+      "expected_category": "DNS_CONFIGURATION",
+      "fault_family_repetition": 5,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.8441289999154833
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "gaierror: [Errno -2] Name or service not known",
+          "latency_ms": 29.329503000099066
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.8091099998637219
+        }
+      },
+      "context": {
+        "incidentId": "8f474a83-e12f-4a64-830f-a61653b3ccb9",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-21; severity=SEV2; status=OPEN. Description=gaierror: [Errno -2] Name or service not known"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=29.3."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-22",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "fault_family_repetition": 5,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 2.059063999922728
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>",
+          "latency_ms": 5.043530000193641
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 1.6897130001325422
+        }
+      },
+      "context": {
+        "incidentId": "fd3b1687-e426-482d-9cb5-7461b6885624",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-22; severity=SEV2; status=OPEN. Description=URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=5.0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-23",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "fault_family_repetition": 5,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.49002699984157516
+        },
+        "fault": {
+          "status": 503,
+          "outcome": "HTTP_ERROR",
+          "error": "Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable",
+          "latency_ms": 0.48583699981463724
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.5357109998840315
+        }
+      },
+      "context": {
+        "incidentId": "4d1f3f02-baae-4a53-aa88-fd24b8f49529",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-23; severity=SEV2; status=OPEN. Description=Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503; latencyMs=0.5."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-24",
+      "expected_category": "BAD_DEPLOYMENT",
+      "fault_family_repetition": 5,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0011839999842777615
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "Observed application revision=2: ZeroDivisionError: division by zero",
+          "latency_ms": 0.004002999958174769
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0005169999894860666
+        }
+      },
+      "context": {
+        "incidentId": "e7d4e25a-3d0c-474d-a40c-9246a042b67b",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-24; severity=SEV2; status=OPEN. Description=Observed application revision=2: ZeroDivisionError: division by zero"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=0.0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-25",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "fault_family_repetition": 5,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.09722999993755366
+        },
+        "fault": {
+          "status": null,
+          "outcome": "TIMEOUT",
+          "error": "TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms",
+          "latency_ms": 200.12864499994976
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.03878500001519569
+        }
+      },
+      "context": {
+        "incidentId": "2d538c07-8ece-416b-81a9-dcdcabb57062",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-25; severity=SEV2; status=OPEN. Description=TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=TIMEOUT; HTTP=None; latencyMs=200.1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-26",
+      "expected_category": "DNS_CONFIGURATION",
+      "fault_family_repetition": 6,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.8944359999532026
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "gaierror: [Errno -2] Name or service not known",
+          "latency_ms": 96.35396600015156
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 1.228172999844901
+        }
+      },
+      "context": {
+        "incidentId": "1d61eab4-53f0-46b5-b616-3d9b1d078894",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-26; severity=SEV2; status=OPEN. Description=gaierror: [Errno -2] Name or service not known"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=96.4."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-27",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "fault_family_repetition": 6,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 3.151862000095207
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>",
+          "latency_ms": 5.665429000146105
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 2.4101070000597247
+        }
+      },
+      "context": {
+        "incidentId": "8e55e789-3d1e-44ae-9d66-9f929504699c",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-27; severity=SEV2; status=OPEN. Description=URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=5.7."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-28",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "fault_family_repetition": 6,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.7062279998990562
+        },
+        "fault": {
+          "status": 503,
+          "outcome": "HTTP_ERROR",
+          "error": "Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable",
+          "latency_ms": 0.9858579999217909
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 1.0009589998389856
+        }
+      },
+      "context": {
+        "incidentId": "02243582-79d0-42f7-9dab-039bd7d361f8",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-28; severity=SEV2; status=OPEN. Description=Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503; latencyMs=1.0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-29",
+      "expected_category": "BAD_DEPLOYMENT",
+      "fault_family_repetition": 6,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.00220199990508263
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "Observed application revision=2: ZeroDivisionError: division by zero",
+          "latency_ms": 0.007381999921562965
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0010980002116411924
+        }
+      },
+      "context": {
+        "incidentId": "cf93e422-9fb9-4134-a12d-8b169176a250",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-29; severity=SEV2; status=OPEN. Description=Observed application revision=2: ZeroDivisionError: division by zero"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=0.0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-30",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "fault_family_repetition": 6,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.12612599994099583
+        },
+        "fault": {
+          "status": null,
+          "outcome": "TIMEOUT",
+          "error": "TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms",
+          "latency_ms": 200.19627700003184
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.05879399986952194
+        }
+      },
+      "context": {
+        "incidentId": "148a46fd-cf1c-4470-a466-1e4f41d16009",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-30; severity=SEV2; status=OPEN. Description=TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=TIMEOUT; HTTP=None; latencyMs=200.2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-31",
+      "expected_category": "DNS_CONFIGURATION",
+      "fault_family_repetition": 7,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 1.5252379998855758
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "gaierror: [Errno -2] Name or service not known",
+          "latency_ms": 43.414539999957924
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.8817860000362998
+        }
+      },
+      "context": {
+        "incidentId": "56d19b18-8abd-4aea-9f06-dd8370e82b7e",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-31; severity=SEV2; status=OPEN. Description=gaierror: [Errno -2] Name or service not known"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=43.4."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-32",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "fault_family_repetition": 7,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 3.155433999836532
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>",
+          "latency_ms": 4.957136999792056
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 1.641746999894167
+        }
+      },
+      "context": {
+        "incidentId": "c9a06273-fa02-442e-895f-53321f8003aa",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-32; severity=SEV2; status=OPEN. Description=URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=5.0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-33",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "fault_family_repetition": 7,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.4325849999986531
+        },
+        "fault": {
+          "status": 503,
+          "outcome": "HTTP_ERROR",
+          "error": "Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable",
+          "latency_ms": 0.5545819999497326
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.5378920000111975
+        }
+      },
+      "context": {
+        "incidentId": "427ddde8-fc4f-456c-ae36-0cc225a67fe1",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-33; severity=SEV2; status=OPEN. Description=Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503; latencyMs=0.6."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-34",
+      "expected_category": "BAD_DEPLOYMENT",
+      "fault_family_repetition": 7,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0012479999895731453
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "Observed application revision=2: ZeroDivisionError: division by zero",
+          "latency_ms": 0.004078999836565345
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0004959999841958052
+        }
+      },
+      "context": {
+        "incidentId": "a0b4f1ec-e78d-46f1-bac9-d723cbe697c0",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-34; severity=SEV2; status=OPEN. Description=Observed application revision=2: ZeroDivisionError: division by zero"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=0.0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-35",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "fault_family_repetition": 7,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.09085200008485117
+        },
+        "fault": {
+          "status": null,
+          "outcome": "TIMEOUT",
+          "error": "TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms",
+          "latency_ms": 200.1535619999686
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.05058600004304026
+        }
+      },
+      "context": {
+        "incidentId": "bd4cba92-e144-42b0-a23d-f5986a8297b7",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-35; severity=SEV2; status=OPEN. Description=TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=TIMEOUT; HTTP=None; latencyMs=200.2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-36",
+      "expected_category": "DNS_CONFIGURATION",
+      "fault_family_repetition": 8,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 1.3216400000146677
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "gaierror: [Errno -2] Name or service not known",
+          "latency_ms": 34.63741799987474
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.8264299999609648
+        }
+      },
+      "context": {
+        "incidentId": "e20fc9fe-5d71-4b06-8cd9-6aacc84ade53",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-36; severity=SEV2; status=OPEN. Description=gaierror: [Errno -2] Name or service not known"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=34.6."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-37",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "fault_family_repetition": 8,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 4.7099920000164275
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>",
+          "latency_ms": 11.278948999915883
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 2.2056010000142123
+        }
+      },
+      "context": {
+        "incidentId": "a284ac76-f7f6-4437-a451-259aca90f569",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-37; severity=SEV2; status=OPEN. Description=URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=11.3."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-38",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "fault_family_repetition": 8,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.5908050000016374
+        },
+        "fault": {
+          "status": 503,
+          "outcome": "HTTP_ERROR",
+          "error": "Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable",
+          "latency_ms": 0.6414819999918109
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.4674340000292432
+        }
+      },
+      "context": {
+        "incidentId": "c336c361-e327-4d43-b45a-f311b332944c",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-38; severity=SEV2; status=OPEN. Description=Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503; latencyMs=0.6."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-39",
+      "expected_category": "BAD_DEPLOYMENT",
+      "fault_family_repetition": 8,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0012170000900368905
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "Observed application revision=2: ZeroDivisionError: division by zero",
+          "latency_ms": 0.004198999931759317
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0005480001163959969
+        }
+      },
+      "context": {
+        "incidentId": "29a8fbdf-19c7-4013-8fa6-3cbcc3306ecd",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-39; severity=SEV2; status=OPEN. Description=Observed application revision=2: ZeroDivisionError: division by zero"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=0.0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-40",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "fault_family_repetition": 8,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.06592300019292452
+        },
+        "fault": {
+          "status": null,
+          "outcome": "TIMEOUT",
+          "error": "TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms",
+          "latency_ms": 200.12503099997048
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.04475400010051089
+        }
+      },
+      "context": {
+        "incidentId": "dacca8ee-3687-43d2-ae4e-0f5dcd53e76a",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-40; severity=SEV2; status=OPEN. Description=TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=TIMEOUT; HTTP=None; latencyMs=200.1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-41",
+      "expected_category": "DNS_CONFIGURATION",
+      "fault_family_repetition": 9,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.8697700000084296
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "gaierror: [Errno -2] Name or service not known",
+          "latency_ms": 187.40270900002542
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.7610319999002968
+        }
+      },
+      "context": {
+        "incidentId": "311c100a-f8ce-464e-bfe9-4885260b8d0c",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-41; severity=SEV2; status=OPEN. Description=gaierror: [Errno -2] Name or service not known"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=187.4."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-42",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "fault_family_repetition": 9,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 2.1126029998868034
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>",
+          "latency_ms": 8.127544999979364
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 2.347202999999354
+        }
+      },
+      "context": {
+        "incidentId": "807d6c08-1228-4174-a849-97de6129622a",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-42; severity=SEV2; status=OPEN. Description=URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=8.1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-43",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "fault_family_repetition": 9,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.5349969999315363
+        },
+        "fault": {
+          "status": 503,
+          "outcome": "HTTP_ERROR",
+          "error": "Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable",
+          "latency_ms": 0.5914920000122947
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.5837659998633171
+        }
+      },
+      "context": {
+        "incidentId": "13e42891-08cf-4888-a422-5ab0b786a647",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-43; severity=SEV2; status=OPEN. Description=Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503; latencyMs=0.6."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-44",
+      "expected_category": "BAD_DEPLOYMENT",
+      "fault_family_repetition": 9,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0014469999314314919
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "Observed application revision=2: ZeroDivisionError: division by zero",
+          "latency_ms": 0.005550999958359171
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0012259999948582845
+        }
+      },
+      "context": {
+        "incidentId": "d4fcaf85-a063-4f76-a2fd-695ce2e64a6e",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-44; severity=SEV2; status=OPEN. Description=Observed application revision=2: ZeroDivisionError: division by zero"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=0.0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-45",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "fault_family_repetition": 9,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.10761199996522919
+        },
+        "fault": {
+          "status": null,
+          "outcome": "TIMEOUT",
+          "error": "TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms",
+          "latency_ms": 200.22432399991885
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.10184300003857061
+        }
+      },
+      "context": {
+        "incidentId": "ce38245c-4602-43ea-acbd-c7820c30ac17",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-45; severity=SEV2; status=OPEN. Description=TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=TIMEOUT; HTTP=None; latencyMs=200.2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-46",
+      "expected_category": "DNS_CONFIGURATION",
+      "fault_family_repetition": 10,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 1.0394060000180616
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "gaierror: [Errno -2] Name or service not known",
+          "latency_ms": 90.3541770001084
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 1.0368089999701624
+        }
+      },
+      "context": {
+        "incidentId": "2424b79a-e381-45d7-bae7-9905ba919ab0",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-46; severity=SEV2; status=OPEN. Description=gaierror: [Errno -2] Name or service not known"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=90.4."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-47",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "fault_family_repetition": 10,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 3.7826999998742394
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>",
+          "latency_ms": 9.965912000097887
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 3.7749709999843617
+        }
+      },
+      "context": {
+        "incidentId": "cbd602af-0b65-44b2-8ab9-0c2249f896c5",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-47; severity=SEV2; status=OPEN. Description=URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=10.0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-48",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "fault_family_repetition": 10,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.887187999978778
+        },
+        "fault": {
+          "status": 503,
+          "outcome": "HTTP_ERROR",
+          "error": "Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable",
+          "latency_ms": 0.6130980000307318
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.5564919999869744
+        }
+      },
+      "context": {
+        "incidentId": "7be2e91b-9399-43bd-ab79-06b598dab6ff",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-48; severity=SEV2; status=OPEN. Description=Upstream HTTP request failed: HTTPError: HTTP Error 503: Service Unavailable"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=HTTP_ERROR; HTTP=503; latencyMs=0.6."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-49",
+      "expected_category": "BAD_DEPLOYMENT",
+      "fault_family_repetition": 10,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0014299998838396277
+        },
+        "fault": {
+          "status": null,
+          "outcome": "IO_ERROR",
+          "error": "Observed application revision=2: ZeroDivisionError: division by zero",
+          "latency_ms": 0.005213000122239464
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.0005730000793846557
+        }
+      },
+      "context": {
+        "incidentId": "5d867fde-d17b-47d5-ace1-f2cae9188be5",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-49; severity=SEV2; status=OPEN. Description=Observed application revision=2: ZeroDivisionError: division by zero"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=IO_ERROR; HTTP=None; latencyMs=0.0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "controlled-50",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "fault_family_repetition": 10,
+      "proof": {
+        "baseline": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.08146200002556725
+        },
+        "fault": {
+          "status": null,
+          "outcome": "TIMEOUT",
+          "error": "TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms",
+          "latency_ms": 200.12208700018164
+        },
+        "restored": {
+          "status": 200,
+          "outcome": "SUCCESS",
+          "error": "",
+          "latency_ms": 0.08030999993025034
+        }
+      },
+      "context": {
+        "incidentId": "02879034-132e-4a1d-9f22-3163d6073b8d",
+        "evidence": [
+          {
+            "id": "E1",
+            "kind": "INCIDENT",
+            "text": "Root service=fixture-50; severity=SEV2; status=OPEN. Description=TimeoutError: thread pool active=2 capacity=2; task queued; waiting for available worker exceeded 200 ms"
+          },
+          {
+            "id": "E2",
+            "kind": "HEALTH",
+            "text": "Latest observation: status=DOWN; outcome=TIMEOUT; HTTP=None; latencyMs=200.1."
+          }
+        ]
+      }
+    }
+  ]
+}

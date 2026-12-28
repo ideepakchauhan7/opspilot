@@ -41,8 +41,8 @@ class WebsiteTest(unittest.TestCase):
                         other = Links()
                         other.feed(destination.read_text())
                         self.assertIn(url.fragment, other.ids, (file.name, target))
-            self.assertEqual((output / 'sources/installation.md').read_bytes(),
-                             (ROOT / 'INSTALLATION.md').read_bytes())
+            self.assertEqual((output / 'sources/README.md').read_bytes(),
+                             (ROOT / 'README.md').read_bytes())
             self.assertFalse((output / 'downloads').exists())
             self.assertFalse(list(output.rglob('.env*')))
             with self.assertRaises(FileExistsError):

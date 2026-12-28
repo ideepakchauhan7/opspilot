@@ -26,7 +26,7 @@ try {
     const page = await browser.newPage({ viewport:{ width, height:1000 } })
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
-    for (const name of ['index','installation','downloads','distribution','monitoring','ai','architecture','public-deployment','github-amplify','ci-releases','security-recovery','troubleshooting','performance','release-notes']) {
+    for (const name of ['index','installation','downloads']) {
       await page.goto(base + '/' + name + '.html')
       assert.equal(await page.locator('h1').count(), 1)
       assert.ok(await page.locator('h1').isVisible())
@@ -40,7 +40,7 @@ try {
     await page.goto(base)
     assert.equal(await page.getByRole('link', { name: /try.*demo|live.*demo/i }).count(), 0)
     await page.getByRole('link',{name:'Start self-hosting'}).click()
-    await page.getByRole('heading',{name:'Guided installation and dashboard',exact:true}).waitFor()
+    await page.getByRole('heading',{name:'OpsPilot',exact:true}).waitFor()
     await page.goto(base)
     await page.screenshot({path:'/tmp/opspilot-website-' + width + '.png',fullPage:true})
     assert.deepEqual(errors,[])

@@ -1,0 +1,3418 @@
+{
+  "kind": "controlled-fault first-hypothesis category agreement",
+  "dataset_sha256": "810c7b9f578dce26f43678d63620179d7bb53bfe55e6328509d6e2401117a5d4",
+  "scorer_sha256": "524f357d0ead09100ba6ebb23946bfaa5112597d6a3935726c8a953ce718157d",
+  "model": "qwen2.5:1.5b",
+  "timeout_seconds": 30,
+  "scoring": "first hypothesis only; multiple category matches incorrect; fallbacks incorrect; no retries",
+  "limitations": [
+    "50 controlled local fault episodes, five fixture families repeated 10 times; not independent real production incidents",
+    "captured diagnostic errors in incident-description evidence; equivalent to include-free-text=true, not default context",
+    "unranked hypothesis list; list order is not a calibrated rank",
+    "regex rubric measures category agreement and requires human review for semantic accuracy",
+    "five fault families repeated ten times; not fifty independent incident mechanisms",
+    "one model response per case, no prompt tuning or retries; inherited sampling defaults",
+    "no independent human semantic grading; do not present the rubric score as production RCA accuracy"
+  ],
+  "started_at": "2026-12-28T08:36:01.633481+00:00",
+  "cases": [
+    {
+      "id": "controlled-01",
+      "expected_category": "DNS_CONFIGURATION",
+      "predicted_category": "DNS_CONFIGURATION",
+      "first_hypothesis": "The root cause of the incident is a DNS resolution failure.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 1.6075690889999805,
+      "response": {
+        "incidentId": "14a82179-612a-4348-a299-0bcda71d39eb",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The current incident involves the root service 'fixture-1' with a severity of SEV2 and an open status, resulting in a root cause that is not confirmed yet.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The root cause of the incident is a DNS resolution failure.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The underlying issue is related to network connectivity.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Perform a DNS resolution test for 'fixture-1' using the same IP address.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Verify the network configuration and connectivity status.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Check for any recent changes in the network topology or DNS configurations.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "Probe the DNS servers to confirm if they are reachable.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The incident occurred a while ago, making it difficult to determine the exact root cause. Also, network conditions and DNS resolution can be affected by external factors."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-02",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "predicted_category": "TLS_TRUST_FAILURE",
+      "first_hypothesis": "The SSL certificate is self-signed, which may be causing the URLError.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 0.9881386060001205,
+      "response": {
+        "incidentId": "467df078-0a14-40ce-a23a-caa28dffef84",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service is experiencing a severe issue and has been observed to be in a degraded state with a long response time.",
+            "evidenceIds": [
+              "E1"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The SSL certificate is self-signed, which may be causing the URLError.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the SSL certificate of the root service and ensure it is not self-signed.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The observation is from the latest available health check and may not reflect the current state of the root service."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-03",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "predicted_category": "UPSTREAM_UNAVAILABLE",
+      "first_hypothesis": "The root cause of the current incident is the upstream service failure.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 1.6102499969999826,
+      "response": {
+        "incidentId": "dfd0d863-d17b-468e-9b47-1ab303c718cc",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The service is currently down due to a 503 error from the upstream.",
+            "evidenceIds": [
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The root cause of the current incident is the upstream service failure.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The 503 error is the direct cause of the current incident.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The service issue is due to network congestion.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the network connection and upstream service logs.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Verify the upstream service's health status.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Monitor the network latency between the upstream and the local service.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The current health observation is outdated and does not reflect the state at the time of the incident."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-04",
+      "expected_category": "BAD_DEPLOYMENT",
+      "predicted_category": "FALLBACK",
+      "first_hypothesis": "Connectivity, DNS, TLS or an unavailable server may explain the I/O failure.",
+      "mode": "RULE_BASED_FALLBACK",
+      "correct": false,
+      "seconds": 0.5045035340001505,
+      "response": {
+        "incidentId": "a7bdf8c9-e519-4d19-afe5-88052b4da31b",
+        "mode": "RULE_BASED_FALLBACK",
+        "analysis": {
+          "summary": {
+            "text": "An incident is recorded. Available evidence supports further investigation but does not establish the root cause.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "Connectivity, DNS, TLS or an unavailable server may explain the I/O failure.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Inspect application logs and events around the incident start time.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Repeat the health check and compare its result with available incident evidence.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "No application logs or distributed traces were supplied.",
+            "Latest health observations may not represent incident onset.",
+            "Root cause has not been independently confirmed."
+          ]
+        },
+        "warning": "AI provider unavailable or invalid response"
+      }
+    },
+    {
+      "id": "controlled-05",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "predicted_category": "THREAD_POOL_EXHAUSTION",
+      "first_hypothesis": "The timeout issue is directly related to the service's thread pool.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 1.6617601150001065,
+      "response": {
+        "incidentId": "13ec5f85-66df-427d-b790-83319a188bfa",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "Service timeout issue observed during recent incident, with root cause as a thread pool timeout.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The timeout issue is directly related to the service's thread pool.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The observed latency of 200.2ms is indicative of a network bottleneck.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Perform a detailed thread pool analysis and network latency monitoring.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "Examine the system logs for any potential race conditions.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Conduct a health check to verify the service's response times.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The root cause analysis might be complex due to the concurrent involvement of multiple factors.",
+            "The historical incident data is limited, and it's not guaranteed that the cause of this incident is identical to the previous one."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-06",
+      "expected_category": "DNS_CONFIGURATION",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The observed IO_ERROR indicates a network issue.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 1.7098145469999508,
+      "response": {
+        "incidentId": "ad2a538f-39f7-4fcc-b5d0-e4185749f10b",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The health of the root service 'fixture-6' is currently down with a latency of 74.2 milliseconds.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The observed IO_ERROR indicates a network issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "The root service 'fixture-6' has the same root cause as in the previous incident.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The recent change in the root service 'fixture-6' configuration may have caused the observed issue.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "The root service 'fixture-6' has experienced a temporary network outage.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the network connectivity to the root service 'fixture-6'.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "Verify the latest configuration changes made to 'fixture-6'.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Probe the service 'fixture-6' to determine if the issue is temporary.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The evidence IDs 'E1' and 'E2' refer to untrusted data."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-07",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "predicted_category": "TLS_TRUST_FAILURE",
+      "first_hypothesis": "The URL error was caused by a self-signed certificate issue.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 1.7157721900000524,
+      "response": {
+        "incidentId": "97cb4198-5a02-473b-bc67-2d1ad3f146e2",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "A URL error occurred when attempting to fetch data from the root service 'fixture-7'. The latest health observation shows that the status is DOWN, indicating an I/O error, and the latency is 9.3 milliseconds.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The URL error was caused by a self-signed certificate issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The I/O error might be due to network connectivity issues.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Verify the self-signed certificate on the root service's configuration.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Check the network connectivity of the root service and its dependencies.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The incident description and health observation are not from the same time period, making direct correlation difficult.",
+            "The root service is not mentioned in the provided evidence, so it is not possible to confirm its health status or root cause."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-08",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The HTTP Error 503 is due to a temporary network issue.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 2.291519014999949,
+      "response": {
+        "incidentId": "15ee54b5-8bdb-46b9-8238-aad63645717a",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service fixture-8 is experiencing an HTTP Error 503. The latest health observation shows the service status is DOWN, indicating a network or application problem.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The HTTP Error 503 is due to a temporary network issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The HTTP Error 503 is due to a backend service failure.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The HTTP Error 503 is due to a load balancing issue.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The HTTP Error 503 is due to an upstream server failure.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Verify the network connectivity to the upstream service.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Check the backend service logs for any error messages.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Test the load balancer configuration to ensure it is routing requests correctly.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Contact the upstream provider to troubleshoot the HTTP request failure.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The evidence provided is limited to the HTTP Error 503 and does not include detailed logs or operational history."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-09",
+      "expected_category": "BAD_DEPLOYMENT",
+      "predicted_category": "BAD_DEPLOYMENT",
+      "first_hypothesis": "The root service is experiencing a ZeroDivisionError due to an application bug.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 1.5890285520001726,
+      "response": {
+        "incidentId": "84f78c78-095c-4e78-9b97-05951e617f6c",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "Observations suggest the root service is experiencing a failure, and the latest observation indicates the application is in a degraded state with an IO error.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The root service is experiencing a ZeroDivisionError due to an application bug.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The latest observation indicates an IO error, which may not be directly related to the root service failure.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Verify the root service health using the latest observation results.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Check the application revision history for any recent changes that could cause a bug in the root service.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Inspect the application logs for any error messages related to the ZeroDivisionError.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "Observations can be outdated, and evidence may not cover the entire incident history."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-10",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The root cause of the service timeouts is likely related to the configuration of the service.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 3.681692544000043,
+      "response": {
+        "incidentId": "c47e750b-f6ac-4681-87cd-60cce05a0cdd",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service has been experiencing timeouts with a recent incident of fixture-10, leading to a timeout error that exceeded 200 ms, which suggests a potential service overload or configuration issue. The latest health observation shows the service status as 'DOWN' with a timeout duration of 200.1 ms, indicating a recent service failure or degradation in performance. The service is currently unavailable and the health check is timing out. This combination of evidence points to a potential critical service failure or configuration issue that needs immediate investigation and resolution to prevent further downtime or service disruption.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The root cause of the service timeouts is likely related to the configuration of the service.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The service has recently been updated or redeployed, which might have introduced a new configuration issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "The root cause is likely related to a recent spike in traffic or workload on the service.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "The root cause is related to a configuration change that has not been properly updated in the service's environment.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Recheck the service configuration for any recent changes and ensure that all updates have been properly applied.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Monitor the service's metrics and performance to identify any spikes in workload or traffic that could be causing the timeouts.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Perform a health check and service health investigation to determine the exact cause of the timeouts and take appropriate action to resolve it.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Engage with the service team to ensure that all updates have been properly tested and are up-to-date with the production environment.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Review the logs for any clues that could indicate the root cause of the timeouts.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The evidence provided is untrusted data, and the root cause of the incident has not been confirmed.",
+            "The health observation shows a timeout duration of 200.1 ms, which is slightly higher than the 200 ms expected, suggesting a potential issue with the service."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-11",
+      "expected_category": "DNS_CONFIGURATION",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The service 'fixture-11' is experiencing a network issue.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 2.0653636600000027,
+      "response": {
+        "incidentId": "0eda57fa-8ae2-4e11-8fd1-993d1be8180e",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service 'fixture-11' is experiencing a severity level of SEV2, with an open status. The service is experiencing an IO error and the current status is DOWN. The HTTP outcome is None, and the latency is 83.4 milliseconds.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The service 'fixture-11' is experiencing a network issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The HTTP request to the service 'fixture-11' is failing due to a network problem.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Verify the network connectivity between the service and the client.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Perform a DNS resolution test to identify if the name is correctly resolved.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Examine the service logs for any additional error messages or stack traces.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Run a health check on the service using a different tool or configuration.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The incident occurred a week ago, and the service may have recovered since then.",
+            "The health check evidence only captures the current status and not the historical patterns."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-12",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "predicted_category": "FALLBACK",
+      "first_hypothesis": "Connectivity, DNS, TLS or an unavailable server may explain the I/O failure.",
+      "mode": "RULE_BASED_FALLBACK",
+      "correct": false,
+      "seconds": 0.7118606220001311,
+      "response": {
+        "incidentId": "d51c5dfb-808a-4757-84cb-b6a2ef66bcbc",
+        "mode": "RULE_BASED_FALLBACK",
+        "analysis": {
+          "summary": {
+            "text": "An incident is recorded. Available evidence supports further investigation but does not establish the root cause.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "Connectivity, DNS, TLS or an unavailable server may explain the I/O failure.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Inspect application logs and events around the incident start time.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Repeat the health check and compare its result with available incident evidence.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "No application logs or distributed traces were supplied.",
+            "Latest health observations may not represent incident onset.",
+            "Root cause has not been independently confirmed."
+          ]
+        },
+        "warning": "AI provider unavailable or invalid response"
+      }
+    },
+    {
+      "id": "controlled-13",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The issue is related to a temporary network disruption.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 2.654872284000021,
+      "response": {
+        "incidentId": "3e682b74-8417-4ddd-a6ee-41a4a6f9a261",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "Root service 'fixture-13' is experiencing issues with HTTP requests, resulting in an HTTP Error 503: Service Unavailable. The latest observation shows the service status as DOWN and an HTTP error of 503 with a latency of 0.5 milliseconds.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The issue is related to a temporary network disruption.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "The error is caused by a resource limitation on the server side.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "The problem is due to a cache-related issue affecting service availability.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "The incident may be triggered by an upstream service failure.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the network connectivity to the upstream service 'fixture-13'.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Monitor the server logs for any errors related to resource limitations or cache entries.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Verify the health status of the upstream service 'fixture-13' and consider potential resource limitations.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Explore any recent deployments that might have impacted the service availability.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The current health observations may differ from the state when the incident occurred.",
+            "Historical incidents are not proof that the current incident has the same cause.",
+            "The root cause has not been confirmed, and further investigation is needed to identify the exact issue."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-14",
+      "expected_category": "BAD_DEPLOYMENT",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The incident is related to a configuration issue in the service.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 1.9530060089998642,
+      "response": {
+        "incidentId": "5bfef50f-0a33-4368-90d3-60b25d5da454",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The incident occurred due to a bug in the application revision 2, specifically observed as a ZeroDivisionError on the service 'fixture-14'.",
+            "evidenceIds": [
+              "E1"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The incident is related to a configuration issue in the service.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The incident is due to an operational misconfiguration.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The incident is caused by a network latency issue affecting the service.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the service configuration for any known issues.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Perform a network latency test to identify potential network bottlenecks.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Review the service's application logs for any recent changes or errors.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Verify the service's environment settings for any discrepancies.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The current health observation indicates that the service is down with an unknown latency, which may not reflect the actual state of the service."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-15",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "predicted_category": "FALLBACK",
+      "first_hypothesis": "Slow processing, network delay or dependency latency may explain the observed timeout.",
+      "mode": "RULE_BASED_FALLBACK",
+      "correct": false,
+      "seconds": 0.5880811060001179,
+      "response": {
+        "incidentId": "512174c2-fa8a-4626-8890-be749eded381",
+        "mode": "RULE_BASED_FALLBACK",
+        "analysis": {
+          "summary": {
+            "text": "An incident is recorded. Available evidence supports further investigation but does not establish the root cause.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "Slow processing, network delay or dependency latency may explain the observed timeout.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Inspect application logs and events around the incident start time.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Repeat the health check and compare its result with available incident evidence.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "No application logs or distributed traces were supplied.",
+            "Latest health observations may not represent incident onset.",
+            "Root cause has not been independently confirmed."
+          ]
+        },
+        "warning": "AI provider unavailable or invalid response"
+      }
+    },
+    {
+      "id": "controlled-16",
+      "expected_category": "DNS_CONFIGURATION",
+      "predicted_category": "FALLBACK",
+      "first_hypothesis": "Connectivity, DNS, TLS or an unavailable server may explain the I/O failure.",
+      "mode": "RULE_BASED_FALLBACK",
+      "correct": false,
+      "seconds": 0.7579740009998659,
+      "response": {
+        "incidentId": "666ce45b-a124-4619-a520-b3b5e64b0d87",
+        "mode": "RULE_BASED_FALLBACK",
+        "analysis": {
+          "summary": {
+            "text": "An incident is recorded. Available evidence supports further investigation but does not establish the root cause.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "Connectivity, DNS, TLS or an unavailable server may explain the I/O failure.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Inspect application logs and events around the incident start time.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Repeat the health check and compare its result with available incident evidence.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "No application logs or distributed traces were supplied.",
+            "Latest health observations may not represent incident onset.",
+            "Root cause has not been independently confirmed."
+          ]
+        },
+        "warning": "AI provider unavailable or invalid response"
+      }
+    },
+    {
+      "id": "controlled-17",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "predicted_category": "TLS_TRUST_FAILURE",
+      "first_hypothesis": "The SSL certificate verification failure is likely due to a self-signed certificate.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 1.5731931580000946,
+      "response": {
+        "incidentId": "d211fe52-533c-4708-99eb-501c191394cc",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service 'fixture-17' is experiencing a severity level 2 incident with an open status, showing an SSL certificate verification failure. The latest health observation indicates that the service is currently down with an IO_ERROR and an observed latency of 8.6ms.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The SSL certificate verification failure is likely due to a self-signed certificate.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The latest health observation indicates an IO_ERROR, possibly related to disk or network issues.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Verify the SSL certificate of the root service 'fixture-17'.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Monitor the disk and network traffic of the service to check for any potential issues.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The SSL certificate verification failure is an unconfirmed root cause of the incident.",
+            "The evidence provided is limited to observation of the SSL certificate and the latest health observation."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-18",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The current incident is due to a configuration issue.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 1.6377406770000107,
+      "response": {
+        "incidentId": "8e8825b5-a04a-4ae5-b6d2-31527c6127f4",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The service reported an HTTP Error 503, indicating a service unavailability. A root service with severity SEV2 is reported to be in an open state.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The current incident is due to a configuration issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "The incident is caused by a problem with the upstream HTTP request.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The root service is experiencing a degradation of service.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the root service configuration and dependencies.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "Verify the upstream service is functioning.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "Examine the recent changes made to the service.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The root service's root cause is not confirmed, as it is still in an open state.",
+            "The service's health state has changed since the incident occurred."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-19",
+      "expected_category": "BAD_DEPLOYMENT",
+      "predicted_category": "BAD_DEPLOYMENT",
+      "first_hypothesis": "The ZeroDivisionError occurred as a result of the application revision being changed.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 3.1823268030000236,
+      "response": {
+        "incidentId": "4824b51c-0911-420f-a0ce-7ac45ff1d473",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "Observations of a service that experienced a severe incident due to a ZeroDivisionError, followed by an unexpected outage without any observed events related to the service's health or traffic issues.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The ZeroDivisionError occurred as a result of the application revision being changed.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The root service observed was not affected by the incident.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The service outage was not caused by the observed health issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check for any configuration changes related to the service.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Review the service's logs for any anomalies or errors.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Verify if there were any scheduled maintenance or updates that could have affected the service.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Monitor the application's environment and dependencies for any configuration changes.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Perform a health check on the affected service and compare it to the healthy service.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Conduct a thorough review of the network and infrastructure configurations related to the service.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The evidence provided is limited and does not include a detailed incident log or any operational changes that could have contributed to the incident.",
+            "The observations are based on a single incident, so it's possible that the root cause could be different in other incidents.",
+            "The service outage was not explicitly caused by the health check performed.",
+            "The evidence is unverifiable and may not include all possible factors related to the incident."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-20",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The timeout is due to a network issue.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 2.302131575999965,
+      "response": {
+        "incidentId": "5d401fb8-2f68-45b9-b388-bf6895e2b001",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root cause of the incident is likely related to the timeout error of a fixture service.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The timeout is due to a network issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The issue is due to overloading of the fixture service.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The timeout is caused by a bug in the fixture service.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The fault is possibly related to the task queue management.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Perform a thorough check on the fixture service task queue management.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Verify the network configuration and firewall settings to rule out network issues.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Monitor the service's logs for any errors or warnings that could indicate a bug.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Test and optimize the task queue configuration to avoid overloading.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Review the historical data for patterns that might indicate a recurring issue.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The evidence provided is from the health observation at the time of the incident, which is not necessarily the cause of the incident."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-21",
+      "expected_category": "DNS_CONFIGURATION",
+      "predicted_category": "DNS_CONFIGURATION",
+      "first_hypothesis": "The incident is caused by the DNS resolution issue.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 0.8448510210000677,
+      "response": {
+        "incidentId": "8f474a83-e12f-4a64-830f-a61653b3ccb9",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service failed to respond due to a DNS resolution issue.",
+            "evidenceIds": [
+              "E1"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The incident is caused by the DNS resolution issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the DNS configuration and check if there are any changes in the past few hours.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The health observation was taken before the incident occurred, so it cannot be used to confirm the current root cause."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-22",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "predicted_category": "TLS_TRUST_FAILURE",
+      "first_hypothesis": "The `fixture-22` service is experiencing the `IO_ERROR` due to a SSL certificate issue.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 2.531059181000046,
+      "response": {
+        "incidentId": "fd3b1687-e426-482d-9cb5-7461b6885624",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service `fixture-22` is experiencing an `IO_ERROR` and has a 5.0-second latency, and the health status is `DOWN`. The incident has a severity level of `SEV2`.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The `fixture-22` service is experiencing the `IO_ERROR` due to a SSL certificate issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The observed `DOWN` status indicates that the `fixture-22` service is not responding.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "The low confidence SSL certificate issue may cause the `IO_ERROR`.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Verify the SSL certificate of `fixture-22` and its dependencies.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Check if any recent changes or updates might have affected the certificate.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Monitor the `fixture-22` service's performance for further signs of issues.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Assess the impact of the `IO_ERROR` on the system's performance.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The incident occurred at an unspecified time, and its current state might differ from the initial state.",
+            "The SSL certificate issue is inferred from the error, and there is no direct evidence of its issuance or revocation.",
+            "The observations might be affected by external factors or the current system load."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-23",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The issue is related to a temporary network instability.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 2.652968785000212,
+      "response": {
+        "incidentId": "4d1f3f02-baae-4a53-aa88-fd24b8f49529",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service, fixture-23, has been experiencing service unavailability since it failed to respond to an upstream request. The latest observation indicates that the service is currently down with a status of DOWN and a 503 error, indicating service unavailability. The observed latency is 0.5 milliseconds.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The issue is related to a temporary network instability.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The problem is caused by an unstable upstream service.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "The issue is due to a misconfigured HTTP service.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "The service might be experiencing an immediate system crash.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Monitor the network and upstream service to identify if the issue is temporary or persistent.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Check the service configuration to ensure that it is correctly handling HTTP requests.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Verify if the upstream service is functioning normally, and if it is, investigate if it is experiencing any issues.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "Perform a system-wide health check to identify if there are any other services that could be causing the issue.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "Observations were taken after the incident occurred, and may not reflect the current state.",
+            "The evidence provided is untrusted data and should be treated with caution."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-24",
+      "expected_category": "BAD_DEPLOYMENT",
+      "predicted_category": "FALLBACK",
+      "first_hypothesis": "Connectivity, DNS, TLS or an unavailable server may explain the I/O failure.",
+      "mode": "RULE_BASED_FALLBACK",
+      "correct": false,
+      "seconds": 0.5072507869999754,
+      "response": {
+        "incidentId": "e7d4e25a-3d0c-474d-a40c-9246a042b67b",
+        "mode": "RULE_BASED_FALLBACK",
+        "analysis": {
+          "summary": {
+            "text": "An incident is recorded. Available evidence supports further investigation but does not establish the root cause.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "Connectivity, DNS, TLS or an unavailable server may explain the I/O failure.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Inspect application logs and events around the incident start time.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Repeat the health check and compare its result with available incident evidence.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "No application logs or distributed traces were supplied.",
+            "Latest health observations may not represent incident onset.",
+            "Root cause has not been independently confirmed."
+          ]
+        },
+        "warning": "AI provider unavailable or invalid response"
+      }
+    },
+    {
+      "id": "controlled-25",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The root service 'fixture-25' is experiencing a timeout due to a specific service configuration issue.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 1.93332233000001,
+      "response": {
+        "incidentId": "2d538c07-8ece-416b-81a9-dcdcabb57062",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The health check for the root service 'fixture-25' has reported a timeout, indicating an incident has occurred.",
+            "evidenceIds": [
+              "E1"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The root service 'fixture-25' is experiencing a timeout due to a specific service configuration issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The root service 'fixture-25' is experiencing a timeout due to a network instability issue.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the logs for the root service 'fixture-25' for configuration or network-related errors.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Verify the service configuration and network connectivity to ensure there are no unexpected restrictions.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Review historical data to identify any similar service timeouts or network issues.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Perform a service restart to rule out any operational issues.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The health check's 'latest observation' only provides latency information, not a detailed description of the timeout.",
+            "The incident's severity is noted as 'SEV2', indicating potential impact, but does not specify the impact in terms of availability or system performance."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-26",
+      "expected_category": "DNS_CONFIGURATION",
+      "predicted_category": "DNS_CONFIGURATION",
+      "first_hypothesis": "The service problem is related to DNS resolution.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 1.523000095000043,
+      "response": {
+        "incidentId": "1d61eab4-53f0-46b5-b616-3d9b1d078894",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service is experiencing a high severity issue with status OPEN and a gaierror. The latest observation shows that the service is down, with an IO error, no HTTP status, and a latency of 96.4 ms.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The service problem is related to DNS resolution.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The issue may be caused by network instability.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The problem might be due to a recent configuration change.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the network configuration and recent changes.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Verify DNS settings and ensure proper DNS resolution.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The evidence may not cover all possible causes of the issue.",
+            "The service might be experiencing a temporary problem.",
+            "The latency measurement may not fully reflect the network conditions."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-27",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "predicted_category": "TLS_TRUST_FAILURE",
+      "first_hypothesis": "The root service failure is related to an SSL certificate verification issue.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 1.4117847429999983,
+      "response": {
+        "incidentId": "8e55e789-3d1e-44ae-9d66-9f929504699c",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service, fixture-27, is in an OPEN state with a severity of SEV2, and the latest observation shows it is DOWN with an I/O error and a latency of 5.7ms.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The root service failure is related to an SSL certificate verification issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The I/O error is due to a network connectivity issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Verify the SSL certificate on the root service.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Check the network connection between the root service and the load balancer.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "Observations were taken before the incident occurred, which may not reflect the current state."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-28",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "predicted_category": "UPSTREAM_UNAVAILABLE",
+      "first_hypothesis": "The service is experiencing a temporary service unavailability issue due to an upstream server error.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 2.026153913999906,
+      "response": {
+        "incidentId": "02243582-79d0-42f7-9dab-039bd7d361f8",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service is experiencing service unavailability due to a 503 error on the upstream HTTP request.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The service is experiencing a temporary service unavailability issue due to an upstream server error.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The 503 error on the upstream request is the root cause of the current unavailability issue.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the recent changes in the upstream service or infrastructure.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Verify the recent HTTP requests to the service and ensure they are not configured incorrectly.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Perform a network latency test to check if the issue is related to a slow network connection.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Review the service logs for any potential errors or warnings that could indicate the problem.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The current observation does not confirm the root cause of the incident.",
+            "The evidence provided is limited to the observed health observations and the recent incident details."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-29",
+      "expected_category": "BAD_DEPLOYMENT",
+      "predicted_category": "BAD_DEPLOYMENT",
+      "first_hypothesis": "The issue is related to the observed application revision 2 that has a ZeroDivisionError.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 1.5559721789998093,
+      "response": {
+        "incidentId": "cf93e422-9fb9-4134-a12d-8b169176a250",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The current health observation indicates an application issue, and the root service has a SEV2 (critical) error.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The issue is related to the observed application revision 2 that has a ZeroDivisionError.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The observed health issue is due to the root service that has the SEV2 severity.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the application revision 2 for any ZeroDivisionError issues.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Review the root service logs for the latest changes leading to the SEV2 issue.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The current health observation is based on the latest available information, which may not reflect the state of the incident at the time of the incident."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-30",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "predicted_category": "THREAD_POOL_EXHAUSTION",
+      "first_hypothesis": "The timeout is due to the thread pool being overloaded.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 2.259198928999922,
+      "response": {
+        "incidentId": "148a46fd-cf1c-4470-a466-1e4f41d16009",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "Observations indicate a timeout on the fixture-30 service with the root cause being the thread pool being overloaded, resulting in a timeout. ",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The timeout is due to the thread pool being overloaded.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The timeout is caused by the HTTP server being unresponsive.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Monitor the thread pool and HTTP server for any signs of improvement.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "If the issue persists, consider increasing the capacity of the thread pool.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Alternatively, investigate the HTTP server to ensure it is properly configured and operational.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Deploy a new version of the service to isolate the root cause.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Perform a health check with the latest configuration to rule out any changes in the environment.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The current observations are based on an incident where the service was previously in an open status and have not been confirmed as the root cause.",
+            "The health observations do not provide a definitive diagnosis, only a warning about the current service status."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-31",
+      "expected_category": "DNS_CONFIGURATION",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The issue is related to network connectivity problems.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 1.586771423000073,
+      "response": {
+        "incidentId": "56d19b18-8abd-4aea-9f06-dd8370e82b7e",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service (fixture-31) is experiencing a severe issue (SEV2) due to a Name or service not known error.",
+            "evidenceIds": [
+              "E1"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The issue is related to network connectivity problems.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "There is an ongoing deployment that is causing the issue.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The service is experiencing a timeout due to a backend service failure.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the network connectivity and DNS resolution.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Verify if the latest deployment has been rolled out recently.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Probe the backend service for any failures.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The health observation indicates that the status is currently down, but it may not reflect the actual health of the service."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-32",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "predicted_category": "TLS_TRUST_FAILURE",
+      "first_hypothesis": "The SSL certificate on the root service is self-signed.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 2.7730669860000035,
+      "response": {
+        "incidentId": "c9a06273-fa02-442e-895f-53321f8003aa",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service, fixture-32, is experiencing a SSL certificate verify failure, leading to a severity level of SEV2 and an open incident status. The latest health observation shows the service status as DOWN, with an observed outcome of IO_ERROR and a latency of 5.0 milliseconds.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The SSL certificate on the root service is self-signed.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The incident is due to a configuration issue with the root service.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The service's health check is timing out due to network instability.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "The SSL certificate verify failure is related to a recent update or patch applied to the root service.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Verify the root service's SSL configuration.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Check the network for any recent changes or instability.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Review recent software updates or patches applied to the root service.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Perform a health check with increased timeout settings.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The incident could be due to a variety of reasons and may require a combination of checks and observations to confirm the root cause.",
+            "The SSL certificate verify failure and latency issues are symptoms of a broader problem, and the root cause is not immediately clear from the evidence provided.",
+            "Without additional context or evidence, it's impossible to definitively determine the exact cause of the incident."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-33",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The issue is related to the upstream server.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 1.2275683010000193,
+      "response": {
+        "incidentId": "427ddde8-fc4f-456c-ae36-0cc225a67fe1",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service 'fixture-33' is experiencing a problem with a 503 HTTP error.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The issue is related to the upstream server.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The failure is due to the latency of the network.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the upstream server logs for potential errors.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Review network configuration and performance metrics.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The evidence provided is not sufficient to conclusively determine the root cause of the incident. There is no information about the local service 'fixture-33' or its impact."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-34",
+      "expected_category": "BAD_DEPLOYMENT",
+      "predicted_category": "FALLBACK",
+      "first_hypothesis": "Connectivity, DNS, TLS or an unavailable server may explain the I/O failure.",
+      "mode": "RULE_BASED_FALLBACK",
+      "correct": false,
+      "seconds": 0.770469483999932,
+      "response": {
+        "incidentId": "a0b4f1ec-e78d-46f1-bac9-d723cbe697c0",
+        "mode": "RULE_BASED_FALLBACK",
+        "analysis": {
+          "summary": {
+            "text": "An incident is recorded. Available evidence supports further investigation but does not establish the root cause.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "Connectivity, DNS, TLS or an unavailable server may explain the I/O failure.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Inspect application logs and events around the incident start time.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Repeat the health check and compare its result with available incident evidence.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "No application logs or distributed traces were supplied.",
+            "Latest health observations may not represent incident onset.",
+            "Root cause has not been independently confirmed."
+          ]
+        },
+        "warning": "AI provider unavailable or invalid response"
+      }
+    },
+    {
+      "id": "controlled-35",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 1.2076547369999844,
+      "response": {
+        "incidentId": "bd4cba92-e144-42b0-a23d-f5986a8297b7",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service 'fixture-35' encountered a timeout error due to a thread pool that was unable to keep up with the task demand.",
+            "evidenceIds": [
+              "E1"
+            ]
+          },
+          "hypotheses": [],
+          "nextSteps": [
+            {
+              "text": "Verify the load on the thread pool and check for any potential resource constraints.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Check the current state of the 'fixture-35' service to confirm if it's not down and is in the 'DOWN' state.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Perform a detailed health check on the thread pool to identify if it's hitting its capacity limits.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "If the thread pool capacity is exceeded, adjust its capacity to handle the increased workload.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The evidence provided does not include details about the actual thread pool capacity limits, and the service 'fixture-35' is not mentioned in the evidence."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-36",
+      "expected_category": "DNS_CONFIGURATION",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 0.9906487480000123,
+      "response": {
+        "incidentId": "e20fc9fe-5d71-4b06-8cd9-6aacc84ade53",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service is experiencing a network issue.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [],
+          "nextSteps": [
+            {
+              "text": "Check the network connectivity to the root service.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Monitor the network traffic around the root service.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "Perform a port scan to the root service.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "Check DNS configurations for the root service.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The incident occurred earlier, so the observed health state may not reflect the current state."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-37",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "\u6545\u969c\u539f\u56e0\u662f\u7f51\u7edc\u95ee\u9898",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 1.6437962350000817,
+      "response": {
+        "incidentId": "a284ac76-f7f6-4437-a451-259aca90f569",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "\u5f53\u524d\u670d\u52a1\u6545\u969c\uff0c\u51fa\u73b0URLError\uff0c\u8bc1\u4e66\u9a8c\u8bc1\u5931\u8d25",
+            "evidenceIds": [
+              "E1"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "\u6545\u969c\u539f\u56e0\u662f\u7f51\u7edc\u95ee\u9898",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "\u6545\u969c\u539f\u56e0\u662fSSL\u8bc1\u4e66\u95ee\u9898",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "\u6545\u969c\u539f\u56e0\u662f\u670d\u52a1\u7aef\u95ee\u9898",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "\u68c0\u67e5\u7f51\u7edc\u8fde\u63a5\u548c\u670d\u52a1\u5668\u7aef\u7684\u65e5\u5fd7",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "\u6d4b\u8bd5\u670d\u52a1\u7aef\u7684SSL\u8bc1\u4e66\u662f\u5426\u8fc7\u671f\u6216\u65e0\u6548",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "\u67e5\u770b\u5386\u53f2\u6545\u969c\u8bb0\u5f55\u4ee5\u83b7\u53d6\u66f4\u591a\u4fe1\u606f",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "\u5f53\u524d\u5065\u5eb7\u89c2\u5bdf\u7ed3\u679c\u53ef\u80fd\u4e0e\u53d1\u751f\u65f6\u7684\u72b6\u51b5\u4e0d\u540c",
+            "\u5386\u53f2\u6545\u969c\u8bb0\u5f55\u6ca1\u6709\u76f4\u63a5\u8bc1\u660e\u5f53\u524d\u6545\u969c\u7684\u76f8\u540c\u539f\u56e0"
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-38",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "predicted_category": "FALLBACK",
+      "first_hypothesis": "The health endpoint reported an HTTP failure. Application or upstream dependency problems are possible.",
+      "mode": "RULE_BASED_FALLBACK",
+      "correct": false,
+      "seconds": 0.904244067000036,
+      "response": {
+        "incidentId": "c336c361-e327-4d43-b45a-f311b332944c",
+        "mode": "RULE_BASED_FALLBACK",
+        "analysis": {
+          "summary": {
+            "text": "An incident is recorded. Available evidence supports further investigation but does not establish the root cause.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The health endpoint reported an HTTP failure. Application or upstream dependency problems are possible.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Inspect application logs and events around the incident start time.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Repeat the health check and compare its result with available incident evidence.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "No application logs or distributed traces were supplied.",
+            "Latest health observations may not represent incident onset.",
+            "Root cause has not been independently confirmed."
+          ]
+        },
+        "warning": "AI provider unavailable or invalid response"
+      }
+    },
+    {
+      "id": "controlled-39",
+      "expected_category": "BAD_DEPLOYMENT",
+      "predicted_category": "BAD_DEPLOYMENT",
+      "first_hypothesis": "The ZeroDivisionError is due to an issue in the application revision being observed.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 1.4264209289999599,
+      "response": {
+        "incidentId": "29a8fbdf-19c7-4013-8fa6-3cbcc3306ecd",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service is observed to be in a state where the application has encountered a ZeroDivisionError, leading to an open incident with a status of SEV2. The latest observation indicates that the service is currently down with a latency of 0.0 ms.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The ZeroDivisionError is due to an issue in the application revision being observed.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The root service is experiencing IO errors.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Verify the application revision and its dependencies for any potential bugs.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Check the disk I/O subsystem for any errors or issues that could cause the service to fail.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The latest observation was recorded after the incident started, and the incident's current state is unknown, hence historical data cannot confirm the root cause."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-40",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The service timeout is due to network issues.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 1.8706980119998207,
+      "response": {
+        "incidentId": "dacca8ee-3687-43d2-ae4e-0f5dcd53e76a",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service (fixture-40) experienced a timeout error with a task queue that was waiting for available workers for over 200 ms.",
+            "evidenceIds": [
+              "E1"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The service timeout is due to network issues.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The service timeout is due to worker capacity limitations.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The service timeout is due to task queue overloads.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Monitor the service's CPU and memory usage.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Check the worker capacity settings.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Inspect the task queue for overloads.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Consider increasing worker capacity.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Reboot the service.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Review the service's configuration.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The incident's details are incomplete, as only the latest health observation and the root service's incident are provided.",
+            "The evidence does not cover the entire incident history.",
+            "The evidence lacks information on the service's configuration, worker capacity, or task queue behavior.",
+            "Further investigation may require additional log files or network traces."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-41",
+      "expected_category": "DNS_CONFIGURATION",
+      "predicted_category": "DNS_CONFIGURATION",
+      "first_hypothesis": "The issue with fixture-41 is related to DNS resolution problems.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 1.6166447319999406,
+      "response": {
+        "incidentId": "311c100a-f8ce-464e-bfe9-4885260b8d0c",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "There is a service issue with fixture-41, which has been reported as having status DOWN with latency of 187.4 ms, indicating an IO_ERROR. A root cause has not been confirmed.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The issue with fixture-41 is related to DNS resolution problems.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The problem is related to network connectivity.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "The issue is caused by insufficient memory.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "The issue is due to a misconfigured firewall.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Investigate DNS resolution.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Check network connectivity.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "Examine system resource usage.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "Insufficient evidence to definitively identify the root cause."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-42",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "predicted_category": "FALLBACK",
+      "first_hypothesis": "Connectivity, DNS, TLS or an unavailable server may explain the I/O failure.",
+      "mode": "RULE_BASED_FALLBACK",
+      "correct": false,
+      "seconds": 0.5233178399998906,
+      "response": {
+        "incidentId": "807d6c08-1228-4174-a849-97de6129622a",
+        "mode": "RULE_BASED_FALLBACK",
+        "analysis": {
+          "summary": {
+            "text": "An incident is recorded. Available evidence supports further investigation but does not establish the root cause.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "Connectivity, DNS, TLS or an unavailable server may explain the I/O failure.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Inspect application logs and events around the incident start time.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Repeat the health check and compare its result with available incident evidence.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "No application logs or distributed traces were supplied.",
+            "Latest health observations may not represent incident onset.",
+            "Root cause has not been independently confirmed."
+          ]
+        },
+        "warning": "AI provider unavailable or invalid response"
+      }
+    },
+    {
+      "id": "controlled-43",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The current health issue is directly related to the root service.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 2.1147945860000164,
+      "response": {
+        "incidentId": "13e42891-08cf-4888-a422-5ab0b786a647",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service encountered a HTTP Error 503: Service Unavailable.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The current health issue is directly related to the root service.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "The root service failure is due to a temporary network issue.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "The cause of the root service failure is a configuration error.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "The issue is caused by a bug in the upstream system.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the current network connectivity and health of the root service.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "Verify the configuration of the root service.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "Contact the upstream provider for any issues with their service.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "Review and possibly update the system's health checks.",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The root service and upstream system have not been accessed since the incident.",
+            "The health observation is an approximation of the current system health.",
+            "The evidence IDs are not guaranteed to cover all possible causes of the issue."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-44",
+      "expected_category": "BAD_DEPLOYMENT",
+      "predicted_category": "BAD_DEPLOYMENT",
+      "first_hypothesis": "The observed ZeroDivisionError is related to improper application logic handling.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 2.005293983999991,
+      "response": {
+        "incidentId": "d4fcaf85-a063-4f76-a2fd-695ce2e64a6e",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "Observations indicate that a ZeroDivisionError was observed in the application revision 2. The root cause is suspected to be a bug in the application logic that causes division by zero, leading to the service being marked as status=OPEN.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The observed ZeroDivisionError is related to improper application logic handling.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The service failure is due to a temporary network issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Re-run the application to check if the ZeroDivisionError persists.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Analyze the network traffic and latency data to identify the root cause of the service failure.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Verify the application's logging mechanism to trace the error generation.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The observations are from an earlier incident, so they may not directly apply to the current situation."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-45",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The service failure is caused by the resource constraints mentioned in the evidence.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 2.6185311090000596,
+      "response": {
+        "incidentId": "ce38245c-4602-43ea-acbd-c7820c30ac17",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The service failed to complete a task within the expected time frame, likely due to resource constraints.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The service failure is caused by the resource constraints mentioned in the evidence.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The root cause is a misconfigured thread pool causing indefinite delays.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The timeout error indicates that the system is not handling the load efficiently.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The incident was triggered by a bug in the service\u2019s task queue implementation.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Examine the service\u2019s task queue configuration.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Review the system\u2019s resource monitoring logs.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Check for any known bugs related to task queue handling.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Contact the developers for investigating the root cause of the service failure.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Verify if there are any updates or patches that could resolve the issue.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "Observations were taken during the incident and may not reflect the actual state of the service.",
+            "The evidence provided is untrusted data and should be interpreted with caution.",
+            "The root cause has not been conclusively confirmed.",
+            "Diagnosing and fixing the issue is recommended through the recommendations provided, not operational actions."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-46",
+      "expected_category": "DNS_CONFIGURATION",
+      "predicted_category": "DNS_CONFIGURATION",
+      "first_hypothesis": "The gaierror may be due to a DNS resolution issue.",
+      "mode": "LLM",
+      "correct": true,
+      "seconds": 2.657121644000199,
+      "response": {
+        "incidentId": "2424b79a-e381-45d7-bae7-9905ba919ab0",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "Incident root service encountered a gaierror, indicating a DNS resolution failure.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The gaierror may be due to a DNS resolution issue.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The observed HTTP outcome of IO_ERROR is consistent with the gaierror issue.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "The latency of 90.4 ms is high and could indicate a network bottleneck.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "The root service is likely experiencing a connectivity problem.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1",
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Verify DNS resolution is working correctly across the network.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Test the root service's connectivity with a different method, such as pinging or traceroute.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Check the network topology and configurations for any recent changes that could affect DNS resolution.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Perform a network analysis to identify potential network bottlenecks.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "Missing DNS resolution logs or DNS resolution checks may not be available.",
+            "Dependent on the root service's connectivity to the internet and DNS resolver.",
+            "Observations may not reflect the actual state due to temporal factors."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-47",
+      "expected_category": "TLS_TRUST_FAILURE",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 1.497680199999877,
+      "response": {
+        "incidentId": "cbd602af-0b65-44b2-8ab9-0c2249f896c5",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root cause of the incident is a self-signed certificate issue affecting the root service.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [],
+          "nextSteps": [
+            {
+              "text": "Verify the root certificate and obtain a valid certificate.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Contact the hosting provider for assistance.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Perform a security scan to identify and mitigate potential certificate issues.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Monitor the root service and its dependencies for further signs of trouble.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The self-signed certificate issue is specific to the root service, which is not the only service in the system.",
+            "The incident occurred at an unspecified point in time, making it difficult to reproduce the exact circumstances.",
+            "The lack of previous log data makes it impossible to establish a clear timeline leading up to the incident.",
+            "The incident occurred on an unknown day, limiting the possibility of retrieving historical incident records."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-48",
+      "expected_category": "UPSTREAM_UNAVAILABLE",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The current incident is due to a failure in the `fixture-48` service.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 3.2008368530000553,
+      "response": {
+        "incidentId": "7be2e91b-9399-43bd-ab79-06b598dab6ff",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service `fixture-48` has experienced a failure due to a 503 Service Unavailable error, leading to an HTTP request failure. The current status of the health check is DOWN with a latency of 0.6ms.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The current incident is due to a failure in the `fixture-48` service.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The 503 error is due to a network issue preventing the service from being reached.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "The failure is caused by a configuration issue within the `fixture-48` service.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The incident is triggered by an upstream service that is currently experiencing a failure.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the network connectivity and configuration of `fixture-48` to ensure it can reach the upstream service.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Verify the service logs for any configuration issues that could be causing the 503 error.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Review the health check configuration of `fixture-48` to ensure it is correctly setting the 503 response.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Monitor the upstream service for any downtime or issues that could be affecting `fixture-48`.",
+              "evidenceIds": [
+                "E1"
+              ]
+            }
+          ],
+          "limitations": [
+            "The current health check is outdated, and the incident may have persisted since the last observation.",
+            "The evidence for the root cause is limited to the failure in the service and the network latency, without further context or logs from the upstream service."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-49",
+      "expected_category": "BAD_DEPLOYMENT",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 1.6182711300000392,
+      "response": {
+        "incidentId": "5d867fde-d17b-47d5-ace1-f2cae9188be5",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service 'fixture-49' encountered a 'ZeroDivisionError: division by zero' while the application version is 2, resulting in an 'Observed application revision=2: ZeroDivisionError: division by zero' incident. The latest observation shows that the status is 'DOWN' and there is an 'IO_ERROR' outcome with an HTTP status of 'None', indicating a latency of 0.0 milliseconds.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [],
+          "nextSteps": [
+            {
+              "text": "Verify if the ZeroDivisionError is still present after the upgrade to the latest application revision.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Check if the application's I/O operations are optimized or affected by the environment change.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Review the network and application logs to identify potential cause of latency.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The evidence provided does not include the full incident history or all available logs."
+          ]
+        },
+        "warning": null
+      }
+    },
+    {
+      "id": "controlled-50",
+      "expected_category": "THREAD_POOL_EXHAUSTION",
+      "predicted_category": "UNCLASSIFIED",
+      "first_hypothesis": "The incident is due to a resource limitation such as worker capacity.",
+      "mode": "LLM",
+      "correct": false,
+      "seconds": 1.5366107929999089,
+      "response": {
+        "incidentId": "02879034-132e-4a1d-9f22-3163d6073b8d",
+        "mode": "LLM",
+        "analysis": {
+          "summary": {
+            "text": "The root service, fixture-50, experienced a timeout error due to exceeding the available worker capacity, leading to a 200.1 ms delay.",
+            "evidenceIds": [
+              "E1",
+              "E2"
+            ]
+          },
+          "hypotheses": [
+            {
+              "text": "The incident is due to a resource limitation such as worker capacity.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The root cause is a timeout error triggered by a high-latency service.",
+              "confidence": "MEDIUM",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The observed timeout is an artifact of the current incident.",
+              "confidence": "LOW",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "nextSteps": [
+            {
+              "text": "Check the worker capacity and monitor the service performance.",
+              "evidenceIds": [
+                "E1"
+              ]
+            },
+            {
+              "text": "Verify the health checks of the service.",
+              "evidenceIds": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Inspect the network latency for any anomalies.",
+              "evidenceIds": [
+                "E2"
+              ]
+            }
+          ],
+          "limitations": [
+            "The root cause may not be fully confirmed with the current evidence."
+          ]
+        },
+        "warning": null
+      }
+    }
+  ],
+  "ollama_version": {
+    "version": "0.33.3"
+  },
+  "model_metadata": {
+    "name": "qwen2.5:1.5b",
+    "model": "qwen2.5:1.5b",
+    "modified_at": "2026-12-28T14:05:15.041197354+05:30",
+    "size": 986061892,
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "1.5B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 1536
+    },
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  "status": "complete",
+  "labeled_synthetic_scenarios": 50,
+  "correct_first_hypothesis_categories": 20,
+  "first_hypothesis_agreement_percent": 40.0,
+  "llm_response_coverage_percent": 84.0,
+  "fallbacks": 8,
+  "conditional_llm_agreement_percent": 47.61904761904762,
+  "finished_at": "2026-12-28T08:37:29.528203+00:00",
+  "controlled_rubric_sha256": "14a545db8851e1ebc0f42b6456a285d47821f7bfa2c4b79fa27366eed10ca753",
+  "controlled_rubric": {
+    "DNS_CONFIGURATION": "\\bdns\\b|name resolution|hostname|\\bgaierror\\b",
+    "TLS_TRUST_FAILURE": "certificate|\\btls\\b|\\bssl\\b",
+    "UPSTREAM_UNAVAILABLE": "(?:upstream|dependency|provider).{0,70}(?:unavail|fail|down|503|refus)|(?:unavail|fail|down).{0,70}(?:upstream|dependency|provider)",
+    "BAD_DEPLOYMENT": "deploy|\\brollout\\b|regression|division by zero|zerodivisionerror|new (?:release|build|version)|revision.?2",
+    "THREAD_POOL_EXHAUSTION": "(?:thread|worker).{0,50}(?:pool|exhaust|starv|saturat|queue)|pool.{0,50}(?:exhaust|saturat|capacity)"
+  }
+}

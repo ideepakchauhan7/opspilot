@@ -20,13 +20,13 @@ function page(title, content, home = false) {
   if (home) return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} · OpsPilot</title>
-<meta name="description" content="Monitor service health, track incidents, and investigate problems on your own infrastructure.">
+<meta name="description" content="Open-source, self-hosted service monitoring and incident management with dependency impact and optional local AI investigation.">
 <link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#228360"></head>
 <body class="home"><a class="skip" href="#main">Skip to content</a>${content}</body></html>`
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} · OpsPilot</title>
-<meta name="description" content="Self-hosted service monitoring, incident management and evidence-based investigation.">
+<meta name="description" content="Open-source, self-hosted service monitoring and incident management with dependency impact and optional local AI investigation.">
 <link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#080b09"></head>
 <body${home ? ' class="home"' : ''}><a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="index.html"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span> OpsPilot</a>

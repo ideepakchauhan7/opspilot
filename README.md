@@ -1,6 +1,8 @@
 # OpsPilot
 
-Apache 2.0 open-source, self-hosted incident management and service monitoring with evidence-based investigation assistance.
+**Monitor services. Understand impact. Investigate incidents. Run it yourself.**
+
+OpsPilot is an open-source, self-hosted workspace for monitoring services and managing incidents. Teams can track service health, see which dependencies may be affected, and investigate incidents using built-in rules or a supported local AI model. Run and adapt it in your own environment under the Apache 2.0 license.
 
 [Product website](https://opspilot-578jpe.amplify.app/) · [Source](https://github.com/ideepakchauhan7/opspilot) · [Releases and downloads](https://github.com/ideepakchauhan7/opspilot/releases)
 

@@ -71,14 +71,14 @@ Datasets, source hashes, intervention proofs and every model response remain in 
 
 These are recorded local experiments, not production traffic or capacity guarantees. Values below are rounded for readability; the linked JSON reports retain the exact measurements and individual outcomes.
 
-| Experiment | Recorded result | Conditions and scope |
-| --- | --- | --- |
-| Concurrent monitoring | **16 synthetic services; 3,208 checks in 149.74 s; 21.42 checks/s** | Four workers, 50 ms endpoint delay, 500 ms between completed rounds; scheduled legacy targets, not database-policy/public-endpoint throughput |
-| Incident detection | **2.26 s p95 across 40 injected failures** | Failure threshold 3, recovery threshold 2; time to persisted incident observed by 25 ms database polling |
-| Dependency impact | **100 services, 250 dependency edges, 200 simulated failures; 100% structural impact recall** | 100 distinct roots tested twice; independent breadth-first oracle; 1,900 true-positive pairs, zero false positives or false negatives, 10 empty expected sets |
-| Controlled AI diagnosis | **20/50 category matches (40%); 42/50 LLM responses (84%); 8 fallbacks (16%)** | Five local fault families repeated ten times; 20/42 agreement among LLM responses (47.62%); fallbacks count as incorrect in the overall score |
-| Handwritten synthetic AI diagnosis | **5/20 category matches (25%); 14/20 LLM responses (70%); 6 fallbacks (30%)** | Earlier experiment with a different rubric; 5/14 agreement among LLM responses (35.71%); not a before/after comparison |
-| API reference workload | **215,914 requests; zero observed errors; 12.41 ms worst per-case p95** | 100 seeded services, 1,000 incidents, four operations, concurrency 1/4/8, three five-second repeats each; 36 cases with real PostgreSQL and Keycloak |
+| Experiment                         | Recorded result                                                                                     | Conditions and scope                                                                                                                                          |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Concurrent monitoring              | **16 synthetic services; 3,208 checks in 149.74 s; 21.42 checks/s**                           | Four workers, 50 ms endpoint delay, 500 ms between completed rounds; scheduled legacy targets, not database-policy/public-endpoint throughput                 |
+| Incident detection                 | **2.26 s p95 across 40 injected failures**                                                    | Failure threshold 3, recovery threshold 2; time to persisted incident observed by 25 ms database polling                                                      |
+| Dependency impact                  | **100 services, 250 dependency edges, 200 simulated failures; 100% structural impact recall** | 100 distinct roots tested twice; independent breadth-first oracle; 1,900 true-positive pairs, zero false positives or false negatives, 10 empty expected sets |
+| Controlled AI diagnosis            | **20/50 category matches (40%); 42/50 LLM responses (84%); 8 fallbacks (16%)**                | Five local fault families repeated ten times; 20/42 agreement among LLM responses (47.62%); fallbacks count as incorrect in the overall score                 |
+| Handwritten synthetic AI diagnosis | **5/20 category matches (25%); 14/20 LLM responses (70%); 6 fallbacks (30%)**                 | Earlier experiment with a different rubric; 5/14 agreement among LLM responses (35.71%); not a before/after comparison                                        |
+| API reference workload             | **215,914 requests; zero observed errors; 12.41 ms worst per-case p95**                       | 100 seeded services, 1,000 incidents, four operations, concurrency 1/4/8, three five-second repeats each; 36 cases with real PostgreSQL and Keycloak          |
 
 Evidence: [monitoring and impact report](https://github.com/ideepakchauhan7/opspilot/blob/main/evaluations/monitoring-impact-reference.json), [controlled fault dataset and restoration proofs](https://github.com/ideepakchauhan7/opspilot/blob/main/evaluations/controlled-cases.json), [controlled model report](https://github.com/ideepakchauhan7/opspilot/blob/main/evaluations/controlled-local-reference.json), [handwritten dataset](https://github.com/ideepakchauhan7/opspilot/blob/main/evaluations/rca-synthetic-cases.json), [handwritten model report](https://github.com/ideepakchauhan7/opspilot/blob/main/evaluations/rca-local-reference.json), and [API reference report](https://github.com/ideepakchauhan7/opspilot/blob/main/benchmarks/local-reference.json). These repository links become available when the corresponding files are pushed.
 
@@ -88,27 +88,25 @@ Both AI runs used **Qwen2.5:1.5b**, Q4_K_M quantization, through Ollama 0.33.3 a
 
 Every controlled episode passed a healthy baseline, failed during the intervention and succeeded after reversal. Ground-truth labels and restoration proof were withheld from the model.
 
-| Injected fault | Episodes | Category matches | Agreement | Rule fallbacks |
-| --- | --- | --- | --- | --- |
-| DNS configuration failure | 10 | 5 | 50% | 1 |
-| Untrusted TLS certificate | 10 | 6 | 60% | 2 |
-| Upstream unavailable (HTTP 503) | 10 | 2 | 20% | 1 |
-| Faulty application revision | 10 | 5 | 50% | 3 |
-| Worker pool exhaustion | 10 | 2 | 20% | 1 |
-| **Total** | **50** | **20** | **40%** | **8** |
+| Injected fault                  | Episodes     | Category matches | Agreement     | Rule fallbacks |
+| ------------------------------- | ------------ | ---------------- | ------------- | -------------- |
+| DNS configuration failure       | 10           | 5                | 50%           | 1              |
+| Untrusted TLS certificate       | 10           | 6                | 60%           | 2              |
+| Upstream unavailable (HTTP 503) | 10           | 2                | 20%           | 1              |
+| Faulty application revision     | 10           | 5                | 50%           | 3              |
+| Worker pool exhaustion          | 10           | 2                | 20%           | 1              |
+| **Total**                 | **50** | **20**     | **40%** | **8**    |
 
 For completeness, the earlier handwritten synthetic run had the following outcomes under its separate rubric:
 
-| Handwritten scenario family | Scenarios | Category matches | Agreement | Rule fallbacks |
-| --- | --- | --- | --- | --- |
-| DNS failure | 4 | 4 | 100% | 0 |
-| TLS expiry | 4 | 1 | 25% | 2 |
-| Database pool exhaustion | 4 | 0 | 0% | 2 |
-| Upstream outage | 4 | 0 | 0% | 1 |
-| Deployment regression | 4 | 0 | 0% | 1 |
-| **Total** | **20** | **5** | **25%** | **6** |
-
-### Resume-ready wording
+| Handwritten scenario family | Scenarios    | Category matches | Agreement     | Rule fallbacks |
+| --------------------------- | ------------ | ---------------- | ------------- | -------------- |
+| DNS failure                 | 4            | 4                | 100%          | 0              |
+| TLS expiry                  | 4            | 1                | 25%           | 2              |
+| Database pool exhaustion    | 4            | 0                | 0%            | 2              |
+| Upstream outage             | 4            | 0                | 0%            | 1              |
+| Deployment regression       | 4            | 0                | 0%            | 1              |
+| **Total**             | **20** | **5**      | **25%** | **6**    |
 
 Use the local/synthetic qualifiers when copying these bullets. The 40% score supports a controlled category-agreement claim, not a claim of top-1 root-cause accuracy on real incidents.
 

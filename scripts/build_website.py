@@ -14,7 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 GUIDES = json.loads((ROOT / 'website/guides.json').read_text())
 
 
-def page(title, description, content, active=''):
+def page(title, description, content, active='', home=False):
+    if home:
+        return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)} · OpsPilot</title>
+<meta name="description" content="Monitor service health, track incidents, and investigate problems on your own infrastructure.">
+<link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#228360"></head>
+<body class="home"><a class="skip" href="#main">Skip to content</a>{content}</body></html>'''
     def link(name, label):
         current = ' aria-current="page"' if name == active else ''
         return f'<a href="{name}.html"{current}>{label}</a>'
@@ -22,9 +29,9 @@ def page(title, description, content, active=''):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · OpsPilot</title><meta name="description" content="{escape(description, quote=True)}">
-<link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#122e2b"></head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="brand" href="index.html"><span aria-hidden="true">◉</span> OpsPilot</a>
+<link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#a8e1bd"></head>
+<body{' class="home"' if home else ''}><a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="index.html"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span> OpsPilot</a>
 <nav aria-label="Main">{nav}<a href="https://github.com/ideepakchauhan7/opspilot">GitHub ↗</a></nav></header>
 {content}
 <footer><a class="brand" href="index.html">OpsPilot</a><p>Self-hosted operations. Apache 2.0.</p>
@@ -80,7 +87,7 @@ def build(root, output, release=None):
         stage = Path(staging)
         (stage / 'sources').mkdir()
         (stage / 'index.html').write_text(page('Incident response, on your infrastructure',
-            'Self-hosted service monitoring, incident management and evidence-based AI investigation.', landing))
+            'Self-hosted service monitoring, incident management and evidence-based AI investigation.', landing, home=True))
         (stage / 'styles.css').write_text(css)
         (stage / 'license.txt').write_text(license_text)
         for key, (title, source) in guides.items():

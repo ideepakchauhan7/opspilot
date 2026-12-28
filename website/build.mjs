@@ -16,14 +16,20 @@ const escape = text => String(text).replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
 const repository = 'https://github.com/ideepakchauhan7/opspilot'
 
-function page(title, content) {
+function page(title, content, home = false) {
+  if (home) return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escape(title)} · OpsPilot</title>
+<meta name="description" content="Monitor service health, track incidents, and investigate problems on your own infrastructure.">
+<link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#228360"></head>
+<body class="home"><a class="skip" href="#main">Skip to content</a>${content}</body></html>`
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} · OpsPilot</title>
 <meta name="description" content="Self-hosted service monitoring, incident management and evidence-based investigation.">
-<link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#122e2b"></head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="brand" href="index.html"><span aria-hidden="true">◉</span> OpsPilot</a>
+<link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#a8e1bd"></head>
+<body${home ? ' class="home"' : ''}><a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="index.html"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span> OpsPilot</a>
 <nav aria-label="Main"><a href="installation.html">Docs</a><a href="downloads.html">Download</a><a href="${repository}">GitHub ↗</a></nav></header>
 ${content}
 <footer><a class="brand" href="index.html">OpsPilot</a><p>Self-hosted operations. Apache 2.0.</p>
@@ -56,7 +62,7 @@ function documentation(key, title, source) {
 }
 
 const files = new Map([
-  ['index.html', page('Incident response, on your infrastructure', await read('website/index.html'))],
+  ['index.html', page('Incident response, on your infrastructure', await read('website/index.html'), true)],
   ['styles.css', await read('website/styles.css')],
   ['license.txt', await read('LICENSE')]
 ])

@@ -39,7 +39,7 @@ try {
     assert.equal((await page.request.get(base + '/missing-page.html')).status(), 404)
     await page.goto(base)
     assert.equal(await page.getByRole('link', { name: /try.*demo|live.*demo/i }).count(), 0)
-    await page.getByRole('link',{name:'Start self-hosting'}).click()
+    await page.getByRole('link',{name:'Start self-hosting',exact:true}).click()
     await page.getByRole('heading',{name:'OpsPilot',exact:true}).waitFor()
     await page.goto(base)
     await page.screenshot({path:'/tmp/opspilot-website-' + width + '.png',fullPage:true})
